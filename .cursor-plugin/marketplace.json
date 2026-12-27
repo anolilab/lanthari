@@ -1,0 +1,11 @@
+{
+    "name": "lanthari",
+    "owner": { "name": "Anolilab", "email": "support@lanthari.de" },
+    "plugins": [
+        {
+            "name": "lanthari",
+            "source": "plugins/lanthari",
+            "description": "Read the latest website check in Lanthari as a work order, fix findings in your code and mark them."
+        }
+    ]
+}

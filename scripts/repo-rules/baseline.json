@@ -1,0 +1,9 @@
+{
+    "detached-jsdoc": {
+        "apps/service/lunora/auth-ui/react/index.ts": 1
+    },
+    "real-delay-in-test": {
+        "src/lib/site-check/capture/capture.browser.test.ts": 3,
+        "src/lib/site-check/capture/pinned-proxy.browser.test.ts": 4
+    }
+}

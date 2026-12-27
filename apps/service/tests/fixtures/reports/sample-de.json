@@ -1,0 +1,1578 @@
+{
+ "counts": {
+  "high": 3,
+  "low": 8,
+  "medium": 5,
+  "ok": 10,
+  "total": 16
+ },
+ "findings": [
+  {
+   "anchor": "consent-choice-changes-nothing|first-load|host|res.cloudinary.com",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 121-122",
+     "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    }
+   ],
+   "group": "consent",
+   "id": "CS1",
+   "items": [
+    "first-load",
+    "host",
+    "res.cloudinary.com"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "`res.cloudinary.com` (`host`) war in allen vier Zuständen vorhanden, nämlich ohne Klick, nach Ablehnen, nach Akzeptieren und mit dem Signal Global Privacy Control, gemessen in der Phase `first-load`. Der Banner hat daran nichts geändert.",
+   "recommendation": "Prüfen, ob dieser Eintrag erst nach einer Einwilligung geladen werden muss, und ihn dann bei Ablehnung nicht laden. Die rechtliche Einordnung bleibt einer fachkundigen Prüfung vorbehalten.",
+   "ruleId": "consent-choice-changes-nothing",
+   "severity": "medium",
+   "state": "found",
+   "stepKey": "consent-before-click",
+   "title": "Die Auswahl im Banner ändert nichts an einigen Verbindungen und Einträgen",
+   "urls": [],
+   "fix": {
+    "change": "Die Verbindung oder den Eintrag, der eine Einwilligung braucht, im Consent-Skript erst nach der Zustimmung laden und nach einer Ablehnung gar nicht. Entscheiden und freigeben muss das die oder der Datenschutzbeauftragte oder eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "consent",
+    "requiresHumanReview": true,
+    "verify": "Nach dem Klick auf Ablehnen taucht der Host nicht im Netzwerk-Tab und der Eintrag nicht in den Cookies oder im Speicher der Entwicklerwerkzeuge auf."
+   }
+  },
+  {
+   "anchor": "consent-third-party-before-click|image, media|res.cloudinary.com",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 121",
+     "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "DSGVO Art. 6 Abs. 1",
+     "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    }
+   ],
+   "group": "consent",
+   "id": "CS2",
+   "items": [
+    "image, media",
+    "res.cloudinary.com"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "Vor jedem Klick im Banner hat der Browser `res.cloudinary.com` kontaktiert, 2 Anfragen vom Typ `image, media`.",
+   "recommendation": "Prüfen, ob die Verbindung zu diesem Anbieter eine Einwilligung braucht. Wenn ja, sie erst nach der Zustimmung aufbauen. Die rechtliche Einordnung bleibt einer fachkundigen Prüfung vorbehalten.",
+   "ruleId": "consent-third-party-before-click",
+   "severity": "medium",
+   "state": "found",
+   "stepKey": "consent-before-click",
+   "title": "Vor jedem Klick wird ein fremder Server kontaktiert",
+   "urls": [],
+   "fix": {
+    "change": "Braucht die Verbindung eine Einwilligung, das Skript, den `<iframe>` oder das Bild, das den Host lädt, erst nach der Zustimmung in die Seite einsetzen. Entscheiden und freigeben muss das die oder der Datenschutzbeauftragte oder eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "consent",
+    "requiresHumanReview": true,
+    "verify": "Im Netzwerk-Tab gibt es vor einem Klick im Banner keine Anfrage an den Host, nach der Zustimmung erscheint sie."
+   }
+  },
+  {
+   "anchor": "consent-button-values|first|rgb(255, 255, 255)|rgb(26, 26, 26)|true",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 135, 130, 131, 127",
+     "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    }
+   ],
+   "group": "consent",
+   "id": "CS3",
+   "items": [
+    "first",
+    "rgb(255, 255, 255)",
+    "rgb(26, 26, 26)",
+    "true"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "Akzeptieren: 132 × 36 px, Schrift 14 px in Stärke 500, Text `rgb(26, 26, 26)` auf `rgb(255, 255, 255)`, Kontrast 17.4, Position 180/724, im Sichtbereich `true`. Ablehnen (Ebene `first`): 115 × 36 px, Schrift 14 px in Stärke 500, Text `rgb(26, 26, 26)` auf `rgb(255, 255, 255)`, Kontrast 17.4, Position 49/724, im Sichtbereich `true`. Die Orientierungshilfe nennt keine Zahlen für Größe, Farbe oder Kontrast. Deshalb werden nur die gemessenen Werte nebeneinander gestellt, ohne Urteil.",
+   "recommendation": "Die Werte vergleichen und entscheiden, ob beide Schaltflächen als gleichwertige Alternativen wirken. Die Einordnung bleibt einer fachkundigen Prüfung vorbehalten.",
+   "ruleId": "consent-button-values",
+   "severity": "low",
+   "state": "owner-question",
+   "stepKey": "consent-choice-design",
+   "title": "Messwerte der Schaltflächen zum Akzeptieren und Ablehnen",
+   "urls": [],
+   "fix": {
+    "change": "Größe, Schrift, Farbe, Kontrast und Position der Schaltflächen zum Akzeptieren und Ablehnen im Stil des Banners vergleichen und festlegen, ob beide als gleichwertige Alternativen wirken. Entscheiden und freigeben muss das die oder der Datenschutzbeauftragte oder eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "consent",
+    "requiresHumanReview": true,
+    "verify": "Im Browser sind beide Schaltflächen des Banners im Sichtbereich zu sehen, und die Entscheidung über ihre Gleichwertigkeit ist festgehalten."
+   }
+  },
+  {
+   "anchor": "consent-gpc-signal|true",
+   "basis": [
+    {
+     "kind": "note",
+     "readOn": "2026-11-27",
+     "reference": "Nur eine Beobachtung. Keine gelesene Quelle regelt, was eine Seite mit dem Signal tun muss"
+    }
+   ],
+   "group": "consent",
+   "id": "CS4",
+   "items": [
+    "true"
+   ],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Mit dem Signal Global Privacy Control war der Banner sichtbar `true`. Vor jedem Klick gab es Verbindungen zu Fremdanbietern, ohne Signal 1 und mit Signal 1. Nur ohne Signal waren es 0, nur mit Signal 0. Das ist eine Beobachtung ohne rechtliche Aussage.",
+   "recommendation": "Zur Kenntnis nehmen und entscheiden, ob die Seite das Signal beachten soll. Dazu wird hier keine Aussage gemacht.",
+   "ruleId": "consent-gpc-signal",
+   "severity": "low",
+   "state": "owner-question",
+   "stepKey": "consent-signals",
+   "title": "So verhält sich die Seite mit dem Signal Global Privacy Control",
+   "urls": [],
+   "fix": {
+    "change": "Entscheiden, ob die Seite das Signal Global Privacy Control beachten soll. Falls ja, im Consent-Skript `navigator.globalPrivacyControl` auswerten und Dienste, die eine Einwilligung brauchen, dann nicht laden.",
+    "examples": [],
+    "location": "consent",
+    "requiresHumanReview": false,
+    "verify": "Wurde entschieden, das Signal zu beachten: In einem Browser, der es sendet, entspricht das Verhalten vor einem Klick dem nach dem Ablehnen, und die Entscheidung ist festgehalten."
+   }
+  },
+  {
+   "anchor": "consent-services-vs-hosts|cloudinary|res.cloudinary.com",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 40",
+     "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    }
+   ],
+   "group": "consent",
+   "id": "CS5",
+   "items": [
+    "cloudinary",
+    "res.cloudinary.com"
+   ],
+   "kind": "heuristic",
+   "needsLegalReview": true,
+   "observation": "Der Browser hat vor jedem Klick `res.cloudinary.com` kontaktiert. Der Name `cloudinary` kam im Text der Seite nicht vor. Banner und Datenschutzerklärung selbst wurden nicht gelesen, es wurde nur im Text der Seite gesucht.",
+   "recommendation": "Prüfen, ob Banner und Datenschutzerklärung diesen Anbieter nennen und dasselbe sagen wie die Seite tatsächlich tut. Die rechtliche Einordnung bleibt einer fachkundigen Prüfung vorbehalten.",
+   "ruleId": "consent-services-vs-hosts",
+   "severity": "low",
+   "state": "not-found-by-text-search",
+   "stepKey": "consent-policy-match",
+   "title": "Ein gemessener Anbieter taucht im Text der Seite nicht auf",
+   "urls": [],
+   "fix": {
+    "change": "Banner und Datenschutzerklärung daraufhin prüfen, ob sie den Anbieter dieses Hosts nennen und beschreiben, was die Seite tatsächlich lädt. Fehlt er, die Texte anpassen oder die Verbindung entfernen, falls sie nicht gewollt ist. Entscheiden und freigeben muss das die oder der Datenschutzbeauftragte oder eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "legal",
+    "requiresHumanReview": true,
+    "verify": "Banner und Datenschutzerklärung nennen den Anbieter mit Namen, und ihre Angaben stimmen mit den Anfragen im Netzwerk-Tab vor einem Klick überein."
+   }
+  },
+  {
+   "anchor": "legal-imprint-conditional-ask|https://anolilab.com/imprint",
+   "basis": [
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "DDG § 5 Abs. 1 Nr. 3, 5, 7 und 8",
+     "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    }
+   ],
+   "group": "legal-pages",
+   "id": "LE1",
+   "items": [
+    "https://anolilab.com/imprint"
+   ],
+   "kind": "owner-question",
+   "needsLegalReview": true,
+   "observation": "DDG § 5 Abs. 1 Nr. 3, 5, 7 und 8 gelten nur für zulassungspflichtige Tätigkeiten, reglementierte Berufe, Gesellschaften in Abwicklung und audiovisuelle Mediendienste. Auf `https://anolilab.com/imprint` wurde kein Hinweis darauf gefunden. Ob eine dieser Angaben nötig ist, lässt sich aus dem Seitentext nicht erkennen.",
+   "recommendation": "Klären, ob die Tätigkeit zu einer dieser Gruppen gehört, und die Angaben dann ergänzen. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+   "ruleId": "legal-imprint-conditional-ask",
+   "severity": "low",
+   "state": "owner-question",
+   "stepKey": "legal-imprint",
+   "title": "Frage zu den Angaben, die nur für bestimmte Anbieter gelten",
+   "urls": [
+    "https://anolilab.com/imprint"
+   ],
+   "fix": {
+    "change": "Klären, ob die Tätigkeit genehmigungspflichtig oder ein reglementierter Beruf ist, ob eine Abwicklung läuft oder ob audiovisuelle Mediendienste angeboten werden, und die dazugehörigen Angaben im Impressum ergänzen. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "process",
+    "requiresHumanReview": true,
+    "verify": "Das Impressum enthält die Zusatzangaben, die auf die Tätigkeit zutreffen, oder es ist dokumentiert, dass keine zutreffen."
+   }
+  },
+  {
+   "anchor": "legal-privacy-service-not-seen|https://anolilab.com/privacy",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "DSK, Orientierungshilfe Digitale Dienste, Rz. 40",
+     "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+     "kind": "convention",
+     "reference": "Tabelle bekannter Dienste, jeder Eintrag mit der Dokumentation des Anbieters als Quelle"
+    }
+   ],
+   "group": "legal-pages",
+   "id": "LE2",
+   "items": [
+    "https://anolilab.com/privacy"
+   ],
+   "kind": "heuristic",
+   "needsLegalReview": true,
+   "observation": "Die Datenschutzerklärung `https://anolilab.com/privacy` nennt 2 Dienste, deren Hosts der Browser beim Laden der Startseite nicht gesehen hat, nämlich YouTube, Meta Pixel. Die Dienste laden möglicherweise erst nach einem Klick oder auf anderen Seiten.",
+   "recommendation": "Prüfen, ob die Dienste noch eingesetzt werden, und die Erklärung sonst kürzen. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+   "ruleId": "legal-privacy-service-not-seen",
+   "severity": "low",
+   "state": "found",
+   "stepKey": "legal-privacy-services",
+   "title": "Die Datenschutzerklärung nennt Dienste, die der Browser nicht geladen hat",
+   "urls": [
+    "https://anolilab.com/privacy"
+   ],
+   "fix": {
+    "change": "In der Datenschutzerklärung prüfen, ob die genannten Dienste noch eingesetzt werden, und nicht mehr genutzte Dienste streichen. Entscheiden und freigeben muss das die oder der Datenschutzbeauftragte oder eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "legal",
+    "requiresHumanReview": true,
+    "verify": "Jeder in der Datenschutzerklärung genannte Dienst wird auf der Website tatsächlich eingebunden, auch nach einem Klick oder auf anderen Seiten."
+   }
+  },
+  {
+   "anchor": "a11y-violation|.gap-12.md\\:col-span-2.p-6 > .gap-4.flex-col.flex > .text-black\\/30.text-5xl.leading-none|<span aria-hidden=\"true\" class=\"text-5xl leading-none font-semibold tracking-tight text-black/30 tabular-nums\">01</span>|color-contrast|https://anolilab.com/",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "WCAG 2.1, Erfolgskriterien der Stufen A und AA, die EN 301 549 V3.2.1 in Abschnitt 9 übernimmt",
+     "url": "https://www.w3.org/TR/WCAG21/"
+    },
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "BFSG § 3 Abs. 1 mit BFSGV § 12 Nr. 3",
+     "url": "https://www.gesetze-im-internet.de/bfsg/BJNR297010021.html"
+    }
+   ],
+   "group": "accessibility",
+   "id": "AC1",
+   "items": [
+    ".gap-12.md\\:col-span-2.p-6 > .gap-4.flex-col.flex > .text-black\\/30.text-5xl.leading-none",
+    "<span aria-hidden=\"true\" class=\"text-5xl leading-none font-semibold tracking-tight text-black/30 tabular-nums\">01</span>",
+    "color-contrast",
+    "https://anolilab.com/"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "Die Regel `color-contrast` von axe-core (Erfolgskriterium 1.4.3) meldet 17 betroffene Elemente auf 3 Seiten, zuerst auf `https://anolilab.com/` bei `.gap-12.md\\:col-span-2.p-6 > .gap-4.flex-col.flex > .text-black\\/30.text-5xl.leading-none`. Der Ausschnitt lautet `<span aria-hidden=\"true\" class=\"text-5xl leading-none font-semibold tracking-tight text-black/30 tabular-nums\">01</span>`.",
+   "recommendation": "Text- oder Hintergrundfarbe so ändern, dass der Kontrast mindestens 4,5 zu 1 beträgt (bei großer Schrift 3 zu 1).",
+   "ruleId": "a11y-violation",
+   "severity": "high",
+   "state": "found",
+   "stepKey": "a11y-fix-violations",
+   "title": "Text mit zu wenig Kontrast (WCAG 1.4.3)",
+   "urls": [
+    "https://anolilab.com/"
+   ],
+   "fix": {
+    "change": "Jedes gemeldete Element im HTML oder CSS nach der Beschreibung der axe-core-Regel anpassen, je nach Regel etwa `alt` an `<img>`, ein `<label>` für ein Feld, `lang` an `<html>`, einen Namen für `<button>` und `<a>` oder ausreichenden Farbkontrast. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [
+     {
+      "code": "<html lang=\"de\">\n<img src=\"chart.png\" alt=\"Umsatz je Quartal\">\n<label for=\"email\">E-Mail</label>\n<input id=\"email\" type=\"email\">",
+      "language": "html",
+      "note": "Beispiele: `alt` an `<img>`, ein `<label>` für das Feld, `lang` an `<html>`."
+     }
+    ],
+    "location": "html",
+    "requiresHumanReview": true,
+    "verify": "Das Markup am gemeldeten Selektor entspricht der Beschreibung der Regel in der Dokumentation von axe-core, und ein Lauf von axe-core, etwa über eine Browser-Erweiterung, meldet dort nichts mehr."
+   }
+  },
+  {
+   "anchor": "a11y-violation|.h-16|<a class=\"gap-2 whitespace-now...\" aria-label=\"Book a Call\" href=\"/#book-a-call\" data-status=\"active\" aria-current=\"page\">|https://anolilab.com/|label-content-name-mismatch",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "WCAG 2.1, Erfolgskriterien der Stufen A und AA, die EN 301 549 V3.2.1 in Abschnitt 9 übernimmt",
+     "url": "https://www.w3.org/TR/WCAG21/"
+    },
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "BFSG § 3 Abs. 1 mit BFSGV § 12 Nr. 3",
+     "url": "https://www.gesetze-im-internet.de/bfsg/BJNR297010021.html"
+    }
+   ],
+   "group": "accessibility",
+   "id": "AC2",
+   "items": [
+    ".h-16",
+    "<a class=\"gap-2 whitespace-now...\" aria-label=\"Book a Call\" href=\"/#book-a-call\" data-status=\"active\" aria-current=\"page\">",
+    "https://anolilab.com/",
+    "label-content-name-mismatch"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "Die Regel `label-content-name-mismatch` von axe-core (Erfolgskriterium 2.5.3) meldet 2 betroffene Elemente auf 2 Seiten, zuerst auf `https://anolilab.com/` bei `.h-16`. Der Ausschnitt lautet `<a class=\"gap-2 whitespace-now...\" aria-label=\"Book a Call\" href=\"/#book-a-call\" data-status=\"active\" aria-current=\"page\">`.",
+   "recommendation": "Den zugänglichen Namen (etwa aria-label) so wählen, dass er den sichtbaren Text enthält.",
+   "ruleId": "a11y-violation",
+   "severity": "high",
+   "state": "found",
+   "stepKey": "a11y-fix-violations",
+   "title": "Sichtbarer Text und zugänglicher Name passen nicht zusammen (WCAG 2.5.3)",
+   "urls": [
+    "https://anolilab.com/"
+   ],
+   "fix": {
+    "change": "Jedes gemeldete Element im HTML oder CSS nach der Beschreibung der axe-core-Regel anpassen, je nach Regel etwa `alt` an `<img>`, ein `<label>` für ein Feld, `lang` an `<html>`, einen Namen für `<button>` und `<a>` oder ausreichenden Farbkontrast. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [
+     {
+      "code": "<html lang=\"de\">\n<img src=\"chart.png\" alt=\"Umsatz je Quartal\">\n<label for=\"email\">E-Mail</label>\n<input id=\"email\" type=\"email\">",
+      "language": "html",
+      "note": "Beispiele: `alt` an `<img>`, ein `<label>` für das Feld, `lang` an `<html>`."
+     }
+    ],
+    "location": "html",
+    "requiresHumanReview": true,
+    "verify": "Das Markup am gemeldeten Selektor entspricht der Beschreibung der Regel in der Dokumentation von axe-core, und ein Lauf von axe-core, etwa über eine Browser-Erweiterung, meldet dort nichts mehr."
+   }
+  },
+  {
+   "anchor": "a11y-violation|.c15t-ui-legalLink-bBp6b|<a href=\"/privacy\" target=\"_self\" class=\"c15t-ui-legalLink-bBp6b\" data-testid=\"consent-banner-legal-link-privacyPolicy\">Datenschutzerklärung</a>|https://anolilab.com/|link-in-text-block",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "WCAG 2.1, Erfolgskriterien der Stufen A und AA, die EN 301 549 V3.2.1 in Abschnitt 9 übernimmt",
+     "url": "https://www.w3.org/TR/WCAG21/"
+    },
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "BFSG § 3 Abs. 1 mit BFSGV § 12 Nr. 3",
+     "url": "https://www.gesetze-im-internet.de/bfsg/BJNR297010021.html"
+    }
+   ],
+   "group": "accessibility",
+   "id": "AC3",
+   "items": [
+    ".c15t-ui-legalLink-bBp6b",
+    "<a href=\"/privacy\" target=\"_self\" class=\"c15t-ui-legalLink-bBp6b\" data-testid=\"consent-banner-legal-link-privacyPolicy\">Datenschutzerklärung</a>",
+    "https://anolilab.com/",
+    "link-in-text-block"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "Die Regel `link-in-text-block` von axe-core (Erfolgskriterium 1.4.1) meldet 9 betroffene Elemente auf 9 Seiten, zuerst auf `https://anolilab.com/` bei `.c15t-ui-legalLink-bBp6b`. Der Ausschnitt lautet `<a href=\"/privacy\" target=\"_self\" class=\"c15t-ui-legalLink-bBp6b\" data-testid=\"consent-banner-legal-link-privacyPolicy\">Datenschutzerklärung</a>`.",
+   "recommendation": "Links im Fließtext nicht nur an der Farbe erkennbar machen, etwa mit einer Unterstreichung.",
+   "ruleId": "a11y-violation",
+   "severity": "high",
+   "state": "found",
+   "stepKey": "a11y-fix-violations",
+   "title": "Links im Text nur an der Farbe erkennbar (WCAG 1.4.1)",
+   "urls": [
+    "https://anolilab.com/"
+   ],
+   "fix": {
+    "change": "Jedes gemeldete Element im HTML oder CSS nach der Beschreibung der axe-core-Regel anpassen, je nach Regel etwa `alt` an `<img>`, ein `<label>` für ein Feld, `lang` an `<html>`, einen Namen für `<button>` und `<a>` oder ausreichenden Farbkontrast. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [
+     {
+      "code": "<html lang=\"de\">\n<img src=\"chart.png\" alt=\"Umsatz je Quartal\">\n<label for=\"email\">E-Mail</label>\n<input id=\"email\" type=\"email\">",
+      "language": "html",
+      "note": "Beispiele: `alt` an `<img>`, ein `<label>` für das Feld, `lang` an `<html>`."
+     }
+    ],
+    "location": "html",
+    "requiresHumanReview": true,
+    "verify": "Das Markup am gemeldeten Selektor entspricht der Beschreibung der Regel in der Dokumentation von axe-core, und ein Lauf von axe-core, etwa über eine Browser-Erweiterung, meldet dort nichts mehr."
+   }
+  },
+  {
+   "anchor": "a11y-info-page-authority|https://anolilab.com/barrierefreiheitserklaerung",
+   "basis": [
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "BFSG § 14 Abs. 1 Nr. 2, Anlage 3 Nr. 1 d)",
+     "url": "https://www.gesetze-im-internet.de/bfsg/BJNR297010021.html"
+    }
+   ],
+   "group": "accessibility",
+   "id": "AC4",
+   "items": [
+    "https://anolilab.com/barrierefreiheitserklaerung"
+   ],
+   "kind": "heuristic",
+   "needsLegalReview": true,
+   "observation": "Auf `https://anolilab.com/barrierefreiheitserklaerung` kommt das Wort Marktüberwachung per Textsuche nicht vor.",
+   "recommendation": "Die zuständige Marktüberwachungsbehörde in den Informationen zur Barrierefreiheit nennen.",
+   "ruleId": "a11y-info-page-authority",
+   "severity": "medium",
+   "state": "not-found-by-text-search",
+   "stepKey": "a11y-information-page",
+   "title": "Die Informationen zur Barrierefreiheit erwähnen keine Marktüberwachung",
+   "urls": [
+    "https://anolilab.com/barrierefreiheitserklaerung"
+   ],
+   "fix": {
+    "change": "Im Seitentext der Informationen zur Barrierefreiheit die zuständige Marktüberwachungsbehörde nennen. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "legal",
+    "requiresHumanReview": true,
+    "verify": "Der Text der Seite enthält das Wort Marktüberwachung und den Namen der Behörde."
+   }
+  },
+  {
+   "anchor": "a11y-info-page-axe|https://anolilab.com/barrierefreiheitserklaerung|link-in-text-block",
+   "basis": [
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "BFSG § 14 Abs. 1 Nr. 2, Anlage 3 Nr. 1 d)",
+     "url": "https://www.gesetze-im-internet.de/bfsg/BJNR297010021.html"
+    }
+   ],
+   "group": "accessibility",
+   "id": "AC5",
+   "items": [
+    "https://anolilab.com/barrierefreiheitserklaerung",
+    "link-in-text-block"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "Die Seite `https://anolilab.com/barrierefreiheitserklaerung` mit den Informationen zur Barrierefreiheit zeigt bei der automatischen Prüfung 1 Fehler (`link-in-text-block`).",
+   "recommendation": "Die Hürden auf dieser Seite zuerst beseitigen. § 14 Abs. 1 Nr. 2 BFSG spricht von einer barrierefreien Form.",
+   "ruleId": "a11y-info-page-axe",
+   "severity": "medium",
+   "state": "found",
+   "stepKey": "a11y-information-page",
+   "title": "Die Seite mit den Informationen zur Barrierefreiheit ist selbst nicht barrierefrei",
+   "urls": [
+    "https://anolilab.com/barrierefreiheitserklaerung"
+   ],
+   "fix": {
+    "change": "Die gemeldeten Fehler im HTML der Seite mit den Informationen zur Barrierefreiheit beheben, etwa `alt` an `<img>`, ein `<label>` für jedes Feld oder `lang` an `<html>`, damit sie selbst in barrierefreier Form vorliegt. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+    "examples": [],
+    "location": "html",
+    "requiresHumanReview": true,
+    "verify": "Das Markup der Seite entspricht der Beschreibung der genannten Regeln in der Dokumentation von axe-core."
+   }
+  },
+  {
+   "anchor": "a11y-needs-review|.inset-x-3 > .text-white\\/80.tracking-wide.uppercase|color-contrast|https://anolilab.com/",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "axe-core, API-Dokumentation zu Ergebnistypen und Tags",
+     "url": "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md"
+    },
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-27",
+     "reference": "WCAG 2.1, Erfolgskriterien der Stufen A und AA, die EN 301 549 V3.2.1 in Abschnitt 9 übernimmt",
+     "url": "https://www.w3.org/TR/WCAG21/"
+    }
+   ],
+   "group": "accessibility",
+   "id": "AC6",
+   "items": [
+    ".inset-x-3 > .text-white\\/80.tracking-wide.uppercase",
+    "color-contrast",
+    "https://anolilab.com/"
+   ],
+   "kind": "heuristic",
+   "needsLegalReview": false,
+   "observation": "Die Regel `color-contrast` von axe-core (Erfolgskriterium 1.4.3) konnte bei 352 Elementen auf 9 Seiten nicht entscheiden, zuerst auf `https://anolilab.com/` bei `.inset-x-3 > .text-white\\/80.tracking-wide.uppercase`. Eine Person muss das ansehen.",
+   "recommendation": "Die betroffenen Elemente von Hand prüfen und bei einem Fehler anpassen.",
+   "ruleId": "a11y-needs-review",
+   "severity": "low",
+   "state": "found",
+   "stepKey": "a11y-review-manually",
+   "title": "Text mit zu wenig Kontrast (WCAG 1.4.3), von Hand zu prüfen",
+   "urls": [
+    "https://anolilab.com/"
+   ],
+   "fix": {
+    "change": "Die gemeldeten Elemente im Browser von Hand mit der Tastatur und einem Screenreader prüfen und im HTML oder CSS anpassen, wenn sie das Erfolgskriterium nicht erfüllen, etwa `alt` an `<img>`, ein `<label>` für ein Feld oder ausreichenden Farbkontrast.",
+    "examples": [],
+    "location": "html",
+    "requiresHumanReview": false,
+    "verify": "Für jedes gemeldete Element liegt ein notiertes Ergebnis der Prüfung von Hand vor, und die Beschreibung der Regel in der Dokumentation von axe-core trifft zu."
+   }
+  },
+  {
+   "anchor": "seo-meta-description-long|https://anolilab.com/",
+   "basis": [
+    {
+     "kind": "convention",
+     "reference": "Customary length of a meta description, no fixed limit from the search engines"
+    }
+   ],
+   "group": "seo",
+   "id": "SE1",
+   "items": [
+    "https://anolilab.com/"
+   ],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Die Meta-Beschreibung von `https://anolilab.com/` hat 186 Zeichen. Als Konvention gelten etwa 160 Zeichen. Eine feste Grenze nennen Suchmaschinen nicht.",
+   "recommendation": "Die Beschreibung kürzen und die wichtigste Aussage an den Anfang stellen, denn lange Beschreibungen können in Suchergebnissen abgeschnitten werden.",
+   "ruleId": "seo-meta-description-long",
+   "severity": "low",
+   "state": "found",
+   "stepKey": "seo-metadata",
+   "title": "Eine Meta-Beschreibung ist ungewöhnlich lang",
+   "urls": [
+    "https://anolilab.com/"
+   ],
+   "fix": {
+    "change": "Im Meta-Tag `description` im `<head>` den Text kürzen und die wichtigste Aussage an den Anfang stellen.",
+    "examples": [],
+    "location": "html",
+    "requiresHumanReview": false,
+    "verify": "Der `content` des Meta-Tags `description` im Quelltext der Seite ist höchstens etwa 160 Zeichen lang."
+   }
+  },
+  {
+   "anchor": "technical-security-headers-missing|https://anolilab.com/",
+   "basis": [
+    {
+     "kind": "guidance",
+     "reference": "Vendor documentation on HTTP security headers"
+    }
+   ],
+   "group": "technical",
+   "id": "TE1",
+   "items": [
+    "https://anolilab.com/"
+   ],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Die Startseite `https://anolilab.com/` sendet 4 der 6 geprüften Sicherheits-Header nicht. Es fehlen Content-Security-Policy, X-Frame-Options, Referrer-Policy, Permissions-Policy.",
+   "recommendation": "Die fehlenden Header am Webserver oder beim Hosting setzen. Eine Content-Security-Policy vor dem Einsatz testen, weil sie Skripte und Bilder blockieren kann, die die Seite benötigt.",
+   "ruleId": "technical-security-headers-missing",
+   "severity": "medium",
+   "state": "found",
+   "stepKey": "technical-basics",
+   "title": "Sicherheits-Header fehlen",
+   "urls": [
+    "https://anolilab.com/"
+   ],
+   "fix": {
+    "change": "Am Webserver oder beim Hosting die fehlenden Sicherheits-Header in den Antworten der Seite setzen. Eine `Content-Security-Policy` zuerst testen, etwa als `Content-Security-Policy-Report-Only`, weil sie Skripte und Bilder blockieren kann, die die Seite benötigt.",
+    "examples": [
+     {
+      "code": "Strict-Transport-Security: max-age=31536000; includeSubDomains\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nReferrer-Policy: strict-origin-when-cross-origin\nPermissions-Policy: camera=(), microphone=(), geolocation=()",
+      "language": "http"
+     }
+    ],
+    "location": "server",
+    "requiresHumanReview": false,
+    "verify": "Die Antwort der Startseite enthält alle sechs Header, `X-Frame-Options` darf durch `frame-ancestors` in der `Content-Security-Policy` ersetzt sein."
+   }
+  },
+  {
+   "anchor": "technical-integrity-policy-missing|Integrity-Policy|Integrity-Policy-Report-Only|https://anolilab.com/|integrity",
+   "basis": [
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-28",
+     "reference": "Subresource Integrity, section 3.8 Integrity-Policy",
+     "url": "https://www.w3.org/TR/sri-2/#integrity-policy-section"
+    },
+    {
+     "kind": "guidance",
+     "readOn": "2026-11-28",
+     "reference": "MDN, Integrity-Policy header",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy"
+    }
+   ],
+   "group": "technical",
+   "id": "TE2",
+   "items": [
+    "Integrity-Policy",
+    "Integrity-Policy-Report-Only",
+    "https://anolilab.com/",
+    "integrity"
+   ],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Die Startseite `https://anolilab.com/` sendet weder `Integrity-Policy` noch `Integrity-Policy-Report-Only`. Das ist die Form, die Verstöße nur meldet und nichts blockiert. Der Header zwingt den Browser, Skripte oder Stile ohne Prüfsumme abzulehnen. Er hilft nur, wenn Skripte und Stile von anderen Hosts ein `integrity`-Attribut tragen. Dass er fehlt, ist für sich keine Sicherheitslücke. Nicht alle Browser unterstützen ihn.",
+   "recommendation": "Ob der Header zur Seite passt, entscheiden die Betreiber. Wer ihn einsetzen will, beginnt mit `Integrity-Policy-Report-Only` und `blocked-destinations=(script)` und wertet die Meldungen aus, denn die Richtlinie lehnt jedes Skript ohne `integrity`-Angabe ab, auch das vom eigenen Host.",
+   "ruleId": "technical-integrity-policy-missing",
+   "severity": "low",
+   "state": "found",
+   "stepKey": "technical-basics",
+   "title": "Kein Integrity-Policy-Header gesetzt",
+   "urls": [
+    "https://anolilab.com/"
+   ],
+   "fix": {
+    "change": "Die Betreiber entscheiden, ob der Header zur Seite passt. Wer ihn einsetzen will, setzt in der Antwort der Startseite zuerst `Integrity-Policy-Report-Only` und wertet die Meldungen aus, bevor `Integrity-Policy` gesetzt wird, weil die Richtlinie jedes Skript ohne `integrity`-Angabe ablehnt.",
+    "examples": [
+     {
+      "code": "Integrity-Policy-Report-Only: blocked-destinations=(script), endpoints=(default)",
+      "language": "http"
+     }
+    ],
+    "location": "server",
+    "requiresHumanReview": false,
+    "verify": "Die Antwort der Startseite enthält `Integrity-Policy-Report-Only` oder `Integrity-Policy`, und Skripte tragen ein `integrity`-Attribut."
+   }
+  }
+ ],
+ "fine": [
+  {
+   "anchor": "legal-dispute-notice-found|https://anolilab.com/imprint",
+   "basis": [
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "VSBG § 36 Abs. 1 bis 3",
+     "url": "https://www.gesetze-im-internet.de/vsbg/__36.html"
+    }
+   ],
+   "group": "legal-pages",
+   "id": "LE3",
+   "items": [
+    "https://anolilab.com/imprint"
+   ],
+   "kind": "heuristic",
+   "needsLegalReview": true,
+   "observation": "Auf `https://anolilab.com/imprint` steht ein Hinweis zur Verbraucherschlichtung, zum Beispiel „entferne ich derartige Links umgehend. Verbraucherstreitbeilegung Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG)“. Ob er den Anforderungen von VSBG § 36 genügt, sagt die Suche nicht.",
+   "recommendation": "Nichts zu tun. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+   "ruleId": "legal-dispute-notice-found",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "legal-disputes",
+   "title": "Ein Hinweis zur Verbraucherschlichtung wurde gefunden",
+   "urls": [
+    "https://anolilab.com/imprint"
+   ]
+  },
+  {
+   "anchor": "legal-imprint-items-found|https://anolilab.com/imprint",
+   "basis": [
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "DDG § 5 Abs. 1",
+     "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    }
+   ],
+   "group": "legal-pages",
+   "id": "LE4",
+   "items": [
+    "https://anolilab.com/imprint"
+   ],
+   "kind": "heuristic",
+   "needsLegalReview": true,
+   "observation": "Auf `https://anolilab.com/imprint` wurden Angaben zu DDG § 5 Abs. 1 Nr. 1, Nr. 2, Nr. 6 gefunden. Ob sie richtig und vollständig sind, sagt die Suche nicht.",
+   "recommendation": "Nichts zu tun. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+   "ruleId": "legal-imprint-items-found",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "legal-imprint",
+   "title": "Im Impressum wurden Angaben nach DDG § 5 per Textsuche gefunden",
+   "urls": [
+    "https://anolilab.com/imprint"
+   ]
+  },
+  {
+   "anchor": "legal-imprint-link-everywhere|https://anolilab.com/imprint",
+   "basis": [
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "DDG § 5 Abs. 1",
+     "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    {
+     "kind": "convention",
+     "reference": "Zwei Klicks als Richtwert, das Gesetz nennt keine Zahl"
+    }
+   ],
+   "group": "legal-pages",
+   "id": "LE5",
+   "items": [
+    "https://anolilab.com/imprint"
+   ],
+   "kind": "measured",
+   "needsLegalReview": true,
+   "observation": "Alle 12 gelesenen Seiten enthalten einen Link zum Impressum (`https://anolilab.com/imprint`).",
+   "recommendation": "Nichts zu tun. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+   "ruleId": "legal-imprint-link-everywhere",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "legal-reach",
+   "title": "Das Impressum ist von jeder gelesenen Seite direkt verlinkt",
+   "urls": [
+    "https://anolilab.com/imprint"
+   ]
+  },
+  {
+   "anchor": "legal-privacy-items-found|https://anolilab.com/privacy",
+   "basis": [
+    {
+     "kind": "statute",
+     "readOn": "2026-11-27",
+     "reference": "DSGVO Art. 13 Abs. 1 und 2",
+     "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    }
+   ],
+   "group": "legal-pages",
+   "id": "LE6",
+   "items": [
+    "https://anolilab.com/privacy"
+   ],
+   "kind": "heuristic",
+   "needsLegalReview": true,
+   "observation": "Auf `https://anolilab.com/privacy` wurden Wörter zu Art. 13 DSGVO an diesen Stellen gefunden: (1) a, (1) b, (1) c, (1) d, (1) e, (1) f, (2) a, (2) b, (2) c, (2) d, (2) e, (2) f. Ob die Angaben richtig und vollständig sind, sagt die Suche nicht.",
+   "recommendation": "Nichts zu tun. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+   "ruleId": "legal-privacy-items-found",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "legal-privacy",
+   "title": "In der Datenschutzerklärung wurden Angaben nach Art. 13 DSGVO per Textsuche gefunden",
+   "urls": [
+    "https://anolilab.com/privacy"
+   ]
+  },
+  {
+   "anchor": "seo-canonical-everywhere",
+   "basis": [
+    {
+     "kind": "guidance",
+     "reference": "Search engine documentation on canonical URLs"
+    }
+   ],
+   "group": "seo",
+   "id": "SE2",
+   "items": [],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Alle 8 geprüften Seiten nennen eine kanonische Adresse.",
+   "recommendation": "Nichts zu tun. Neue Seiten brauchen den Canonical-Link ebenfalls.",
+   "ruleId": "seo-canonical-everywhere",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "technical-basics",
+   "title": "Jede geprüfte Seite hat eine kanonische Adresse",
+   "urls": []
+  },
+  {
+   "anchor": "seo-robots-sitemap-ok",
+   "basis": [
+    {
+     "kind": "guidance",
+     "reference": "Search engine documentation on robots.txt and sitemaps"
+    }
+   ],
+   "group": "seo",
+   "id": "SE3",
+   "items": [],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Die robots.txt ist gültig aufgebaut und enthält mindestens eine Sitemap-Zeile.",
+   "recommendation": "Nichts zu tun. Die Sitemap-Zeile bei einer neuen Adresse der Sitemap anpassen.",
+   "ruleId": "seo-robots-sitemap-ok",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "seo-sitemap",
+   "title": "Die robots.txt verweist auf die Sitemap",
+   "urls": []
+  },
+  {
+   "anchor": "seo-sitemap-urls-ok",
+   "basis": [
+    {
+     "kind": "guidance",
+     "reference": "Sitemaps documentation"
+    }
+   ],
+   "group": "seo",
+   "id": "SE4",
+   "items": [],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Alle 20 geprüften Adressen aus der Sitemap antworten mit Status 200.",
+   "recommendation": "Nichts zu tun. Nach größeren Umbauten lohnt sich eine erneute Prüfung.",
+   "ruleId": "seo-sitemap-urls-ok",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "seo-sitemap",
+   "title": "Die geprüften Sitemap-Adressen sind erreichbar",
+   "urls": []
+  },
+  {
+   "anchor": "technical-hsts-present|Strict-Transport-Security|https://anolilab.com/|max-age=31536000",
+   "basis": [
+    {
+     "kind": "guidance",
+     "reference": "Vendor documentation on HTTP security headers"
+    }
+   ],
+   "group": "technical",
+   "id": "TE3",
+   "items": [
+    "Strict-Transport-Security",
+    "https://anolilab.com/",
+    "max-age=31536000"
+   ],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Die Startseite `https://anolilab.com/` sendet `Strict-Transport-Security` mit dem Wert `max-age=31536000`.",
+   "recommendation": "Nichts zu tun.",
+   "ruleId": "technical-hsts-present",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "technical-basics",
+   "title": "HSTS ist gesetzt",
+   "urls": [
+    "https://anolilab.com/"
+   ]
+  },
+  {
+   "anchor": "technical-redirects-single-hop",
+   "basis": [
+    {
+     "kind": "convention",
+     "reference": "Redirects customarily take one step"
+    }
+   ],
+   "group": "technical",
+   "id": "TE4",
+   "items": [],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Die Adresse ohne HTTPS führt in einem Schritt zur HTTPS-Seite. Insgesamt brauchen 2 der geprüften Adressen genau eine Weiterleitung.",
+   "recommendation": "Nichts zu tun.",
+   "ruleId": "technical-redirects-single-hop",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "technical-basics",
+   "title": "Weiterleitungen brauchen nur einen Schritt",
+   "urls": []
+  },
+  {
+   "anchor": "technical-tls-modern",
+   "basis": [
+    {
+     "kind": "convention",
+     "reference": "TLS 1.3 is the current protocol version"
+    }
+   ],
+   "group": "technical",
+   "id": "TE5",
+   "items": [],
+   "kind": "measured",
+   "needsLegalReview": false,
+   "observation": "Die Verbindung zur Startseite nutzt TLS 1.3.",
+   "recommendation": "Nichts zu tun.",
+   "ruleId": "technical-tls-modern",
+   "severity": "ok",
+   "state": "ok",
+   "stepKey": "technical-basics",
+   "title": "Die Verbindung ist modern verschlüsselt",
+   "urls": []
+  }
+ ],
+ "locale": "de",
+ "notes": [
+  {
+   "group": "consent",
+   "text": "Regeln mit Stand 2026-11-27 auf Grundlage der Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024) der Datenschutzkonferenz."
+  },
+  {
+   "group": "consent",
+   "text": "Der Digital Omnibus ist ein Vorschlag der EU und noch kein geltendes Recht. Die Regeln wenden ihn nicht an."
+  },
+  {
+   "group": "legal-pages",
+   "text": "Die Prüfungen zu Impressum, Datenschutzerklärung und Werbung suchen nach Wörtern und Formen im Seitentext. Sie sind eine Schlagwortsuche und keine Rechtsprüfung. Ein Ergebnis sagt, was die Suche gefunden hat, nicht was das Recht von dieser Seite verlangt."
+  }
+ ],
+ "notTested": [
+  {
+   "group": "legal-pages",
+   "id": "NT1",
+   "reason": "Die Bedingung, unter der diese Prüfung gilt, wurde in der Textsuche nicht gefunden, deshalb gilt die Prüfung hier nicht.",
+   "reasonCode": "not-triggered",
+   "ruleId": "legal-imprint-register-missing",
+   "state": "not-applicable",
+   "title": "Im Impressum wurde keine Registernummer per Textsuche gefunden"
+  },
+  {
+   "group": "legal-pages",
+   "id": "NT2",
+   "reason": "Die Bedingung, unter der diese Prüfung gilt, wurde in der Textsuche nicht gefunden, deshalb gilt die Prüfung hier nicht.",
+   "reasonCode": "not-triggered",
+   "ruleId": "legal-imprint-representative-missing",
+   "state": "not-applicable",
+   "title": "Im Impressum wurde kein Vertretungsberechtigter per Textsuche gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT3",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-cancellation-button-label-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zur Beschriftung der Kündigungsschaltfläche"
+  },
+  {
+   "group": "shop",
+   "id": "NT4",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-cancellation-button-missing",
+   "state": "not-applicable",
+   "title": "Keine Kündigungsschaltfläche auf den gelesenen Seiten gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT5",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-cancellation-confirm-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zur Bestätigung der Kündigung"
+  },
+  {
+   "group": "shop",
+   "id": "NT6",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-checkout-delivery-missing",
+   "state": "not-applicable",
+   "title": "Zu Beginn des Bestellvorgangs sind keine Lieferbeschränkungen genannt"
+  },
+  {
+   "group": "shop",
+   "id": "NT7",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-checkout-payment-missing",
+   "state": "not-applicable",
+   "title": "Zu Beginn des Bestellvorgangs sind keine Zahlungsmittel genannt"
+  },
+  {
+   "group": "shop",
+   "id": "NT8",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-delivery-time-missing",
+   "state": "not-applicable",
+   "title": "Keine Angabe zur Lieferzeit gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT9",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-lowest-price-missing",
+   "state": "not-applicable",
+   "title": "Preissenkung ohne Angabe des niedrigsten Preises der letzten 30 Tage gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT10",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-net-price-shown",
+   "state": "not-applicable",
+   "title": "Preise werden mit dem Zusatz „zzgl. MwSt.“ oder als Nettopreis angezeigt"
+  },
+  {
+   "group": "shop",
+   "id": "NT11",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-order-button-label-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zur Beschriftung der Bestellschaltfläche"
+  },
+  {
+   "group": "shop",
+   "id": "NT12",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-order-button-vague",
+   "state": "not-applicable",
+   "title": "Eine Bestellschaltfläche trägt eine Beschriftung, die zur rechtlichen Prüfung ansteht"
+  },
+  {
+   "group": "shop",
+   "id": "NT13",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-price-missing-at-product",
+   "state": "not-applicable",
+   "title": "Auf einer Produktseite wurde kein Preis im Text gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT14",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-return-cost-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zu den Kosten der Rücksendung"
+  },
+  {
+   "group": "shop",
+   "id": "NT15",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-shipping-notice-missing",
+   "state": "not-applicable",
+   "title": "Kein Hinweis auf Versandkosten gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT16",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-subscription-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zu Abos und Mitgliedschaften"
+  },
+  {
+   "group": "shop",
+   "id": "NT17",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-terms-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zu den Allgemeinen Geschäftsbedingungen"
+  },
+  {
+   "group": "shop",
+   "id": "NT18",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-unit-price-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zum Grundpreis bei einer Ware mit Mengenangabe"
+  },
+  {
+   "group": "shop",
+   "id": "NT19",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-vat-notice-missing",
+   "state": "not-applicable",
+   "title": "Kein Hinweis auf die enthaltene Umsatzsteuer gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT20",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-withdrawal-confirm-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zur Bestätigung des Widerrufs"
+  },
+  {
+   "group": "shop",
+   "id": "NT21",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-withdrawal-form-missing",
+   "state": "not-applicable",
+   "title": "Kein Muster-Widerrufsformular im Text der Widerrufsinformation gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT22",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-withdrawal-function-label-question",
+   "state": "not-applicable",
+   "title": "Offene Frage zur Beschriftung der Widerrufsfunktion"
+  },
+  {
+   "group": "shop",
+   "id": "NT23",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-withdrawal-function-missing",
+   "state": "not-applicable",
+   "title": "Keine Widerrufsfunktion auf den gelesenen Seiten gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT24",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-withdrawal-page-missing",
+   "state": "not-applicable",
+   "title": "Keine Widerrufsbelehrung auf den gelesenen Seiten gefunden"
+  },
+  {
+   "group": "shop",
+   "id": "NT25",
+   "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+   "reasonCode": "no-shop",
+   "ruleId": "shop-withdrawal-period-missing",
+   "state": "not-applicable",
+   "title": "Die Widerrufsfrist wird im Text der Widerrufsinformation nicht genannt"
+  },
+  {
+   "group": "accessibility",
+   "id": "NT26",
+   "reason": "Menüs und Dialoge, die geschlossen waren, wurden nicht geprüft. Dasselbe gilt für Inhalte in eingebetteten Frames. Betroffen sind die geprüften Seiten (Anzahl 9), denn axe-core prüft keine verborgenen Bereiche.",
+   "reasonCode": null,
+   "ruleId": "a11y-closed-regions",
+   "state": "not-tested",
+   "title": "Geschlossene Menüs und Dialoge wurden nicht geprüft"
+  },
+  {
+   "group": "accessibility",
+   "id": "NT27",
+   "reason": "Für 21 von 55 Erfolgskriterien der WCAG 2.2 (Stufe A und AA) hat axe-core 4.14.1 eine automatische Regel, für 20 von 50 der WCAG 2.1 als Grundlage. Die übrigen Kriterien muss eine Person prüfen. Eine Regel zu einem Kriterium prüft oft nur einen Teil davon, auch dafür braucht es eine Person. Ohne automatische Regel sind folgende Kriterien: 1.2.1 Audio-only and Video-only (Prerecorded), 1.2.3 Audio Description or Media Alternative (Prerecorded), 1.2.4 Captions (Live), 1.2.5 Audio Description (Prerecorded), 1.3.2 Meaningful Sequence, 1.3.3 Sensory Characteristics, 1.3.4 Orientation, 1.4.5 Images of Text, 1.4.10 Reflow, 1.4.11 Non-text Contrast, 1.4.13 Content on Hover or Focus, 2.1.2 No Keyboard Trap, 2.1.4 Character Key Shortcuts, 2.3.1 Three Flashes or Below Threshold, 2.4.3 Focus Order, 2.4.5 Multiple Ways, 2.4.6 Headings and Labels, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured (Minimum), 2.5.1 Pointer Gestures, 2.5.2 Pointer Cancellation, 2.5.4 Motion Actuation, 2.5.7 Dragging Movements, 3.2.1 On Focus, 3.2.2 On Input, 3.2.3 Consistent Navigation, 3.2.4 Consistent Identification, 3.2.6 Consistent Help, 3.3.1 Error Identification, 3.3.3 Error Suggestion, 3.3.4 Error Prevention (Legal, Financial, Data), 3.3.7 Redundant Entry, 3.3.8 Accessible Authentication (Minimum), 4.1.3 Status Messages. Weder das BFSG noch die zugehörige Verordnung nennt einen Standard. Diese Prüfung nimmt WCAG 2.1 AA als Grundlage.",
+   "reasonCode": null,
+   "ruleId": "a11y-coverage",
+   "state": "not-tested",
+   "title": "Für 21 von 55 Erfolgskriterien gibt es eine automatische Regel"
+  },
+  {
+   "group": "technical",
+   "id": "NT28",
+   "reason": "Nach dem Quelltext läuft die Seite nicht mit WordPress.",
+   "reasonCode": "no-wordpress",
+   "ruleId": "technical-wordpress-users-public",
+   "state": "not-applicable",
+   "title": "Die WordPress-Nutzerliste ist öffentlich"
+  },
+  {
+   "group": "technical",
+   "id": "NT29",
+   "reason": "Nach dem Quelltext läuft die Seite nicht mit WordPress.",
+   "reasonCode": "no-wordpress",
+   "ruleId": "technical-wordpress-version-in-assets",
+   "state": "not-applicable",
+   "title": "Dateiadressen verraten eine Vorabversion von WordPress"
+  }
+ ],
+ "pagesChecked": 38,
+ "rulesAsOf": "2026-11-28",
+ "rulesVersion": 4,
+ "scannedOn": "2026-12-04",
+ "schemaVersion": 1,
+ "site": "anolilab.com",
+ "sources": [
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BFSG § 14 Abs. 1 Nr. 2, Anlage 3 Nr. 1 d)",
+   "url": "https://www.gesetze-im-internet.de/bfsg/BJNR297010021.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BFSG § 3 Abs. 1 mit BFSGV § 12 Nr. 3",
+   "url": "https://www.gesetze-im-internet.de/bfsg/BJNR297010021.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 312i",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312i.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 312j Abs. 1",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312j.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 312j Abs. 3",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312j.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 312k Abs. 1",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 312k Abs. 1 und 2",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 312k Abs. 2",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 355 Abs. 2",
+   "url": "https://www.gesetze-im-internet.de/bgb/__355.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 356 Abs. 3",
+   "url": "https://www.gesetze-im-internet.de/bgb/__356.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 356a Abs. 1",
+   "url": "https://www.gesetze-im-internet.de/bgb/__356a.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 356a Abs. 3",
+   "url": "https://www.gesetze-im-internet.de/bgb/__356a.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "BGB § 357 Abs. 5",
+   "url": "https://www.gesetze-im-internet.de/bgb/__357.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "DDG § 5 Abs. 1",
+   "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "DDG § 5 Abs. 1 Nr. 1",
+   "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "DDG § 5 Abs. 1 Nr. 3, 5, 7 und 8",
+   "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "DDG § 5 Abs. 1 Nr. 4",
+   "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "DSGVO Art. 13 Abs. 1 und 2",
+   "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "DSGVO Art. 6 Abs. 1",
+   "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "EGBGB Anlage 1",
+   "url": "https://www.gesetze-im-internet.de/bgbeg/BJNR006049896.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "EGBGB Anlage 2",
+   "url": "https://www.gesetze-im-internet.de/bgbeg/BJNR006049896.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "EGBGB Art. 246a § 1 Abs. 1 Satz 1 Nr. 10",
+   "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "EGBGB Art. 246a § 1 Abs. 2 Satz 1 Nr. 1",
+   "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "EGBGB Art. 246a § 1 Abs. 2 Satz 1 Nr. 2",
+   "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "PAngV § 10 Abs. 4",
+   "url": "https://www.gesetze-im-internet.de/pangv_2022/__10.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "PAngV § 11 Abs. 1 und 4",
+   "url": "https://www.gesetze-im-internet.de/pangv_2022/__11.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "PAngV § 3 Abs. 1 und § 2 Nr. 3",
+   "url": "https://www.gesetze-im-internet.de/pangv_2022/__3.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "PAngV § 4 Abs. 1 und 3",
+   "url": "https://www.gesetze-im-internet.de/pangv_2022/__4.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "PAngV § 5 Abs. 1",
+   "url": "https://www.gesetze-im-internet.de/pangv_2022/__5.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "PAngV § 6 Abs. 1 Nr. 1",
+   "url": "https://www.gesetze-im-internet.de/pangv_2022/__6.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "PAngV § 6 Abs. 1 Nr. 2 und Abs. 2",
+   "url": "https://www.gesetze-im-internet.de/pangv_2022/__6.html"
+  },
+  {
+   "kind": "statute",
+   "readOn": "2026-11-27",
+   "reference": "VSBG § 36 Abs. 1 bis 3",
+   "url": "https://www.gesetze-im-internet.de/vsbg/__36.html"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-27",
+   "reference": "axe-core, API-Dokumentation zu Ergebnistypen und Tags",
+   "url": "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-27",
+   "reference": "DSK, Orientierungshilfe Digitale Dienste, Rz. 40",
+   "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-27",
+   "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 121",
+   "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-27",
+   "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 121-122",
+   "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-27",
+   "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 135, 130, 131, 127",
+   "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-27",
+   "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 40",
+   "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-28",
+   "reference": "MDN, Integrity-Policy header",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy"
+  },
+  {
+   "kind": "guidance",
+   "reference": "Search engine documentation on canonical URLs"
+  },
+  {
+   "kind": "guidance",
+   "reference": "Search engine documentation on robots.txt and sitemaps"
+  },
+  {
+   "kind": "guidance",
+   "reference": "Sitemaps documentation"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-28",
+   "reference": "Subresource Integrity, section 3.8 Integrity-Policy",
+   "url": "https://www.w3.org/TR/sri-2/#integrity-policy-section"
+  },
+  {
+   "kind": "guidance",
+   "reference": "Vendor documentation on HTTP security headers"
+  },
+  {
+   "kind": "guidance",
+   "readOn": "2026-11-27",
+   "reference": "WCAG 2.1, Erfolgskriterien der Stufen A und AA, die EN 301 549 V3.2.1 in Abschnitt 9 übernimmt",
+   "url": "https://www.w3.org/TR/WCAG21/"
+  },
+  {
+   "kind": "guidance",
+   "reference": "WordPress documentation on version strings in asset URLs"
+  },
+  {
+   "kind": "guidance",
+   "reference": "WordPress REST API documentation on the users endpoint"
+  },
+  {
+   "kind": "note",
+   "readOn": "2026-11-27",
+   "reference": "Nur eine Beobachtung. Keine gelesene Quelle regelt, was eine Seite mit dem Signal tun muss"
+  },
+  {
+   "kind": "convention",
+   "reference": "Customary length of a meta description, no fixed limit from the search engines"
+  },
+  {
+   "kind": "convention",
+   "reference": "Redirects customarily take one step"
+  },
+  {
+   "kind": "convention",
+   "reference": "Tabelle bekannter Dienste, jeder Eintrag mit der Dokumentation des Anbieters als Quelle"
+  },
+  {
+   "kind": "convention",
+   "reference": "TLS 1.3 is the current protocol version"
+  },
+  {
+   "kind": "convention",
+   "reference": "Zwei Klicks als Richtwert, das Gesetz nennt keine Zahl"
+  }
+ ],
+ "steps": [
+  {
+   "findingIds": [
+    "CS1",
+    "CS2"
+   ],
+   "key": "consent-before-click",
+   "text": "Skripte, Schriftarten und andere Inhalte von fremden Servern sowie Cookies und Speichereinträge erst laden, nachdem im Banner zugestimmt wurde, und bei Ablehnung gar nicht.",
+   "title": "Vor der Einwilligung nichts nachladen"
+  },
+  {
+   "findingIds": [
+    "CS3"
+   ],
+   "key": "consent-choice-design",
+   "text": "Das Ablehnen auf der ersten Ebene des Banners anbieten, eindeutig benennen und neben dem Akzeptieren gleichwertig darstellen, und keinen Schalter vorab setzen.",
+   "title": "Auswahl im Banner gleichwertig gestalten"
+  },
+  {
+   "findingIds": [
+    "CS5"
+   ],
+   "key": "consent-policy-match",
+   "text": "Banner und Datenschutzerklärung mit den tatsächlich geladenen Diensten abgleichen, sodass dieselben Anbieter genannt werden.",
+   "title": "Banner, Datenschutzerklärung und Seite abgleichen"
+  },
+  {
+   "findingIds": [
+    "CS4"
+   ],
+   "key": "consent-signals",
+   "text": "Entscheiden, ob die Seite das Signal Global Privacy Control beachten soll, und das Verhalten dazu festlegen.",
+   "title": "Umgang mit dem Signal Global Privacy Control klären"
+  },
+  {
+   "findingIds": [
+    "LE1"
+   ],
+   "key": "legal-imprint",
+   "text": "Das Impressum mit den Angaben nach DDG § 5 abgleichen und Fehlendes ergänzen, zum Beispiel Anschrift, E-Mail, einen zweiten Kontaktweg, Vertretungsberechtigten und Registernummer. Das Telemediengesetz nicht mehr nennen.",
+   "title": "Impressum vervollständigen"
+  },
+  {
+   "findingIds": [
+    "LE2"
+   ],
+   "key": "legal-privacy-services",
+   "text": "Die Dienste, die die Seite lädt, mit der Datenschutzerklärung und dem Banner abgleichen, und Dienste, die nicht mehr gebraucht werden, entfernen.",
+   "title": "Datenschutzerklärung mit den geladenen Diensten abgleichen"
+  },
+  {
+   "findingIds": [
+    "AC1",
+    "AC2",
+    "AC3"
+   ],
+   "key": "a11y-fix-violations",
+   "text": "Die Fehler beheben, die die automatische Prüfung gemeldet hat, zuerst die mit hoher Auswirkung, etwa fehlende Alternativtexte, zu schwache Kontraste und fehlende Sprachangaben.",
+   "title": "Fehler der automatischen Prüfung beheben"
+  },
+  {
+   "findingIds": [
+    "AC4",
+    "AC5"
+   ],
+   "key": "a11y-information-page",
+   "text": "Eine Seite mit den Informationen zur Barrierefreiheit der Dienstleistung anlegen oder ergänzen, die zuständige Marktüberwachungsbehörde nennen, sie von jeder Seite aus verlinken und selbst frei von Fehlern halten.",
+   "title": "Informationen zur Barrierefreiheit bereitstellen"
+  },
+  {
+   "findingIds": [
+    "AC6"
+   ],
+   "key": "a11y-review-manually",
+   "text": "Die Seiten von Hand prüfen, mit der Tastatur und mit einem Screenreader. Dazu gehören die Ergebnisse, bei denen axe-core eine Person braucht, geschlossene Menüs und Dialoge, Dokumente und die Kriterien ohne automatische Regel.",
+   "title": "Von Hand nachprüfen"
+  },
+  {
+   "findingIds": [
+    "SE1"
+   ],
+   "key": "seo-metadata",
+   "text": "Meta-Beschreibungen kürzen, Überschriften und Vorschaubild setzen und falsche Angaben in Titeln und Beschreibungen korrigieren.",
+   "title": "Angaben in Suchergebnissen korrigieren"
+  },
+  {
+   "findingIds": [
+    "TE1",
+    "TE2"
+   ],
+   "key": "technical-basics",
+   "text": "Sicherheits-Header setzen, Weiterleitungen auf einen Schritt kürzen, Komprimierung einschalten und Canonical-, Sprach- und Indexierungsangaben ergänzen oder berichtigen.",
+   "title": "Technische Grundlagen prüfen"
+  }
+ ]
+}

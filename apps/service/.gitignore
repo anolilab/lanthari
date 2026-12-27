@@ -1,0 +1,24 @@
+node_modules
+.output
+.vinxi
+dist
+.wrangler
+.env
+.env.*
+!.env.example
+.lunora/
+.lunora-cache
+lunora/_generated
+
+# local env files
+.dev.vars
+
+# Compiled by `pnpm run translate:compile`; the app reads the .po catalogs through the Lingui Vite plugin
+src/locales/*/messages.js
+
+# Lunora — local secrets and dev state, never commit
+.dev.vars.*
+!.dev.vars.example
+
+# Downloaded or local snapshots (`lunora backup`): customers' data.
+.lunora-backups

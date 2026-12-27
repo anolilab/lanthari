@@ -1,0 +1,23 @@
+{
+    "https://anolilab.com": {
+        "findings": [
+            "a11y-info-page-authority|https://anolilab.com/barrierefreiheitserklaerung",
+            "a11y-needs-review|color-contrast",
+            "a11y-reflow-horizontal-scroll|https://anolilab.com/widerrufsbelehrung",
+            "a11y-text-spacing-clipped|https://anolilab.com/",
+            "a11y-text-spacing-clipped|https://anolilab.com/imprint",
+            "a11y-text-spacing-clipped|https://anolilab.com/privacy",
+            "a11y-text-spacing-clipped|https://anolilab.com/terms",
+            "a11y-text-spacing-clipped|https://anolilab.com/widerrufsbelehrung",
+            "consent-button-values|first|rgb(255, 255, 255)|rgb(26, 26, 26)|true",
+            "consent-gpc-signal|true",
+            "legal-imprint-conditional-ask|https://anolilab.com/imprint",
+            "legal-privacy-service-not-seen|https://anolilab.com/privacy",
+            "seo-meta-description-long|https://anolilab.com/",
+            "technical-dmarc-missing|anolilab.com",
+            "technical-integrity-policy-missing|Integrity-Policy|Integrity-Policy-Report-Only|https://anolilab.com/|integrity"
+        ],
+        "notTested": [],
+        "rulesVersion": 37
+    }
+}

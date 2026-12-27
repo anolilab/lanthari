@@ -1,0 +1,129 @@
+/*
+ * The colours of the brand and the life of the logo, for every page that shows the mark. The warm colours (candle yellow, persimmon,
+ * vermilion) fill the logo's flame and the colour fields of the public pages; `--field-paper` is the white they start from.
+ */
+:root {
+    --field-paper: #ffffff;
+    --field-candle: #ffd27a;
+    --field-persimmon: #ff8b3d;
+    --field-vermilion: #e2402a;
+}
+
+/*
+ * The spirit of the mark is alive: its flame sways and flares like a flame in the wind around a brighter core that flickers on its
+ * own beat, and its eyes blink now and then. Visitors who asked for less motion get the still mark.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes lantern-sway {
+        0%,
+        100% {
+            transform: scale(1, 1) skewX(0deg);
+        }
+        18% {
+            transform: scale(1.04, 1.09) skewX(-3deg);
+        }
+        41% {
+            transform: scale(0.98, 1.02) skewX(2.4deg);
+        }
+        63% {
+            transform: scale(1.03, 1.08) skewX(-1.6deg);
+        }
+        82% {
+            transform: scale(0.99, 1.04) skewX(1.8deg);
+        }
+    }
+
+    @keyframes lantern-flare {
+        0%,
+        100% {
+            transform: scale(0.8, 0.8) skewX(0deg);
+            fill-opacity: 0.85;
+        }
+        15% {
+            transform: scale(0.86, 0.92) skewX(2deg);
+            fill-opacity: 1;
+        }
+        38% {
+            transform: scale(0.76, 0.78) skewX(-2.6deg);
+            fill-opacity: 0.55;
+        }
+        60% {
+            transform: scale(0.85, 0.9) skewX(1.4deg);
+            fill-opacity: 0.95;
+        }
+        81% {
+            transform: scale(0.78, 0.82) skewX(-1.2deg);
+            fill-opacity: 0.65;
+        }
+    }
+
+    @keyframes lantern-blink {
+        0%,
+        93%,
+        100% {
+            transform: scaleY(1);
+        }
+        96% {
+            transform: scaleY(0.12);
+        }
+    }
+
+    .lantern-glow .lantern-flame {
+        transform-box: fill-box;
+        transform-origin: 50% 62%;
+        animation: lantern-sway 4.6s ease-in-out infinite;
+    }
+
+    .lantern-glow .lantern-core {
+        transform-box: fill-box;
+        transform-origin: 50% 62%;
+        animation: lantern-flare 3.1s ease-in-out infinite;
+    }
+
+    .lantern-glow .lantern-eye {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+        animation: lantern-blink 7.5s ease-in-out infinite;
+    }
+}
+
+/*
+ * The dark room of the 404 page: the spirit is there without its flame, a shade darker than the wall (`.lights-out`), so that only its
+ * eyes show, and they look at the pointer (`--look-x`, `--look-y`). With `data-lit` the flame grows from its foot and the light fills the
+ * room. It uses `scale` and `translate`, which leave the `transform` to the sway and the blink above.
+ */
+.not-found-room {
+    & .lantern-eye {
+        translate: var(--look-x, 0) var(--look-y, 0);
+        transition: translate 120ms ease-out;
+    }
+
+    & :is(.lantern-flame, .lantern-core) {
+        transform-box: fill-box;
+        transform-origin: 50% 62%;
+        transition:
+            scale 450ms cubic-bezier(0.23, 1, 0.32, 1),
+            opacity 200ms ease;
+    }
+
+    & .not-found-glow {
+        transition: opacity 450ms ease;
+    }
+
+    &[data-lit="false"] {
+        & :is(.lantern-flame, .lantern-core) {
+            scale: 0.35 0.15;
+            opacity: 0;
+        }
+
+        & .not-found-glow {
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .not-found-room :is(.lantern-flame, .lantern-core) {
+        transition: opacity 200ms ease;
+    }
+}

@@ -1,0 +1,33 @@
+# https://help.github.com/en/categories/automating-your-workflow-with-github-actions
+
+name: "CLA"
+
+# Every contribution comes under `CONTRIBUTOR_AGREEMENT.md`, so a pull request must
+# carry the confirmation sentence from `.github/PULL_REQUEST_TEMPLATE.md` in its
+# description, letter for letter as in `cla-text` below. The check itself is the
+# shared `cla` workflow: it reads the event payload and checks nothing out.
+on: # yamllint disable-line rule:truthy
+    pull_request_target:
+        types:
+            - "opened"
+            - "reopened"
+            - "synchronize"
+            - "edited"
+    # So the check can be required in the merge queue; the workflow skips it there.
+    merge_group: # yamllint disable-line rule:empty-values
+
+concurrency:
+    group: "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}"
+    cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+    cla:
+        permissions:
+            contents: "read"
+            pull-requests: "write" # to post the sticky comment with instructions
+        uses: "anolilab/workflows/.github/workflows/cla.yml@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
+        with:
+            cla-text: "By submitting this pull request, I confirm that I have read and agree to the Contributor License Agreement in CONTRIBUTOR_AGREEMENT.md."
+            target-repo: "anolilab/lanthari"

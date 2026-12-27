@@ -1,0 +1,16 @@
+# https://www.robotstxt.org/robotstxt.html
+# The signed-in app is not for search engines. The sign-in pages, invitations and shared reports are left crawlable on purpose:
+# a crawler that may not fetch a page never sees its noindex tag, and a blocked address can still be listed on its own.
+User-agent: *
+# The OpenAPI file is the one public thing under /api/: the agent pages and the API catalog link to it.
+Allow: /api/v1/openapi.json
+Disallow: /api/
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /sites
+Disallow: /observations
+Disallow: /client
+Disallow: /settings
+Disallow: /team
+
+Sitemap: https://lanthari.de/sitemap.xml

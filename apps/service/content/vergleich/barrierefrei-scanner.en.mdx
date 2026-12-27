@@ -1,0 +1,49 @@
+---
+title: "Barrierefrei-Scanner and Lanthari compared, 13 December 2026"
+description: "Barrierefrei-Scanner and Lanthari compared: testing engine and notifications side by side, with sources for both sides."
+published: "2026-12-13"
+tags: ["Comparison", "Accessibility", "Barrierefrei-Scanner"]
+tool: "Barrierefrei-Scanner"
+group: "scanner"
+checked: "2026-12-13"
+sources:
+  - label: "Barrierefrei-Scanner, home page"
+    url: "https://www.barrierefrei-scanner.de/"
+  - label: "Barrierefrei-Scanner, terms"
+    url: "https://www.barrierefrei-scanner.de/agb"
+---
+
+Barrierefrei-Scanner's terms describe the service as "zur automatisierten Prüfung von Websites auf Barrierefreiheit gemäß WCAG 2.1/2.2 und den Anforderungen des Barrierefreiheitsstärkungsgesetzes (BFSG)" (for the automated checking of websites for accessibility under WCAG 2.1/2.2 and the requirements of the Barrierefreiheitsstärkungsgesetz, BFSG). Lanthari checks websites from the outside and reports observations.
+
+## Lanthari in brief
+
+- For accessibility, Lanthari uses axe-core 4.14.1 and a few browser probes. Of the 55 success criteria in WCAG 2.2 at levels A and AA, 24 have at least one partly automated check; for WCAG 2.1 it is 23 of 50. The browser-based accessibility check reads a sample of up to 10 pages per check. Pro adds up to 30 more pages on a rotating basis and Agency up to 90. Over several checks, the sample and the rotation together cover up to 100 pages per site on Pro and up to 500 on Agency.
+- Pro and Agency include email alerts, an HTTP API, guided manual tests and a draft of the accessibility information under the BFSG. On every plan, reports can be exported as JSON and CSV.<PaidPlansNote />
+
+## Barrierefrei-Scanner according to its own pages
+
+- Among its features, the home page names "BFSG/WCAG 2.1 AA Scan".
+- On how it checks, the home page says in step 2 "Playwright öffnet Ihre Seite in einem echten Browser." (Playwright opens your page in a real browser) and in its frequently asked questions "Technisch setzt der Scanner auf axe-core (industrieüblicher Standard) und Playwright für die Browser-Simulation." (technically, the scanner relies on axe-core, an industry-standard tool, and Playwright for browser simulation). The terms name "WCAG 2.1/2.2".
+- On notifications, the home page says "Sofortige Benachrichtigung bei neuen Verstößen." (immediate notification of new violations).
+- On who it is for, the home page says "Entwickelt für Web-Agenturen, Freelancer und KMU-Website-Betreiber in Deutschland" (built for web agencies, freelancers and small-business website owners in Germany).
+
+## Side by side
+
+| Criterion | Lanthari | Barrierefrei-Scanner |
+| --- | --- | --- |
+| Testing engine | Lanthari tests accessibility with axe-core and a few browser probes. | In its frequently asked questions, the home page says "Technisch setzt der Scanner auf axe-core (industrieüblicher Standard) und Playwright für die Browser-Simulation." (technically, the scanner relies on axe-core, an industry-standard tool, and Playwright for browser simulation). |
+| Notifications | Lanthari sends an email to the recipients set up for the site when a check finds new observations at or above the chosen severity; the observations of a site's first check do not count as new. | The home page says "Sofortige Benachrichtigung bei neuen Verstößen." (immediate notification of new violations). |
+
+## How we compared
+
+We compared what both vendors write on their own pages about the same attribute. The sources are Barrierefrei-Scanner's own pages, read on 13 December 2026, and Lanthari's code from the same day. The site is in German, so every quote stays German and is followed by an English gloss in brackets, which is our wording and not a quote. Each cell of the table is sourced from that vendor's own page. Which Lanthari plans include which features is listed in the Lanthari section above. What this page does not mention about Barrierefrei-Scanner was not compared, and the list about Lanthari describes only Lanthari. As a rule, this page does not state other vendors' figures, plans, prices, limits or free offers. Leaving something out says nothing about whether either vendor offers it. We did not try the tools themselves.
+
+These details can change, so check them on the vendor's pages listed below before you decide.
+
+## Frequently asked questions
+
+### What does Barrierefrei-Scanner check?
+
+In its frequently asked questions, the home page says "Der Scanner analysiert Ihre Website anhand der WCAG 2.1 Erfolgskriterien auf Konformitätsstufe AA" (the scanner analyses your website against the WCAG 2.1 success criteria at conformance level AA) and "Technisch setzt der Scanner auf axe-core (industrieüblicher Standard) und Playwright für die Browser-Simulation." (technically, the scanner relies on axe-core, an industry-standard tool, and Playwright for browser simulation). The terms say "WCAG 2.1/2.2". The home page and the terms are quoted as they stand.
+
+<Cta label="Check a site">Enter the address of your website and see what the check finds from the outside. The one-off check is free and needs no account.</Cta>

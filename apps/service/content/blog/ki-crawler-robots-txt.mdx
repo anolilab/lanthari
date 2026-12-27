@@ -1,0 +1,96 @@
+---
+title: "KI-Crawler in der robots.txt: Training sperren, sichtbar bleiben"
+description: "KI-Crawler steuerst du in der robots.txt einzeln: GPTBot und ClaudeBot sperren, OAI-SearchBot und PerplexityBot erlauben. Mit Beispiel, Grenzen und Rechtslage."
+author: "Daniel Bannert"
+published: "2026-12-25"
+tags: ["KI-Assistenten", "Suche"]
+---
+
+Du kannst KI-Crawlern das Training mit deinen Texten untersagen und trotzdem in den Antworten von ChatGPT, Claude und Perplexity vorkommen. Die Anbieter nutzen dafür getrennte Crawler mit eigenen Namen. In der robots.txt sperrst du die einen und lässt die anderen zu.
+
+## Welcher KI-Crawler was macht
+
+Die Angaben stammen aus den Dokumentationen der Betreiber, gelesen am 25. Dezember 2026.
+
+| Name in der robots.txt | Betreiber | Wofür | Wenn du ihn sperrst |
+| --- | --- | --- | --- |
+| `GPTBot` | [OpenAI](https://developers.openai.com/api/docs/bots) | Training | Inhalte sollen nicht ins Training |
+| `OAI-SearchBot` | OpenAI | Suche in ChatGPT | keine Anzeige in den Suchantworten, ein einfacher Link bleibt möglich |
+| `ClaudeBot` | [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Training | künftige Inhalte sollen nicht ins Training |
+| `Claude-SearchBot` | Anthropic | Suche in Claude | kann die Sichtbarkeit in der Suche senken |
+| `Claude-User` | Anthropic | Abruf, wenn jemand Claude fragt | Claude ruft die Seite dafür nicht mehr ab |
+| `PerplexityBot` | [Perplexity](https://docs.perplexity.ai/guides/bots) | Suche in Perplexity | gefährdet die Anzeige in den Suchergebnissen |
+| `Google-Extended` | [Google](https://developers.google.com/crawling/docs/google-extended) | Training und Quellen für generative KI-Produkte von Google außerhalb der Suche | kein Einfluss auf die Google Suche |
+
+PerplexityBot wird manchmal zu den Trainings-Crawlern gezählt. Perplexity schreibt selbst, dass er keine Inhalte für KI-Grundlagenmodelle sammelt.
+
+## Ein Beispiel für die robots.txt
+
+Diese Fassung sperrt das Training und lässt die Suche zu.
+
+```
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+Disallow: /intern/
+
+User-agent: *
+Disallow: /intern/
+```
+
+Achte auf die doppelte Zeile `Disallow: /intern/`. Findet ein Crawler einen Abschnitt mit seinem Namen, hält er sich nur an diesen. Der Abschnitt mit dem Sternchen gilt für ihn dann nicht mehr. So steht es im Standard für die robots.txt, [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.1). Wer einen freundlichen Abschnitt für OAI-SearchBot ergänzt und die übrigen Sperren vergisst, öffnet ihm also mehr als gewollt.
+
+Rechne mit etwas Verzögerung. OpenAI nennt für die Suche ungefähr 24 Stunden, bis eine Änderung ankommt.
+
+## Was Google anders macht
+
+`Google-Extended` klingt nach einem Schalter für die KI-Übersichten in der Google Suche. Das ist er nicht. Google verweist dafür auf eine eigene Einstellung in der Search Console, mit der du Inhalte für generative KI in der Suche freigibst oder nicht.
+
+Eine llms.txt oder besonderes Markup brauchst du für Google ebenfalls nicht. [Google schreibt](https://developers.google.com/search/docs/appearance/ai-features), dass die Suche solche Dateien nicht verwendet.
+
+## Wo die robots.txt aufhört
+
+Eine robots.txt ist eine Bitte, keine Sperre. Die genannten Betreiber beschreiben sie als den Weg, ihre automatischen Crawler zu steuern. Andere halten sich vielleicht nicht daran.
+
+Fragt ein Mensch einen Assistenten nach deiner Seite, gelten außerdem oft andere Regeln. OpenAI schreibt zu `ChatGPT-User`, dass die robots.txt dort möglicherweise nicht gilt. Perplexity ignoriert sie bei `Perplexity-User` nach eigenen Angaben in der Regel. Was niemand lesen soll, gehört hinter einen Login.
+
+Umgekehrt hilft die schönste Freigabe nichts, wenn deine Firewall den Crawler abweist. OpenAI und Perplexity veröffentlichen ihre IP-Adressen, damit du die echten Crawler gezielt zulassen kannst.
+
+## Gilt eine Sperre auch rechtlich?
+
+In Deutschland ist das noch offen. Nach [§ 44b Abs. 3 UrhG](https://www.gesetze-im-internet.de/urhg/__44b.html) kannst du dir die Nutzung für Text und Data Mining vorbehalten. Bei Werken im Netz wirkt der Vorbehalt nur, wenn er maschinenlesbar ist.
+
+Was „maschinenlesbar“ genau heißt, hat der Bundesgerichtshof am 17. Dezember 2026 dem Gerichtshof der Europäischen Union vorgelegt, zusammen mit weiteren Fragen ([Pressemitteilung 255/2026](https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html), Az. I ZR 281/25). Bis dort entschieden ist, kann dir niemand sicher sagen, ob ein Eintrag in der robots.txt genügt. Als klares Signal an die Betreiber wirkt er trotzdem, denn die lesen ihn.
+
+## So prüfst du deine Einstellung
+
+1. Öffne `deine-website.de/robots.txt` im Browser.
+2. Such nach den Namen aus der Tabelle. Steht ein Name nicht da, gilt für ihn der Abschnitt mit dem Sternchen.
+3. Prüf, ob dein Redaktionssystem oder dein CDN eigene Regeln einfügt.
+4. Vergleich das Ergebnis mit dem, was du willst.
+
+Lanthari macht diesen Abgleich mit. Der Bericht zeigt, welche KI-Crawler deine robots.txt sperrt oder zulässt, getrennt nach Training, Suche und Abruf durch Nutzer. Das ist eine Information und kein Fehler, denn beides kann richtig sein.
+
+## Häufige Fragen
+
+### Verliere ich Besucher aus Google, wenn ich KI-Crawler sperre?
+
+Durch `GPTBot`, `ClaudeBot` oder `Google-Extended` nicht. Google schreibt, dass `Google-Extended` weder die Aufnahme in die Suche noch das Ranking beeinflusst. Sperrst du dagegen `Googlebot`, betrifft das die normale Suche.
+
+### Werden schon gesammelte Texte gelöscht?
+
+Davon steht in den gelesenen Dokumentationen nichts. Anthropic spricht ausdrücklich von künftigen Inhalten.
+
+### Bringt mich ein erlaubter Crawler in die KI-Antworten?
+
+Nicht automatisch. Er ist die Voraussetzung dafür, dass deine Seite dort überhaupt erscheinen kann.
+
+Was die Prüfung sonst noch für die Auffindbarkeit ansieht, steht unter [Auffindbarkeit in der Suche prüfen](/pruefen/suche).
+
+<Cta label="Seite prüfen">Gib deine Adresse ein und sieh, welche KI-Crawler deine robots.txt zulässt und welche sie sperrt. Kostenlos und ohne Konto.</Cta>

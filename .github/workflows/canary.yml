@@ -1,0 +1,72 @@
+"name": "Canary"
+
+# Runs the engine over the sites in apps/service/canary/sites.json (sites whose owner agreed to be scanned) and compares the
+# finding keys with apps/service/canary/baseline.json. A finding the baseline does not know fails the run: a rule change added
+# it, or the site changed. Review the difference, then update the baseline with `pnpm --filter service canary --update`.
+# It gates on everything except the accessibility and page speed findings (`--ignore a11y,performance`): those depend on the
+# runner's fonts and processor and on how far the checks get before their deadline, so they come and go between runs, and the
+# script only lists them. The broken and the oversized images (`--gate performance-images-broken,performance-images-oversized`) follow the page and not the machine, so
+# they gate again; a run where the page speed step got no time only shows them as gone. A run without a browser fails. The baseline is written locally with
+# `pnpm --filter service canary --update`, on a machine with a browser.
+# Weekly and by hand, never on a pull request: it reaches a public site, and its first runs need the browser launch and DNS fixes
+# of the engine (a local browser gets 20 seconds to start, an empty DNS answer is asked again over HTTPS).
+"on": # yamllint disable-line rule:truthy
+    "schedule":
+        - "cron": "17 5 * * 1"
+    "workflow_dispatch": # yamllint disable-line rule:empty-values
+
+"concurrency":
+    "group": "${{ github.workflow }}"
+    "cancel-in-progress": false
+
+"permissions": {}
+
+"jobs":
+    "canary":
+        "name": "Canary"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 30
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "cache": "pnpm"
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # `lunora/_generated` is git-ignored and written only by codegen; the canary's own imports no longer reach it
+            # (`tests/unit/canary-imports.test.ts`), and this keeps a later import from failing the run with ERR_MODULE_NOT_FOUND.
+            - "name": "Codegen"
+              "run": "pnpm --filter service run codegen"
+
+            # The engine on the loopback address, with the Chrome of the runner image (/usr/bin/google-chrome); the canary calls it
+            # at ENGINE_URL. It is up once it answers, and the loop gives up after 30 seconds.
+            - "name": "Start the engine"
+              "run": |
+                  pnpm engine:start > engine.log 2>&1 &
+                  for _ in $(seq 1 30); do
+                      if curl --silent --output /dev/null http://127.0.0.1:8090/; then exit 0; fi
+                      sleep 1
+                  done
+                  cat engine.log
+                  exit 1
+
+            - "name": "Canary"
+              "run": "pnpm --filter service canary --ignore a11y,performance --gate performance-images-broken,performance-images-oversized"
+
+            - "name": "Engine log"
+              "if": "failure()"
+              "run": "cat engine.log"

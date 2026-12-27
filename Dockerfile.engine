@@ -1,0 +1,104 @@
+# The site-check engine as a container image (`apps/service/lunora/containers.ts`).
+#
+# Build context: the repository root, because the engine's sources (`src/server`, `src/lib`, `src/cli`) are not under `apps/service`.
+# `lunora deploy` derives the context from this file's directory, which is why the file is here and not under `apps/service`.
+# By hand:  docker build --platform linux/amd64 -f Dockerfile.engine -t lanthari-engine .
+#
+# The engine runs from its TypeScript sources under Node's type stripping, as `pnpm engine:start` does, so there is no build step.
+#
+# The same inputs are meant to give the same image, byte for byte. Cloudflare compares the image by its digest, and a changed digest moves the container
+# application to a new version, which cuts off a check that is running. It was measured with one Docker and BuildKit on one machine, cold builds in a row; another
+# builder version, image store or umask has not been tried. So:
+# - the base image is pinned by digest (below), and no file in the image carries the time of the build or of the checkout (`rootfs` and the last stage);
+# - nothing is written into the image that differs from one build to the next (a machine id, logs, caches, install bookkeeping).
+# `src/` and the manifests are the only inputs from the repository (`.dockerignore`): a change anywhere else in the repository leaves the image alone.
+# The builder reads the working tree, not the commit: an uncommitted or untracked file under `src/` is in the image.
+# What is not pinned: the Debian packages of the `apt-get install` below, which are the newest of the day. A deploy after Debian has updated
+# Chromium or one of its libraries makes a new image, and that is wanted.
+
+# The base image, in one place. The tag is for the reader; the digest decides. It FREEZES the base image: Node and Debian security updates do not
+# arrive until someone moves the digest. To refresh it, run `docker buildx imagetools inspect node:24-trixie-slim`, copy the `Digest:` line of the index
+# (not of one platform), and put it below. Do that when a Node or Debian security release comes out, and at least once a month.
+ARG NODE_IMAGE=node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
+
+# The time every file and the image's own `created` field carry. BuildKit reads this argument for `created` and the history; the `find` in `rootfs`
+# sets the files to it. A constant, not the commit time: the commit time would make every commit a new image. Never change it without a reason.
+ARG SOURCE_DATE_EPOCH=1767225600
+
+FROM ${NODE_IMAGE} AS dependencies
+
+WORKDIR /app
+
+# The version of `packageManager` in package.json.
+RUN npm install --global pnpm@12.30.1
+
+# Only what the install reads. The workspace file carries the catalog and the settings the lockfile was made with.
+# `dependencies` in package.json is what the engine loads (`autoconsent`, `axe-core`, `playwright-core`, `tldts`, `zod`): a package only a test or the service
+# needs belongs in `devDependencies` there or in `apps/service`, or it ships in this image.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+RUN pnpm install --frozen-lockfile --prod --ignore-scripts --filter lanthari
+
+# The whole file system of the image, built here and copied into an empty image at the end, so that no layer of a build step (each one stamped with the
+# time it ran) ends up in the image.
+FROM ${NODE_IMAGE} AS rootfs
+
+ARG SOURCE_DATE_EPOCH
+
+# Chromium for the checks that open a page (`CHROMIUM_PATH` below), fonts so pages render as they do for a visitor, and an init: `hardTimeout`
+# and a rollout stop the container with SIGTERM, which Node as PID 1 would ignore, and Chromium leaves child processes to reap.
+#
+# Three things are taken out again in the same layer, so the layer is as small as the install leaves it:
+# - Mesa's software GPU driver (`mesa-libgallium`) with the compiler it links (`libllvm19`, `libz3-4`): 180 MB that only a GPU path loads, and the container has
+#   no GPU. `libgbm1`, which Chromium links, stays, and does not load the driver unless it opens a GPU device.
+# - Chromium's Vulkan validation layer: it is loaded only when a layer is asked for by name, and none is.
+# - Documentation and man pages, except each package's licence text.
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends chromium fonts-liberation fonts-noto-color-emoji tini \
+    && dpkg --purge --force-depends libllvm19 libz3-4 mesa-libgallium \
+    && rm -f /usr/lib/chromium/libVkLayer_khronos_validation.so \
+    && find /usr/share/doc -type f ! -name copyright -delete \
+    && find /usr/share/doc -type d -empty -delete \
+    && rm -rf /usr/share/man /usr/share/info /usr/share/lintian /var/cache/debconf /var/cache/apt /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# `@duckduckgo/autoconsent` keeps the consent rules and the content script in its package; the engine reads both from `node_modules` at start
+# (`src/server/self-check.ts`) and refuses to listen when they are missing.
+COPY --from=dependencies --chown=node:node /app/node_modules ./node_modules
+COPY --chown=node:node package.json ./
+COPY --chown=node:node src ./src
+
+# Everything that differs from one build to the next goes, and every file gets the same time:
+# - the machine ids that the install of `dbus` makes at random (a container is given none by the base image either), the logs of `apt` and `dpkg`, and the
+#   caches of `ldconfig` and `fontconfig` (both record the time of the build; `fontconfig` makes its cache again on the first page that is opened);
+# - the two files pnpm writes into `node_modules` with the time of the install (`prunedAt`, `lastValidatedTimestamp`), which nothing reads at run time;
+# - `/tmp` is emptied; `/proc`, `/sys`, `/dev`, `/etc/hosts`, `/etc/hostname` and `/etc/resolv.conf` are the builder's own mounts and are left alone.
+# Then the modification time of every file, directory and link is set. `COPY` above carries the time of the checkout; `apt-get` the time of the build.
+RUN rm -f /etc/machine-id /var/lib/dbus/machine-id /var/cache/ldconfig/aux-cache \
+        /app/node_modules/.modules.yaml /app/node_modules/.pnpm-workspace-state-v1.json \
+    && find /var/log -type f -delete \
+    && rm -rf /var/cache/fontconfig/* /tmp/* \
+    && find / -xdev \( -path /proc -o -path /sys -o -path /dev -o -path /etc/hosts -o -path /etc/hostname -o -path /etc/resolv.conf \) -prune \
+        -o -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} +
+
+FROM scratch
+
+# What the base image's configuration carried and the engine needs: a search path for `tini` and `node`, and the user. `NODE_VERSION` and
+# `YARN_VERSION` of the base are read by nothing here.
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    CHROMIUM_PATH=/usr/bin/chromium \
+    ENGINE_HOST=0.0.0.0 \
+    ENGINE_PORT=8080
+
+COPY --from=rootfs / /
+
+WORKDIR /app
+
+USER node
+
+EXPOSE 8080
+
+# ENGINE_SECRET is not set here: the container gets it through `secrets` in `containers.ts`. Without it the engine refuses to start on 0.0.0.0.
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["node", "--import", "./src/cli/register.mjs", "src/server/engine-server.ts"]

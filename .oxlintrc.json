@@ -1,0 +1,47 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    // Listing the plugins replaces oxlint's defaults: `unicorn`, `import` and `promise` are off, since their correctness rules found only style (a regex where `startsWith` reads better, a spread where a copy is not needed).
+    "plugins": ["typescript", "oxc", "react"],
+    "categories": { "correctness": "error" },
+    "rules": {
+        "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "ignoreRestSiblings": true, "varsIgnorePattern": "^_" }],
+        "typescript/no-floating-promises": "error",
+        // These strip control characters on purpose (terminal colours, pasted text).
+        "eslint/no-control-regex": "off",
+        // The React Compiler checks ask for a redesign of the screens that trip them (a state set in an effect, a ref read while rendering, an impure call during render, a component made in render); they are not switched on here.
+        "react/set-state-in-effect": "off",
+        "react/refs": "off",
+        "react/purity": "off",
+        "react/static-components": "off",
+        // Type-aware rules that mostly fire on style or on test mocks: `String(input)` of a fetch input, `.sort()` of ISO dates and other strings, `[...text]` on purpose, union spelling, an `await` in front of a sync call.
+        "typescript/await-thenable": "off",
+        "typescript/no-base-to-string": "off",
+        "typescript/no-duplicate-type-constituents": "off",
+        "typescript/no-meaningless-void-operator": "off",
+        "typescript/no-misused-spread": "off",
+        "typescript/no-redundant-type-constituents": "off",
+        "typescript/require-array-sort-compare": "off",
+        "typescript/restrict-template-expressions": "off",
+        "typescript/unbound-method": "off"
+    },
+    "overrides": [
+        {
+            // A test that reads a mock call which is missing fails on the next line either way, and a test may pass `children` as a prop.
+            "files": ["**/*.test.{ts,tsx}", "**/tests/**"],
+            "rules": { "eslint/no-unsafe-optional-chaining": "off", "react/no-children-prop": "off" }
+        },
+        {
+            // `test()` of `node:test` returns a promise that nobody awaits.
+            "files": ["**/*.test.mjs"],
+            "rules": { "typescript/no-floating-promises": "off" }
+        }
+    ],
+    "ignorePatterns": [
+        // Generated code.
+        "**/_generated/**",
+        "**/routeTree.gen.ts",
+        "**/.source/**",
+        // The auth screens are a copy of the Lunora registry package; a change belongs upstream.
+        "apps/service/lunora/auth-ui/**"
+    ]
+}

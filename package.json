@@ -1,0 +1,55 @@
+{
+    "name": "lanthari",
+    "private": true,
+    "license": "FSL-1.1-ALv2",
+    "type": "module",
+    "scripts": {
+        "engine:dev": "node --watch --watch-preserve-output --import ./src/cli/register.mjs src/server/engine-server.ts",
+        "engine:measure": "pnpm --filter service run engine:measure",
+        "engine:start": "node --import ./src/cli/register.mjs src/server/engine-server.ts",
+        "fixture-corpus": "node --import ./src/cli/register.mjs src/cli/fixture-corpus.ts",
+        "format": "prettier --write . --cache",
+        "knip": "knip",
+        "lint:oxlint": "oxlint --type-aware",
+        "lint:prettier": "prettier . --check --cache",
+        "repo-rules": "node --test scripts/repo-rules/rules.test.mjs && node scripts/repo-rules/check.mjs",
+        "rule-counts": "node --import ./src/cli/register.mjs src/cli/rule-counts.ts",
+        "service:build": "pnpm --filter service run build",
+        "service:dev": "pnpm --filter service run dev:stack",
+        "service:seed": "pnpm --filter service run seed:demo",
+        "service:setup": "pnpm --filter service run setup",
+        "service:test": "pnpm --filter service run codegen && pnpm --filter service run test",
+        "service:test:e2e": "pnpm --filter service run test:e2e",
+        "test": "vitest run",
+        "test:reference": "vitest run --no-file-parallelism src/lib/site-check/reference src/lib/site-check/capture/rebinding.browser.test.ts src/lib/site-check/capture/pinned-proxy.browser.test.ts",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@duckduckgo/autoconsent": "19.4.0",
+        "axe-core": "4.14.1",
+        "playwright-core": "^1.66.1",
+        "tldts": "catalog:",
+        "zod": "4.6.7"
+    },
+    "devDependencies": {
+        "@anolilab/prettier-config": "11.0.0",
+        "@lunora/errors": "catalog:",
+        "@tanstack/react-start": "^1.170.1",
+        "@types/node": "^26.6.12",
+        "@visulima/vis": "catalog:",
+        "@visulima/vis-mcp": "catalog:",
+        "knip": "6.57.0",
+        "oxc-parser": "0.162.0",
+        "oxlint": "catalog:",
+        "oxlint-tsgolint": "catalog:",
+        "prettier": "catalog:",
+        "prettier-plugin-tailwindcss": "0.8.1",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5",
+        "vitest": "^5.1.2"
+    },
+    "packageManager": "pnpm@12.30.1",
+    "engines": {
+        "node": ">=22.24.0"
+    }
+}

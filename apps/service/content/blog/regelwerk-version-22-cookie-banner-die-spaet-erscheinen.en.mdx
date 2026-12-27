@@ -1,0 +1,52 @@
+---
+title: "Ruleset version 22: cookie banners that appear late"
+description: "Since ruleset versions 21 and 22, Lanthari also reads cookie banners that appear only after four to eight seconds. That is why reports can suddenly say more."
+published: "2026-12-12"
+tags: ["Ruleset", "Cookie banner"]
+---
+
+Lanthari suddenly reports something about your cookie banner because, since ruleset versions 21 and 22, the check waits longer for it. A banner that appears only after four to eight seconds is now read. What used to be “not checked” or did not show up at all can now appear as an observation, even though nothing on your website has changed. Everything here is accurate as of 12 December 2026, and the current version is 22.
+
+## What versions 20, 21 and 22 changed
+
+All three versions went live on 12 December 2026. They concern when the check reads the banner and how it evaluates the choice in the banner.
+
+| Version | Change | What can change for your site |
+| --- | --- | --- |
+| 20 | The rule on the choice in the banner compares only what loads after the reload. | An observation about the choice in the banner can disappear. |
+| 21 | The check waits four seconds instead of one and a half for the banner. | For banners that appear later than one and a half seconds, observations about toggles and buttons are added, and so are observations about connections and entries before the click. |
+| 22 | If the banner appears only after the wait, the check reads the page a second time. | Banners that appear after four to eight seconds are read. |
+
+Each entry is listed in full on the [ruleset changes](/en/ruleset-changes) page (in German).
+
+## Why observations about toggles and buttons now appear
+
+Many banners load their own script and appear only after a few seconds. Their buttons and toggles were then not on the page at the first read. Up to version 20, the check waited only one and a half seconds after loading.
+
+Version 21 extends the wait to four seconds, after the first load and after the reload. After a click it stays at one and a half. The banner is read in four states: without a click, after rejecting, after accepting and with Global Privacy Control. Each state now takes up to five seconds longer.
+
+Version 22 goes a step further. If the check finds a banner in the state without a click only after waiting for it, it reads the page a second time and uses that read instead of the first. Before, a ticked toggle counted as absent when the banner stayed invisible in the first read. Now observations can appear about pre-ticked toggles, about buttons and about the label of the reject button, where before there was “not checked” or nothing.
+
+## Why an observation about connections before the click can be added
+
+Since version 21, whatever the page loads or stores between one and a half and four seconds after loading counts as a call before the click. Before, it counted as one after the click when rejecting and when accepting. Without a click and with Global Privacy Control it already counted as before.
+
+So an observation about connections before the click can appear that was missing earlier. For a banner that appears after four to eight seconds, version 22 reads the cookies and storage entries before the click at a later point. They can then contain more.
+
+## Why an observation about the choice in the banner can disappear
+
+With the rule `consent-choice-changes-nothing`, Lanthari reports that the choice in the banner changes nothing about some connections and entries. Since version 20 it compares only what loads after the reload, in the four states. The first load is dropped, because in every state it happens before the click and cannot show what a choice changed.
+
+If a tracker on your site loads before the click and disappears after “Reject”, you no longer get this observation. Before, such a tracker wrongly counted as untouched by the choice. If the choice changes nothing even after the reload, you still get it. If the reload is missing for one of the four states, the check is listed under “not checked”.
+
+## What is still not read
+
+A banner that returns more than four seconds after a rejection is still not seen. If the page shows no button of the detected banner during the read and there is no toggle, the check for pre-ticked toggles and ambiguous labels has been listed under “not checked” since version 22. Before, it produced no observation.
+
+## How to tell the rules are the cause
+
+If the ruleset changes between two checks, observations can change without anything on the site having changed. The history marks such a check. No warning emails go out for new observations that come only from a rule change. This is stated on the [ruleset changes](/en/ruleset-changes) page, which also has the entries for every version.
+
+A new observation can mean that the check reads or classifies something differently than before. Whether it is a legal violation in your case, the report does not say. It is observation, not legal advice.
+
+<Cta label="Check a site">Enter the address of your website and see what the check reads at your cookie banner. The one-off check is free and needs no account.</Cta>

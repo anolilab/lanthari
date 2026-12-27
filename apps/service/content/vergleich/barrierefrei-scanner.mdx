@@ -1,0 +1,49 @@
+---
+title: "Barrierefrei-Scanner und Lanthari im Vergleich, Stand 13.12.2026"
+description: "Barrierefrei-Scanner und Lanthari im Vergleich: Prüf-Engine und Benachrichtigungen nebeneinander, mit Quellen beider Seiten."
+published: "2026-12-13"
+tags: ["Vergleich", "Barrierefreiheit", "Barrierefrei-Scanner"]
+tool: "Barrierefrei-Scanner"
+group: "scanner"
+checked: "2026-12-13"
+sources:
+  - label: "Barrierefrei-Scanner, Startseite"
+    url: "https://www.barrierefrei-scanner.de/"
+  - label: "Barrierefrei-Scanner, AGB"
+    url: "https://www.barrierefrei-scanner.de/agb"
+---
+
+Die AGB von Barrierefrei-Scanner beschreiben Barrierefrei-Scanner als Anwendung „zur automatisierten Prüfung von Websites auf Barrierefreiheit gemäß WCAG 2.1/2.2 und den Anforderungen des Barrierefreiheitsstärkungsgesetzes (BFSG)“. Lanthari prüft Websites von außen und meldet Beobachtungen.
+
+## Lanthari in Kürze
+
+- Barrierefreiheit prüft Lanthari mit axe-core 4.14.1 und einigen Browser-Proben. Von den 55 Erfolgskriterien der WCAG 2.2 der Stufen A und AA haben 24 mindestens eine teilweise automatisierte Prüfung, bei WCAG 2.1 sind es 23 von 50. Bei jeder Prüfung liest der Browser eine Stichprobe von bis zu 10 Seiten auf Barrierefreiheit. In Pro kommen bis zu 30 und in Agency bis zu 90 weitere Seiten im Wechsel dazu; über mehrere Prüfungen liest Lanthari zusammen mit der Stichprobe in Pro bis zu 100 und in Agency bis zu 500 Seiten je Website.
+- Pro und Agency enthalten E-Mail-Benachrichtigungen, eine HTTP-API, geführte manuelle Tests und einen Entwurf der Informationen zur Barrierefreiheit nach dem BFSG. In allen Tarifen lassen sich Berichte als JSON und CSV exportieren.<PaidPlansNote />
+
+## Barrierefrei-Scanner nach den eigenen Seiten
+
+- Zu den Funktionen nennt die Startseite unter anderem „BFSG/WCAG 2.1 AA Scan“.
+- Zur Prüfung schreibt die Startseite in Schritt 2 „Playwright öffnet Ihre Seite in einem echten Browser.“ und in den häufigen Fragen „Technisch setzt der Scanner auf axe-core (industrieüblicher Standard) und Playwright für die Browser-Simulation.“ Die AGB nennen „WCAG 2.1/2.2“.
+- Zu Benachrichtigungen schreibt die Startseite „Sofortige Benachrichtigung bei neuen Verstößen.“
+- Zur Zielgruppe schreibt die Startseite „Entwickelt für Web-Agenturen, Freelancer und KMU-Website-Betreiber in Deutschland“.
+
+## Nebeneinander
+
+| Kriterium | Lanthari | Barrierefrei-Scanner |
+| --- | --- | --- |
+| Prüf-Engine | Lanthari prüft die Barrierefreiheit mit axe-core und einigen Browser-Proben. | Die Startseite schreibt in den häufigen Fragen „Technisch setzt der Scanner auf axe-core (industrieüblicher Standard) und Playwright für die Browser-Simulation.“ |
+| Benachrichtigungen | Lanthari schickt eine E-Mail an die eingetragenen Empfänger, wenn eine Prüfung neue Beobachtungen ab der eingestellten Schwere findet; die Beobachtungen der ersten Prüfung einer Website zählen nicht als neu. | Die Startseite schreibt „Sofortige Benachrichtigung bei neuen Verstößen.“ |
+
+## So haben wir verglichen
+
+Verglichen wurde, was beide Anbieter auf ihren eigenen Seiten zum selben Merkmal schreiben. Quellen sind bei Barrierefrei-Scanner dessen eigene Seiten, gelesen am 13.12.2026, und bei Lanthari der Code vom selben Tag. Alle Zitate stehen im Wortlaut der deutschen Seiten. Jede Zelle der Tabelle stützt sich auf die eigene Seite des jeweiligen Anbieters. Welche Lanthari-Tarife die Funktionen enthalten, steht im Abschnitt zu Lanthari weiter oben. Was diese Seite zu Barrierefrei-Scanner nicht nennt, wurde nicht verglichen, und die Liste zu Lanthari beschreibt nur Lanthari. Zahlen, Tarife, Preise, Grenzen und kostenlose Angebote anderer Anbieter nennt diese Seite grundsätzlich nicht. Dass etwas auf dieser Seite nicht vorkommt, sagt nichts darüber, ob ein Anbieter es anbietet. Die Werkzeuge selbst wurden nicht ausprobiert.
+
+Angaben ändern sich. Prüfe sie vor einer Entscheidung auf den Seiten des Anbieters, die unter diesem Beitrag aufgeführt sind.
+
+## Häufige Fragen
+
+### Was prüft Barrierefrei-Scanner?
+
+Die Startseite schreibt in den häufigen Fragen „Der Scanner analysiert Ihre Website anhand der WCAG 2.1 Erfolgskriterien auf Konformitätsstufe AA“ und „Technisch setzt der Scanner auf axe-core (industrieüblicher Standard) und Playwright für die Browser-Simulation.“ Die AGB nennen „WCAG 2.1/2.2“. Startseite und AGB werden hier so wiedergegeben, wie sie stehen.
+
+<Cta label="Seite prüfen">Gib die Adresse deiner Website ein und sieh, was die Prüfung von außen findet. Die einmalige Prüfung ist kostenlos und braucht kein Konto.</Cta>

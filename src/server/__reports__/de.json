@@ -1,0 +1,2125 @@
+{
+  "counts": {
+    "high": 2,
+    "low": 6,
+    "medium": 2,
+    "ok": 2,
+    "total": 10
+  },
+  "findings": [
+    {
+      "anchor": "legal-imprint-unreachable|https://example.test/impressum",
+      "basis": [
+        {
+          "kind": "statute",
+          "readOn": "2026-11-27",
+          "reference": "DDG § 5 Abs. 1",
+          "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+        }
+      ],
+      "group": "legal-pages",
+      "id": "LE1",
+      "items": [
+        "https://example.test/impressum"
+      ],
+      "kind": "measured",
+      "needsLegalReview": true,
+      "observation": "Der Link zum Impressum führt zu `https://example.test/impressum` und die Seite antwortet mit Status 404. Eine Fehlerseite oder eine Anmeldeseite ist kein frei erreichbares Impressum.",
+      "recommendation": "Die Adresse des Impressums prüfen und dafür sorgen, dass die Seite ohne Anmeldung mit Status 200 antwortet. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+      "ruleId": "legal-imprint-unreachable",
+      "severity": "high",
+      "state": "found",
+      "stepKey": "legal-reach",
+      "title": "Der Link zum Impressum führt nicht zu einer frei erreichbaren Seite",
+      "urls": [
+        "https://example.test/impressum"
+      ],
+      "fix": {
+        "change": "Das Ziel des Impressum-Links korrigieren, sodass die Seite ohne Anmeldung mit Status 200 antwortet. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+        "examples": [],
+        "location": "server",
+        "requiresHumanReview": true,
+        "verify": "Der Aufruf der Impressum-Adresse ohne Anmeldung liefert Status 200 und die Impressumsseite."
+      }
+    },
+    {
+      "anchor": "legal-privacy-link-not-found|https://example.test",
+      "basis": [
+        {
+          "kind": "statute",
+          "readOn": "2026-11-27",
+          "reference": "DSGVO Art. 12 Abs. 1",
+          "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+        }
+      ],
+      "group": "legal-pages",
+      "id": "LE2",
+      "items": [
+        "https://example.test"
+      ],
+      "kind": "measured",
+      "needsLegalReview": true,
+      "observation": "Auf den gelesenen Seiten von `https://example.test` wurde kein Link gefunden, dessen Text oder Adresse auf eine Datenschutzerklärung hinweist.",
+      "recommendation": "Eine Datenschutzerklärung von jeder Seite aus verlinken, am besten in der Fußzeile. Art. 12 Abs. 1 DSGVO nennt eine leicht zugängliche Form. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+      "ruleId": "legal-privacy-link-not-found",
+      "severity": "high",
+      "state": "not-found-by-text-search",
+      "stepKey": "legal-reach",
+      "title": "Kein Link zur Datenschutzerklärung gefunden",
+      "urls": [
+        "https://example.test"
+      ],
+      "fix": {
+        "change": "Eine Datenschutzerklärung anlegen und im Footer jeder Seite verlinken. Entscheiden und freigeben muss das die oder der Datenschutzbeauftragte oder eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+        "examples": [
+          {
+            "code": "<footer>\n  <a href=\"/datenschutz\">Datenschutzerklärung</a>\n</footer>",
+            "language": "html",
+            "note": "Der Link steht im Footer jeder Seite."
+          }
+        ],
+        "location": "html",
+        "requiresHumanReview": true,
+        "verify": "Der Quelltext der Startseite und einer Unterseite enthält einen Link `<a>` auf die Datenschutzerklärung, die mit Status 200 antwortet."
+      }
+    },
+    {
+      "anchor": "legal-dispute-notice-not-found|https://example.test",
+      "basis": [
+        {
+          "kind": "statute",
+          "readOn": "2026-11-27",
+          "reference": "VSBG § 36 Abs. 1 bis 3",
+          "url": "https://www.gesetze-im-internet.de/vsbg/__36.html"
+        }
+      ],
+      "group": "legal-pages",
+      "id": "LE3",
+      "items": [
+        "https://example.test"
+      ],
+      "kind": "owner-question",
+      "needsLegalReview": true,
+      "observation": "Auf den gelesenen Seiten von `https://example.test` wurde kein Hinweis zur Verbraucherschlichtung gefunden. VSBG § 36 Abs. 1 verlangt von einem Unternehmer mit Webseite oder Allgemeinen Geschäftsbedingungen, Verbraucher zu informieren, ob er zur Teilnahme bereit oder verpflichtet ist. Ob das hier gilt, hängt davon ab, ob an Verbraucher verkauft wird. Nach Abs. 3 entfällt die Pflicht aus Abs. 1 Nr. 1 bei zehn oder weniger Beschäftigten am 31. Dezember des Vorjahres, die Pflicht aus Nr. 2 nicht.",
+      "recommendation": "Klären, ob an Verbraucher verkauft wird, wie viele Personen beschäftigt sind und ob eine Pflicht oder Zusage zur Teilnahme besteht, und den Hinweis dann ins Impressum oder zu den Geschäftsbedingungen setzen. Das Gesetz enthält keine Mustertexte. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+      "ruleId": "legal-dispute-notice-not-found",
+      "severity": "medium",
+      "state": "owner-question",
+      "stepKey": "legal-disputes",
+      "title": "Frage zum Hinweis auf die Verbraucherschlichtung",
+      "urls": [
+        "https://example.test"
+      ],
+      "fix": {
+        "change": "Klären, ob die Website an Verbraucher verkauft, wie viele Personen beschäftigt sind und ob eine Pflicht oder Bereitschaft zur Teilnahme besteht, und danach den Hinweis im Impressum oder in den Bedingungen ergänzen. Entscheiden und freigeben muss das eine Rechtsanwältin oder ein Rechtsanwalt, ein Entwurf ist vorher möglich.",
+        "examples": [],
+        "location": "process",
+        "requiresHumanReview": true,
+        "verify": "Im Impressum oder in den Bedingungen steht ein Absatz zur Verbraucherschlichtung, oder es ist dokumentiert, warum keiner nötig ist."
+      }
+    },
+    {
+      "anchor": "seo-canonical-missing|https://example.test/|rel=canonical",
+      "basis": [
+        {
+          "kind": "guidance",
+          "reference": "Dokumentation der Suchmaschinen zu kanonischen Adressen"
+        }
+      ],
+      "group": "seo",
+      "id": "SE1",
+      "items": [
+        "https://example.test/",
+        "rel=canonical"
+      ],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "`https://example.test/` nennt keine kanonische Adresse (`rel=canonical`).",
+      "recommendation": "Auf jeder Seite die bevorzugte Adresse als Canonical-Link angeben, damit Varianten derselben Seite nicht einzeln gelistet werden.",
+      "ruleId": "seo-canonical-missing",
+      "severity": "low",
+      "state": "found",
+      "stepKey": "technical-basics",
+      "title": "Eine Seite hat keine kanonische Adresse",
+      "urls": [
+        "https://example.test/"
+      ],
+      "fix": {
+        "change": "Im `<head>` jeder Seite einen `<link rel=canonical>` mit der bevorzugten, vollständigen Adresse der Seite ergänzen.",
+        "examples": [
+          {
+            "code": "<link rel=\"canonical\" href=\"https://example.com/seite\">",
+            "language": "html"
+          }
+        ],
+        "location": "html",
+        "requiresHumanReview": false,
+        "verify": "Der Quelltext der Seite enthält genau einen `<link rel=canonical>`, dessen `href` die eigene Adresse der Seite ist."
+      },
+      "listedAs": "https://example.test/",
+      "page": "https://example.test/"
+    },
+    {
+      "anchor": "seo-favicon-missing|https://example.test/favicon.ico",
+      "basis": [
+        {
+          "kind": "guidance",
+          "reference": "Dokumentation der Suchmaschinen zu Favicons"
+        }
+      ],
+      "group": "seo",
+      "id": "SE2",
+      "items": [
+        "https://example.test/favicon.ico"
+      ],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "Die Startseite nennt kein Favicon, und `https://example.test/favicon.ico` liefert kein Bild. Im Browsertab und in Lesezeichen erscheint dann ein Platzhalter.",
+      "recommendation": "Ein Favicon bereitstellen, entweder unter `/favicon.ico` oder über ein `<link>`-Element mit `rel=icon` im `<head>`.",
+      "ruleId": "seo-favicon-missing",
+      "severity": "low",
+      "state": "found",
+      "stepKey": "seo-metadata",
+      "title": "Die Website hat kein Favicon",
+      "urls": [
+        "https://example.test/favicon.ico"
+      ],
+      "fix": {
+        "change": "Ein Favicon im Wurzelverzeichnis unter `/favicon.ico` ablegen oder im `<head>` mit einem `<link>`-Element mit `rel=icon` auf eine Bilddatei verweisen.",
+        "examples": [
+          {
+            "code": "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+            "language": "html"
+          }
+        ],
+        "location": "html",
+        "requiresHumanReview": false,
+        "verify": "Im Quelltext der Startseite steht ein `<link rel=icon>` mit einer Adresse, die ein Bild liefert, oder `/favicon.ico` liefert ein Bild."
+      }
+    },
+    {
+      "anchor": "seo-meta-description-missing|https://example.test/",
+      "basis": [
+        {
+          "kind": "guidance",
+          "reference": "Dokumentation der Suchmaschinen zu Textausschnitten in den Ergebnissen"
+        }
+      ],
+      "group": "seo",
+      "id": "SE3",
+      "items": [
+        "https://example.test/"
+      ],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "`https://example.test/` hat keine Meta-Beschreibung. Suchmaschinen wählen dann selbst einen Textausschnitt für die Ergebnisliste.",
+      "recommendation": "Eine kurze, auf die Seite zugeschnittene Beschreibung im Meta-Tag `description` ergänzen.",
+      "ruleId": "seo-meta-description-missing",
+      "severity": "low",
+      "state": "found",
+      "stepKey": "seo-metadata",
+      "title": "Eine Seite hat keine Meta-Beschreibung",
+      "urls": [
+        "https://example.test/"
+      ],
+      "fix": {
+        "change": "Im `<head>` jeder Seite ein Meta-Tag `description` mit einer kurzen, auf die Seite zugeschnittenen Beschreibung ergänzen.",
+        "examples": [
+          {
+            "code": "<meta name=\"description\" content=\"Kurze Beschreibung dieser Seite.\">",
+            "language": "html"
+          }
+        ],
+        "location": "html",
+        "requiresHumanReview": false,
+        "verify": "Der Quelltext der Seite enthält ein `<meta name=description>` mit nicht leerem `content`."
+      },
+      "listedAs": "https://example.test/",
+      "page": "https://example.test/"
+    },
+    {
+      "anchor": "seo-og-tags-missing|https://example.test/|og:image|og:title|twitter:card",
+      "basis": [
+        {
+          "kind": "guidance",
+          "reference": "Open-Graph-Protokoll"
+        }
+      ],
+      "group": "seo",
+      "id": "SE4",
+      "items": [
+        "https://example.test/",
+        "og:image",
+        "og:title",
+        "twitter:card"
+      ],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "`https://example.test/` setzt keine Angaben für geteilte Links (weder `og:title` noch `og:image` noch `twitter:card`).",
+      "recommendation": "Titel, Beschreibung und Vorschaubild über Open-Graph-Tags angeben, damit geteilte Links so erscheinen, wie die Seite es will.",
+      "ruleId": "seo-og-tags-missing",
+      "severity": "low",
+      "state": "found",
+      "stepKey": "seo-metadata",
+      "title": "Die Startseite hat keine Open-Graph-Angaben",
+      "urls": [
+        "https://example.test/"
+      ],
+      "fix": {
+        "change": "Im `<head>` der Startseite die Meta-Tags `og:title`, `og:description` und `og:image` ergänzen, `og:image` mit der vollständigen Adresse eines Vorschaubilds.",
+        "examples": [
+          {
+            "code": "<meta property=\"og:title\" content=\"Beispiel GmbH\">\n<meta property=\"og:description\" content=\"Kurze Beschreibung der Seite.\">\n<meta property=\"og:image\" content=\"https://example.com/vorschau.jpg\">",
+            "language": "html"
+          }
+        ],
+        "location": "html",
+        "requiresHumanReview": false,
+        "verify": "Der Quelltext der Startseite enthält `<meta property=og:title>` und `<meta property=og:image>`, und die Adresse des Bildes liefert ein Bild."
+      },
+      "listedAs": "https://example.test/",
+      "page": "https://example.test/"
+    },
+    {
+      "anchor": "seo-viewport-missing|https://example.test/|viewport",
+      "basis": [
+        {
+          "kind": "guidance",
+          "reference": "Dokumentation der Suchmaschinen zu Seiten für Mobilgeräte"
+        }
+      ],
+      "group": "seo",
+      "id": "SE5",
+      "items": [
+        "https://example.test/",
+        "viewport"
+      ],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "`https://example.test/` hat kein Meta-Tag `viewport`. Ein Handy zeigt die Seite dann als verkleinerte Desktop-Seite.",
+      "recommendation": "Das Meta-Tag `viewport` mit `width=device-width, initial-scale=1` ergänzen.",
+      "ruleId": "seo-viewport-missing",
+      "severity": "low",
+      "state": "found",
+      "stepKey": "seo-metadata",
+      "title": "Eine Seite hat kein Viewport-Meta-Tag",
+      "urls": [
+        "https://example.test/"
+      ],
+      "fix": {
+        "change": "Im `<head>` jeder Seite ein Meta-Tag `viewport` mit `width=device-width, initial-scale=1` ergänzen.",
+        "examples": [
+          {
+            "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "language": "html"
+          }
+        ],
+        "location": "html",
+        "requiresHumanReview": false,
+        "verify": "Der Quelltext der Seite enthält ein `<meta name=viewport>` mit `width=device-width`, und die Seite füllt auf dem Handy die Bildschirmbreite aus."
+      },
+      "listedAs": "https://example.test/",
+      "page": "https://example.test/"
+    },
+    {
+      "anchor": "technical-security-headers-missing|https://example.test/",
+      "basis": [
+        {
+          "kind": "guidance",
+          "reference": "Herstellerdokumentation zu HTTP-Sicherheits-Headern"
+        }
+      ],
+      "group": "technical",
+      "id": "TE1",
+      "items": [
+        "https://example.test/"
+      ],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "Die Startseite `https://example.test/` sendet 6 der 6 geprüften Sicherheits-Header nicht. Es fehlen Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.",
+      "recommendation": "Die fehlenden Header am Webserver oder beim Hosting setzen. Eine Content-Security-Policy vor dem Einsatz testen, weil sie Skripte und Bilder blockieren kann, die die Seite benötigt.",
+      "ruleId": "technical-security-headers-missing",
+      "severity": "medium",
+      "state": "found",
+      "stepKey": "technical-basics",
+      "title": "Sicherheits-Header fehlen",
+      "urls": [
+        "https://example.test/"
+      ],
+      "fix": {
+        "change": "Am Webserver oder beim Hosting die fehlenden Sicherheits-Header in den Antworten der Seite setzen. Eine `Content-Security-Policy` zuerst testen, etwa als `Content-Security-Policy-Report-Only`, weil sie Skripte und Bilder blockieren kann, die die Seite benötigt.",
+        "examples": [
+          {
+            "code": "Strict-Transport-Security: max-age=31536000; includeSubDomains\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nReferrer-Policy: strict-origin-when-cross-origin\nPermissions-Policy: camera=(), microphone=(), geolocation=()",
+            "language": "http"
+          }
+        ],
+        "location": "server",
+        "requiresHumanReview": false,
+        "verify": "Die Antwort der Startseite enthält alle sechs Header, `X-Frame-Options` darf durch `frame-ancestors` in der `Content-Security-Policy` ersetzt sein."
+      }
+    },
+    {
+      "anchor": "technical-integrity-policy-missing|Integrity-Policy|Integrity-Policy-Report-Only|https://example.test/|integrity",
+      "basis": [
+        {
+          "kind": "guidance",
+          "readOn": "2026-11-28",
+          "reference": "Subresource Integrity, Abschnitt 3.8 Integrity-Policy",
+          "url": "https://www.w3.org/TR/sri-2/#integrity-policy-section"
+        },
+        {
+          "kind": "guidance",
+          "readOn": "2026-11-28",
+          "reference": "MDN, Header Integrity-Policy",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy"
+        }
+      ],
+      "group": "technical",
+      "id": "TE2",
+      "items": [
+        "Integrity-Policy",
+        "Integrity-Policy-Report-Only",
+        "https://example.test/",
+        "integrity"
+      ],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "Die Startseite `https://example.test/` sendet weder `Integrity-Policy` noch `Integrity-Policy-Report-Only`. Das ist die Form, die Verstöße nur meldet und nichts blockiert. Der Header zwingt den Browser, Skripte oder Stile ohne Prüfsumme abzulehnen. Er hilft nur, wenn Skripte und Stile von anderen Hosts ein `integrity`-Attribut tragen. Dass er fehlt, ist für sich keine Sicherheitslücke. Nicht alle Browser unterstützen ihn.",
+      "recommendation": "Ob der Header zur Seite passt, entscheiden die Betreiber. Wer ihn einsetzen will, beginnt mit `Integrity-Policy-Report-Only` und `blocked-destinations=(script)` und wertet die Meldungen aus, denn die Richtlinie lehnt jedes Skript ohne `integrity`-Angabe ab, auch das vom eigenen Host.",
+      "ruleId": "technical-integrity-policy-missing",
+      "severity": "low",
+      "state": "found",
+      "stepKey": "technical-basics",
+      "title": "Kein Integrity-Policy-Header gesetzt",
+      "urls": [
+        "https://example.test/"
+      ],
+      "fix": {
+        "change": "Die Betreiber entscheiden, ob der Header zur Seite passt. Wer ihn einsetzen will, setzt in der Antwort der Startseite zuerst `Integrity-Policy-Report-Only` und wertet die Meldungen aus, bevor `Integrity-Policy` gesetzt wird, weil die Richtlinie jedes Skript ohne `integrity`-Angabe ablehnt.",
+        "examples": [
+          {
+            "code": "Integrity-Policy-Report-Only: blocked-destinations=(script), endpoints=(default)",
+            "language": "http"
+          }
+        ],
+        "location": "server",
+        "requiresHumanReview": false,
+        "verify": "Die Antwort der Startseite enthält `Integrity-Policy-Report-Only` oder `Integrity-Policy`, und Skripte tragen ein `integrity`-Attribut."
+      }
+    }
+  ],
+  "fine": [
+    {
+      "anchor": "legal-imprint-link-everywhere|https://example.test/impressum",
+      "basis": [
+        {
+          "kind": "statute",
+          "readOn": "2026-11-27",
+          "reference": "DDG § 5 Abs. 1",
+          "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+        },
+        {
+          "kind": "convention",
+          "reference": "Zwei Klicks als Richtwert, das Gesetz nennt keine Zahl"
+        }
+      ],
+      "group": "legal-pages",
+      "id": "LE4",
+      "items": [
+        "https://example.test/impressum"
+      ],
+      "kind": "measured",
+      "needsLegalReview": true,
+      "observation": "Alle 1 gelesenen Seiten enthalten einen Link zum Impressum (`https://example.test/impressum`).",
+      "recommendation": "Nichts zu tun. Das ist eine Schlagwortsuche und keine Rechtsprüfung.",
+      "ruleId": "legal-imprint-link-everywhere",
+      "severity": "ok",
+      "state": "ok",
+      "stepKey": "legal-reach",
+      "title": "Das Impressum ist von jeder gelesenen Seite direkt verlinkt",
+      "urls": [
+        "https://example.test/impressum"
+      ]
+    },
+    {
+      "anchor": "seo-ai-crawlers",
+      "basis": [
+        {
+          "kind": "guidance",
+          "readOn": "2026-12-06",
+          "reference": "Crawler-Dokumentation von OpenAI",
+          "url": "https://developers.openai.com/api/docs/bots"
+        },
+        {
+          "kind": "guidance",
+          "readOn": "2026-12-06",
+          "reference": "Crawler-Dokumentation von Anthropic",
+          "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+        },
+        {
+          "kind": "guidance",
+          "readOn": "2026-12-06",
+          "reference": "Crawler-Dokumentation von Perplexity",
+          "url": "https://docs.perplexity.ai/guides/bots"
+        },
+        {
+          "kind": "guidance",
+          "readOn": "2026-12-06",
+          "reference": "Crawler-Dokumentation von Google",
+          "url": "https://developers.google.com/crawling/docs/google-extended"
+        },
+        {
+          "kind": "guidance",
+          "readOn": "2026-12-06",
+          "reference": "Crawler-Dokumentation von Apple",
+          "url": "https://support.apple.com/en-us/119829"
+        },
+        {
+          "kind": "guidance",
+          "readOn": "2026-12-06",
+          "reference": "Crawler-Dokumentation von Common Crawl",
+          "url": "https://commoncrawl.org/ccbot"
+        },
+        {
+          "kind": "guidance",
+          "readOn": "2026-12-06",
+          "reference": "Crawler-Dokumentation von Meta",
+          "url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        }
+      ],
+      "group": "seo",
+      "id": "SE6",
+      "items": [],
+      "kind": "measured",
+      "needsLegalReview": false,
+      "observation": "Nach der robots.txt der Website sind für das Training von KI-Modellen gesperrt: –, erlaubt: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, meta-externalagent. Für die Suche von KI-Assistenten gesperrt: –, erlaubt: OAI-SearchBot, Claude-SearchBot, PerplexityBot, meta-webindexer. Für Abrufe im Auftrag eines Nutzers gesperrt: –, erlaubt: Claude-User, meta-externalfetcher. Für ein offenes Webarchiv gesperrt: –, erlaubt: CCBot. Ein Strich bedeutet, dass keiner dieser Crawler in der Gruppe steht.",
+      "recommendation": "Nichts zu tun. Das ist eine Information, kein Fehler. Wer den Crawlern des Trainings den Zugriff sperrt, bleibt in der Suche von KI-Assistenten sichtbar, solange deren Such-Crawler erlaubt sind. Wer auch diese sperrt, wird dort nicht zitiert. Abrufe im Auftrag eines Nutzers können robots.txt umgehen, weil eine Person sie ausgelöst hat, und eine Sperre ist dort nur eine Bitte.",
+      "ruleId": "seo-ai-crawlers",
+      "severity": "ok",
+      "state": "ok",
+      "stepKey": "seo-metadata",
+      "title": "Zugriff von KI-Crawlern laut robots.txt",
+      "urls": []
+    }
+  ],
+  "locale": "de",
+  "notes": [
+    {
+      "group": "consent",
+      "text": "Regeln mit Stand 2026-12-06. Grundlagen: Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024) der Datenschutzkonferenz (gelesen am 2026-11-27); Googles Dokumentation zum Einwilligungsmodus (gelesen am 2026-12-06)."
+    },
+    {
+      "group": "consent",
+      "text": "Der Digital Omnibus ist ein Vorschlag der EU und noch kein geltendes Recht. Die Regeln wenden ihn nicht an."
+    },
+    {
+      "group": "legal-pages",
+      "text": "Die Prüfungen zu Impressum, Datenschutzerklärung und Werbung suchen nach Wörtern und Formen im Seitentext. Sie sind eine Schlagwortsuche und keine Rechtsprüfung. Ein Ergebnis sagt, was die Suche gefunden hat, nicht was das Recht von dieser Seite verlangt."
+    },
+    {
+      "group": "performance",
+      "text": "Die Ladezeit wurde im Labor gemessen, nicht bei echten Besuchern: auf der Startseite und bis zu vier angepinnten Seiten, jeweils einmal, wie auf einem Mittelklasse-Handy über langsames 4G. Die Werte schwanken von Messung zu Messung um 10 bis 20 Prozent, und Einbettungen von anderen Websites wurden nicht geladen."
+    }
+  ],
+  "notTested": [
+    {
+      "group": "consent",
+      "id": "NT1",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-added-without-click",
+      "state": "not-tested",
+      "title": "Ohne Klick im Banner kommt nach dem erneuten Laden etwas hinzu"
+    },
+    {
+      "group": "consent",
+      "id": "NT2",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-asked-again-after-reject",
+      "state": "not-tested",
+      "title": "Der Banner erscheint nach dem Ablehnen erneut"
+    },
+    {
+      "group": "consent",
+      "id": "NT3",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-button-values",
+      "state": "not-tested",
+      "title": "Messwerte der Schaltflächen zum Akzeptieren und Ablehnen"
+    },
+    {
+      "group": "consent",
+      "id": "NT4",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-choice-changes-nothing",
+      "state": "not-tested",
+      "title": "Die Auswahl im Banner ändert nichts an einigen Verbindungen und Einträgen"
+    },
+    {
+      "group": "consent",
+      "id": "NT5",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-cookie-lifetime",
+      "state": "not-tested",
+      "title": "Das Cookie des Banners enthält eine Kennung und bleibt lange erhalten"
+    },
+    {
+      "group": "consent",
+      "id": "NT6",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-google-consent-after-reject",
+      "state": "not-tested",
+      "title": "Nach dem Ablehnen melden die Google-Tags den Speicher als erlaubt"
+    },
+    {
+      "group": "consent",
+      "id": "NT7",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-google-consent-mode-before-choice",
+      "state": "not-tested",
+      "title": "Vor der Auswahl senden Google-Tags Pings mit dem Status verweigert"
+    },
+    {
+      "group": "consent",
+      "id": "NT8",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-gpc-signal",
+      "state": "not-tested",
+      "title": "Die Seite verhält sich mit dem Signal Global Privacy Control anders"
+    },
+    {
+      "group": "consent",
+      "id": "NT9",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-legal-links-covered",
+      "state": "not-tested",
+      "title": "Ein Link zu Impressum oder Datenschutz ist vom Banner verdeckt"
+    },
+    {
+      "group": "consent",
+      "id": "NT10",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-pre-ticked-toggle",
+      "state": "not-tested",
+      "title": "Ein Schalter ist vor jeder Eingabe gesetzt"
+    },
+    {
+      "group": "consent",
+      "id": "NT11",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-reject-first-layer",
+      "state": "not-tested",
+      "title": "Auf der ersten Ebene des Banners wurde kein Ablehnen gefunden"
+    },
+    {
+      "group": "consent",
+      "id": "NT12",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-reject-label",
+      "state": "not-tested",
+      "title": "Die Schaltfläche zum Ablehnen ist nicht eindeutig benannt"
+    },
+    {
+      "group": "consent",
+      "id": "NT13",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-services-vs-hosts",
+      "state": "not-tested",
+      "title": "Ein gemessener Anbieter taucht im Text der Seite nicht auf"
+    },
+    {
+      "group": "consent",
+      "id": "NT14",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-storage-before-click",
+      "state": "not-tested",
+      "title": "Vor jedem Klick wird etwas auf dem Gerät gespeichert"
+    },
+    {
+      "group": "consent",
+      "id": "NT15",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-third-party-before-click",
+      "state": "not-tested",
+      "title": "Vor jedem Klick wird ein fremder Server kontaktiert"
+    },
+    {
+      "group": "consent",
+      "id": "NT16",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "consent-withdrawal-control",
+      "state": "not-tested",
+      "title": "Eine dauerhafte Möglichkeit zum Widerruf wurde nicht gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT17",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-address-missing",
+      "state": "not-tested",
+      "title": "Im Impressum wurde keine Anschrift per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT18",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-conditional-ask",
+      "state": "not-tested",
+      "title": "Frage zu den Angaben, die nur für bestimmte Anbieter gelten"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT19",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-conditional-keywords",
+      "state": "not-tested",
+      "title": "Frage zu Angaben für Berufe, Zulassung und Medien im Impressum"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT20",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-email-missing",
+      "state": "not-tested",
+      "title": "Im Impressum wurde keine E-Mail-Adresse per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT21",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-items-found",
+      "state": "not-tested",
+      "title": "Im Impressum wurden Angaben nach DDG § 5 per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT22",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-register-missing",
+      "state": "not-tested",
+      "title": "Im Impressum wurde keine Registernummer per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT23",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-representative-missing",
+      "state": "not-tested",
+      "title": "Im Impressum wurde kein Vertretungsberechtigter per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT24",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-second-contact-missing",
+      "state": "not-tested",
+      "title": "Im Impressum wurde neben der E-Mail kein zweiter Kontaktweg per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT25",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-tmg-reference",
+      "state": "not-tested",
+      "title": "Das Impressum nennt noch das Telemediengesetz"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT26",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-vat-id-placeholder",
+      "state": "not-tested",
+      "title": "Im Impressum steht ein Platzhalter statt der Umsatzsteuer-Identifikationsnummer"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT27",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-imprint-vat-id-question",
+      "state": "not-tested",
+      "title": "Frage zur Umsatzsteuer-Identifikationsnummer im Impressum"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT28",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-automated-decision-question",
+      "state": "not-tested",
+      "title": "Frage zu automatisierten Entscheidungen in der Datenschutzerklärung"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT29",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-complaint-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurde das Beschwerderecht per Textsuche nicht gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT30",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-controller-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurde der Verantwortliche per Textsuche nicht gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT31",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-dpo-question",
+      "state": "not-tested",
+      "title": "Frage zum Datenschutzbeauftragten in der Datenschutzerklärung"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT32",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-items-found",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurden Angaben nach Art. 13 DSGVO per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT33",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-legal-basis-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurde keine Rechtsgrundlage per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT34",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-legitimate-interest-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurden die berechtigten Interessen per Textsuche nicht gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT35",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-recipients-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurden keine Empfänger per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT36",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-required-data-question",
+      "state": "not-tested",
+      "title": "Frage zur Pflicht, Daten bereitzustellen, in der Datenschutzerklärung"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT37",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-retention-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurde keine Speicherdauer per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT38",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-rights-incomplete",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurden nicht alle Betroffenenrechte per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT39",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "legal-privacy-service-not-named",
+      "state": "not-tested",
+      "title": "Geladene Dienste stehen nicht in der Datenschutzerklärung"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT40",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "legal-privacy-service-not-seen",
+      "state": "not-tested",
+      "title": "Die Datenschutzerklärung nennt Dienste, die der Browser nicht geladen hat"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT41",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "legal-privacy-service-possibly-not-named",
+      "state": "not-tested",
+      "title": "Geladene Dienste stehen möglicherweise nicht in der Datenschutzerklärung"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT42",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-third-country-hedged",
+      "state": "not-tested",
+      "title": "Die Datenschutzerklärung nennt Drittländer nur im Konjunktiv"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT43",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-third-country-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurde nichts zu Drittländern per Textsuche gefunden"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT44",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-ttdsg-reference",
+      "state": "not-tested",
+      "title": "Die Datenschutzerklärung nennt noch das TTDSG"
+    },
+    {
+      "group": "legal-pages",
+      "id": "NT45",
+      "reason": "Die Seite, die dafür gelesen werden müsste, wurde nicht gefunden.",
+      "reasonCode": "no-legal-page",
+      "ruleId": "legal-privacy-withdrawal-missing",
+      "state": "not-tested",
+      "title": "In der Datenschutzerklärung wurde das Widerrufsrecht per Textsuche nicht gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT46",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-age-check-question",
+      "state": "not-applicable",
+      "title": "Frage zur Altersprüfung bei Tabakwaren und nikotinhaltigen Erzeugnissen"
+    },
+    {
+      "group": "shop",
+      "id": "NT47",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-battery-information-question",
+      "state": "not-applicable",
+      "title": "Frage zu den Informationen über Altbatterien beim Verkauf von Batterien"
+    },
+    {
+      "group": "shop",
+      "id": "NT48",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-cancellation-button-label-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zur Beschriftung der Kündigungsschaltfläche"
+    },
+    {
+      "group": "shop",
+      "id": "NT49",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-cancellation-button-missing",
+      "state": "not-applicable",
+      "title": "Keine Kündigungsschaltfläche auf den gelesenen Seiten gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT50",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-cancellation-confirm-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zur Bestätigung der Kündigung"
+    },
+    {
+      "group": "shop",
+      "id": "NT51",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-checkout-delivery-missing",
+      "state": "not-applicable",
+      "title": "Zu Beginn des Bestellvorgangs sind keine Lieferbeschränkungen genannt"
+    },
+    {
+      "group": "shop",
+      "id": "NT52",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-checkout-payment-missing",
+      "state": "not-applicable",
+      "title": "Zu Beginn des Bestellvorgangs sind keine Zahlungsmittel genannt"
+    },
+    {
+      "group": "shop",
+      "id": "NT53",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-delivery-time-missing",
+      "state": "not-applicable",
+      "title": "Keine Angabe zur Lieferzeit gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT54",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-energy-label-question",
+      "state": "not-applicable",
+      "title": "Frage zum Energielabel und zum Produktdatenblatt im Angebot"
+    },
+    {
+      "group": "shop",
+      "id": "NT55",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-lowest-price-missing",
+      "state": "not-applicable",
+      "title": "Preissenkung ohne Angabe des niedrigsten Preises der letzten 30 Tage gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT56",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-net-price-shown",
+      "state": "not-applicable",
+      "title": "Preise werden mit dem Zusatz „zzgl. MwSt.“ oder als Nettopreis angezeigt"
+    },
+    {
+      "group": "shop",
+      "id": "NT57",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-order-button-label-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zur Beschriftung der Bestellschaltfläche"
+    },
+    {
+      "group": "shop",
+      "id": "NT58",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-order-button-vague",
+      "state": "not-applicable",
+      "title": "Eine Bestellschaltfläche trägt eine Beschriftung, die zur rechtlichen Prüfung ansteht"
+    },
+    {
+      "group": "shop",
+      "id": "NT59",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-packaging-register-question",
+      "state": "not-applicable",
+      "title": "Frage zur Registrierung im Verpackungsregister LUCID"
+    },
+    {
+      "group": "shop",
+      "id": "NT60",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-price-missing-at-product",
+      "state": "not-applicable",
+      "title": "Auf einer Produktseite wurde kein Preis im Text gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT61",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-product-safety-question",
+      "state": "not-applicable",
+      "title": "Frage zu den Angaben zu Hersteller und Produktsicherheit im Angebot"
+    },
+    {
+      "group": "shop",
+      "id": "NT62",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-return-cost-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zu den Kosten der Rücksendung"
+    },
+    {
+      "group": "shop",
+      "id": "NT63",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-shipping-notice-missing",
+      "state": "not-applicable",
+      "title": "Kein Hinweis auf Versandkosten gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT64",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-subscription-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zu Abos und Mitgliedschaften"
+    },
+    {
+      "group": "shop",
+      "id": "NT65",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-terms-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zu den Allgemeinen Geschäftsbedingungen"
+    },
+    {
+      "group": "shop",
+      "id": "NT66",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-textile-fibre-question",
+      "state": "not-applicable",
+      "title": "Frage zur Angabe der Faserzusammensetzung bei Textilerzeugnissen im Angebot"
+    },
+    {
+      "group": "shop",
+      "id": "NT67",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-unit-price-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zum Grundpreis bei einer Ware mit Mengenangabe"
+    },
+    {
+      "group": "shop",
+      "id": "NT68",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-vat-notice-missing",
+      "state": "not-applicable",
+      "title": "Kein Hinweis auf die enthaltene Umsatzsteuer gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT69",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-weee-number-missing",
+      "state": "not-applicable",
+      "title": "Keine WEEE-Registrierungsnummer bei einem angebotenen Elektrogerät gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT70",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-withdrawal-confirm-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zur Bestätigung des Widerrufs"
+    },
+    {
+      "group": "shop",
+      "id": "NT71",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-withdrawal-form-missing",
+      "state": "not-applicable",
+      "title": "Kein Muster-Widerrufsformular im Text der Widerrufsinformation gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT72",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-withdrawal-function-label-question",
+      "state": "not-applicable",
+      "title": "Offene Frage zur Beschriftung der Widerrufsfunktion"
+    },
+    {
+      "group": "shop",
+      "id": "NT73",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-withdrawal-function-missing",
+      "state": "not-applicable",
+      "title": "Keine Widerrufsfunktion auf den gelesenen Seiten gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT74",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-withdrawal-page-missing",
+      "state": "not-applicable",
+      "title": "Keine Widerrufsbelehrung auf den gelesenen Seiten gefunden"
+    },
+    {
+      "group": "shop",
+      "id": "NT75",
+      "reason": "Die Seite sieht nicht nach einem Online-Shop aus, daher gilt die Prüfung hier nicht.",
+      "reasonCode": "no-shop",
+      "ruleId": "shop-withdrawal-period-missing",
+      "state": "not-applicable",
+      "title": "Die Widerrufsfrist wird im Text der Widerrufsinformation nicht genannt"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT76",
+      "reason": "Menüs und Dialoge, die geschlossen waren, wurden nicht geprüft. Dasselbe gilt für Inhalte in eingebetteten Frames. Betroffen sind die geprüften Seiten (Anzahl 0), denn axe-core prüft keine verborgenen Bereiche.",
+      "reasonCode": "method-note",
+      "ruleId": "a11y-closed-regions",
+      "state": "not-tested",
+      "title": "Geschlossene Menüs und Dialoge wurden nicht geprüft"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT77",
+      "reason": "Für 24 von 55 Erfolgskriterien der WCAG 2.2 (Stufe A und AA) gibt es eine automatische Regel von axe-core 4.14.1 oder einen Test im Browser, für 23 von 50 der WCAG 2.1 als Grundlage. Die Tests im Browser prüfen Umbruch bei 320 Pixeln, Textabstände und Tastaturfokus auf den ersten Seiten der Auswahl. Die übrigen Kriterien muss eine Person prüfen. Eine Regel zu einem Kriterium prüft oft nur einen Teil davon, auch dafür braucht es eine Person. Ohne automatische Regel sind folgende Kriterien: 1.2.1 Audio-only and Video-only (Prerecorded), 1.2.3 Audio Description or Media Alternative (Prerecorded), 1.2.4 Captions (Live), 1.2.5 Audio Description (Prerecorded), 1.3.2 Meaningful Sequence, 1.3.3 Sensory Characteristics, 1.3.4 Orientation, 1.4.5 Images of Text, 1.4.11 Non-text Contrast, 1.4.13 Content on Hover or Focus, 2.1.2 No Keyboard Trap, 2.1.4 Character Key Shortcuts, 2.3.1 Three Flashes or Below Threshold, 2.4.5 Multiple Ways, 2.4.6 Headings and Labels, 2.4.11 Focus Not Obscured (Minimum), 2.5.1 Pointer Gestures, 2.5.2 Pointer Cancellation, 2.5.4 Motion Actuation, 2.5.7 Dragging Movements, 3.2.1 On Focus, 3.2.2 On Input, 3.2.3 Consistent Navigation, 3.2.4 Consistent Identification, 3.2.6 Consistent Help, 3.3.1 Error Identification, 3.3.3 Error Suggestion, 3.3.4 Error Prevention (Legal, Financial, Data), 3.3.7 Redundant Entry, 3.3.8 Accessible Authentication (Minimum), 4.1.3 Status Messages. Dass kein Overlay-Widget für Barrierefreiheit gefunden wurde, heißt nicht, dass keines geladen wird. Die Prüfung sieht nur Adressen im Quelltext und vor jedem Klick, kein Widget, das erst nach einer Einwilligung nachgeladen wird. Weder das BFSG noch die zugehörige Verordnung nennt einen Standard. Nach § 4 BFSG wird die Erfüllung der Anforderungen vermutet, wenn harmonisierte Normen eingehalten werden, deren Fundstellen im Amtsblatt der Europäischen Union veröffentlicht sind. Diese Prüfung nimmt WCAG 2.1 AA als Grundlage.",
+      "reasonCode": "method-note",
+      "ruleId": "a11y-coverage",
+      "state": "not-tested",
+      "title": "Für 24 von 55 Erfolgskriterien gibt es eine automatische Regel"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT78",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "a11y-info-page-barriers",
+      "state": "not-tested",
+      "title": "Auf der Seite wurde per Textsuche kein Wort für bekannte Barrieren gefunden"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT79",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "a11y-info-page-enforcement",
+      "state": "not-tested",
+      "title": "Auf der Seite wurde per Textsuche kein Wort für ein Beschwerde- oder Schlichtungsverfahren gefunden"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT80",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "a11y-info-page-feedback",
+      "state": "not-tested",
+      "title": "Auf der Seite wurde per Textsuche kein Wort für einen Weg gefunden, Barrieren zu melden"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT81",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "a11y-info-page-requirements",
+      "state": "not-tested",
+      "title": "Auf der Seite wurde per Textsuche kein Wort dafür gefunden, wie die Anforderungen erfüllt werden"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT82",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "a11y-overlay-widget",
+      "state": "not-tested",
+      "title": "Ein Overlay-Widget für Barrierefreiheit wurde gefunden"
+    },
+    {
+      "group": "accessibility",
+      "id": "NT83",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "a11y-page-not-scanned",
+      "state": "not-tested",
+      "title": "Eine Seite wurde nicht auf Barrierefreiheit geprüft"
+    },
+    {
+      "group": "performance",
+      "id": "NT84",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "performance-page-not-measured",
+      "state": "not-tested",
+      "title": "Eine Seite wurde nicht auf Ladezeit geprüft"
+    },
+    {
+      "group": "seo",
+      "id": "NT85",
+      "reason": "Es wurde keine Sitemap gefunden, also gibt es nichts zu vergleichen.",
+      "reasonCode": "no-sitemap",
+      "ruleId": "seo-nav-page-not-in-sitemap",
+      "state": "not-applicable",
+      "title": "Eine Seite aus der Navigation fehlt in der Sitemap"
+    },
+    {
+      "group": "seo",
+      "id": "NT86",
+      "reason": "Es wurde keine Sitemap gefunden, also gibt es nichts zu vergleichen.",
+      "reasonCode": "no-sitemap",
+      "ruleId": "seo-sitemap-broken-urls",
+      "state": "not-applicable",
+      "title": "Die Sitemap nennt Seiten, die nicht erreichbar sind oder weiterleiten"
+    },
+    {
+      "group": "technical",
+      "id": "NT87",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "technical-cookie-samesite-none-insecure",
+      "state": "not-tested",
+      "title": "Ein Cookie mit SameSite=None wird vom Browser verworfen"
+    },
+    {
+      "group": "technical",
+      "id": "NT88",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "technical-cookie-secure-missing",
+      "state": "not-tested",
+      "title": "Eigene Cookies ohne Secure-Attribut"
+    },
+    {
+      "group": "technical",
+      "id": "NT89",
+      "reason": "Für diese Prüfung stand kein Browser zur Verfügung.",
+      "reasonCode": "browser-unavailable",
+      "ruleId": "technical-cookie-session-httponly",
+      "state": "not-tested",
+      "title": "Ein Cookie, das nach Sitzung oder Anmeldung aussieht, hat kein HttpOnly-Attribut"
+    },
+    {
+      "group": "technical",
+      "id": "NT90",
+      "reason": "Diese Prüfung fragt feste Adressen der Website ab. Das tut Lanthari nur bei den Prüfungen einer bestätigten Domain, nicht bei der kostenlosen Prüfung.",
+      "reasonCode": "not-verified",
+      "ruleId": "technical-exposed-repository",
+      "state": "not-tested",
+      "title": "Ein Ordner der Versionsverwaltung ist abrufbar"
+    },
+    {
+      "group": "technical",
+      "id": "NT91",
+      "reason": "Diese Prüfung fragt feste Adressen der Website ab. Das tut Lanthari nur bei den Prüfungen einer bestätigten Domain, nicht bei der kostenlosen Prüfung.",
+      "reasonCode": "not-verified",
+      "ruleId": "technical-security-txt-missing",
+      "state": "not-tested",
+      "title": "Es gibt keine security.txt"
+    },
+    {
+      "group": "technical",
+      "id": "NT92",
+      "reason": "Nach dem Quelltext läuft die Seite nicht mit WordPress.",
+      "reasonCode": "no-wordpress",
+      "ruleId": "technical-wordpress-users-public",
+      "state": "not-applicable",
+      "title": "Die WordPress-Nutzerliste ist öffentlich"
+    },
+    {
+      "group": "technical",
+      "id": "NT93",
+      "reason": "Nach dem Quelltext läuft die Seite nicht mit WordPress.",
+      "reasonCode": "no-wordpress",
+      "ruleId": "technical-wordpress-version-in-assets",
+      "state": "not-applicable",
+      "title": "Dateiadressen verraten eine Vorabversion von WordPress"
+    }
+  ],
+  "pages": {
+    "known": 2,
+    "notReached": 0,
+    "read": 2,
+    "sections": 1
+  },
+  "pagesChecked": 8,
+  "rulesAsOf": "2026-12-27",
+  "rulesVersion": 59,
+  "scannedOn": "2026-12-13",
+  "schemaVersion": 1,
+  "services": {
+    "framed": [],
+    "known": [],
+    "measured": false,
+    "unknown": []
+  },
+  "site": "example.test",
+  "sources": [
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "BattDG § 24 Abs. 3",
+      "url": "https://www.gesetze-im-internet.de/battdg/__24.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "BFSG § 14 Abs. 1 Nr. 2, Anlage 3 Nr. 1 c)",
+      "url": "https://www.gesetze-im-internet.de/bfsg/anlage_3.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "BFSG § 32 Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/bfsg/__32.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "BFSG § 34 Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/bfsg/__34.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 312i",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312i.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 312j Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312j.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 312j Abs. 3",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312j.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 312k Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 312k Abs. 1 und 2",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 312k Abs. 2",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 355 Abs. 2",
+      "url": "https://www.gesetze-im-internet.de/bgb/__355.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 356 Abs. 3",
+      "url": "https://www.gesetze-im-internet.de/bgb/__356.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 356a Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/bgb/__356a.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 356a Abs. 3",
+      "url": "https://www.gesetze-im-internet.de/bgb/__356a.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGB § 357 Abs. 5",
+      "url": "https://www.gesetze-im-internet.de/bgb/__357.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "BGBl. 2024 I Nr. 149 Art. 37 (DDG ersetzt das TMG)",
+      "url": "https://www.recht.bund.de/bgbl/1/2024/149/regelungstext.pdf"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-27",
+      "reference": "BGBl. 2024 I Nr. 149 Art. 8 Nr. 1 (das TTDSG heißt TDDDG)",
+      "url": "https://www.gesetze-im-internet.de/ttdsg/BJNR198210021.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DDG § 5 Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DDG § 5 Abs. 1 Nr. 1",
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DDG § 5 Abs. 1 Nr. 2",
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DDG § 5 Abs. 1 Nr. 3, 5, 7 und 8",
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DDG § 5 Abs. 1 Nr. 4",
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DDG § 5 Abs. 1 Nr. 6",
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 12 Abs. 1",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 1 Buchstabe a",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 1 Buchstabe b",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 1 Buchstabe c",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 1 Buchstabe d",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 1 Buchstabe e",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 1 Buchstabe f",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 1 und 2",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 2 Buchstabe a",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 2 Buchstabe b",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 2 Buchstabe c",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 2 Buchstabe d",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 2 Buchstabe e",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 13 Abs. 2 Buchstabe f",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "DSGVO Art. 32 Abs. 1 und 2",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 4 Nr. 11",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 6 Abs. 1",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "DSGVO Art. 7 Abs. 3",
+      "url": "https://publications.europa.eu/resource/celex/02016R0679-20160504"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "EGBGB Anlage 1",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/BJNR006049896.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "EGBGB Anlage 2",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/BJNR006049896.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "EGBGB Art. 246a § 1 Abs. 1 Satz 1 Nr. 10",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "EGBGB Art. 246a § 1 Abs. 2 Satz 1 Nr. 1",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "EGBGB Art. 246a § 1 Abs. 2 Satz 1 Nr. 2",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-05",
+      "reference": "ElektroG § 3 Nr. 9",
+      "url": "https://www.gesetze-im-internet.de/elektrog_2015/__3.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-05",
+      "reference": "ElektroG § 6 Abs. 2 und 3",
+      "url": "https://www.gesetze-im-internet.de/elektrog_2015/__6.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-05",
+      "reference": "JuSchG § 1 Abs. 4",
+      "url": "https://www.gesetze-im-internet.de/juschg/__1.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-05",
+      "reference": "JuSchG § 10 Abs. 3 und 4",
+      "url": "https://www.gesetze-im-internet.de/juschg/__10.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "PAngV § 10 Abs. 4",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/__10.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "PAngV § 11 Abs. 1 und 4",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/__11.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "PAngV § 3 Abs. 1 und § 2 Nr. 3",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/__3.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "PAngV § 4 Abs. 1 und 3",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/__4.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "PAngV § 5 Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/__5.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "PAngV § 6 Abs. 1 Nr. 1",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/__6.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "PAngV § 6 Abs. 1 Nr. 2 und Abs. 2",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/__6.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "TDDDG § 25 Abs. 1",
+      "url": "https://www.gesetze-im-internet.de/ttdsg/__25.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "Verordnung (EU) 1007/2011 Art. 16 Abs. 1",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32011R1007"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "Verordnung (EU) 2017/1369 Art. 5 Abs. 1",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32017R1369"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "Verordnung (EU) 2020/740 Art. 6 Abs. 7",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32020R0740"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-21",
+      "reference": "Verordnung (EU) 2023/1542 Art. 74 Abs. 4",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32023R1542"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-20",
+      "reference": "Verordnung (EU) 2023/988 Art. 19",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32023R0988"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-12-05",
+      "reference": "VerpackDG § 6 Abs. 1 und 4",
+      "url": "https://www.gesetze-im-internet.de/verpackdg/__6.html"
+    },
+    {
+      "kind": "statute",
+      "readOn": "2026-11-27",
+      "reference": "VSBG § 36 Abs. 1 bis 3",
+      "url": "https://www.gesetze-im-internet.de/vsbg/__36.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "axe-core, API-Dokumentation zu Ergebnistypen und Tags",
+      "url": "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "BGG § 12b Abs. 2 Nr. 1 (Pflicht öffentlicher Stellen des Bundes, hier als Muster: nicht barrierefreie Inhalte, Gründe und Alternativen)",
+      "url": "https://www.gesetze-im-internet.de/bgg/__12b.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "BGG § 12b Abs. 2 Nr. 2 (Pflicht öffentlicher Stellen des Bundes, hier als Muster: Kontakt für Rückmeldungen zu Barrieren)",
+      "url": "https://www.gesetze-im-internet.de/bgg/__12b.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "BGG § 12b Abs. 2 Nr. 3 (Pflicht öffentlicher Stellen des Bundes, hier als Muster: Hinweis auf das Schlichtungsverfahren)",
+      "url": "https://www.gesetze-im-internet.de/bgg/__12b.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "Bundesfachstelle Barrierefreiheit, E-Commerce: Wissen zum BFSG, Abschnitt Kein Einsatz von Overlay-Tools",
+      "url": "https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Produkte-und-Dienstleistungen/Barrierefreiheitsstaerkungsgesetz/E-Commerce/online-shops_node.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Crawler-Dokumentation von Anthropic",
+      "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Crawler-Dokumentation von Apple",
+      "url": "https://support.apple.com/en-us/119829"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Crawler-Dokumentation von Common Crawl",
+      "url": "https://commoncrawl.org/ccbot"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Crawler-Dokumentation von Google",
+      "url": "https://developers.google.com/crawling/docs/google-extended"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Crawler-Dokumentation von Meta",
+      "url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Crawler-Dokumentation von OpenAI",
+      "url": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Crawler-Dokumentation von Perplexity",
+      "url": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Dokumentation der Suchmaschinen zu Favicons"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Dokumentation der Suchmaschinen zu kanonischen Adressen"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Dokumentation der Suchmaschinen zu Seiten für Mobilgeräte"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Dokumentation der Suchmaschinen zu Textausschnitten in den Ergebnissen"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Dokumentation der WordPress-REST-API zum Endpunkt für Nutzer"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Dokumentation zu Sitemaps"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Rz. 40",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 101",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 118",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 121",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 121-122",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 124, 48, 58-60",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 135, 130, 131, 127",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 137, 47, 49",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 40",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 45",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 61-62",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 81",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (Stand November 2024), Rz. 81, 84, 63",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "DSK, Orientierungshilfe Telemedien ab 1.12.2021 (Original vom 20.12.2021), S. 31. Der Satz zur erneuten Abfrage steht nur in dieser Fassung und fehlt in den Fassungen 1.1 und 1.2. Kein Zeitraum in einer Fassung",
+      "url": "https://www.datenschutzkonferenz-online.de/media/oh/20211220_oh_telemedien.pdf"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "EuGH C-673/17 (Planet49), Urteil vom 1.10.2019, Tenor Nr. 1",
+      "url": "https://publications.europa.eu/resource/celex/62017CJ0673"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "European Disability Forum und International Association of Accessibility Professionals, gemeinsame Erklärung zu Accessibility Overlays, 17.05.2023",
+      "url": "https://www.edf-feph.org/publications/joint-statement-on-accessibility-overlays/"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Google Analytics-Hilfe, Übersicht zum Einwilligungsmodus (erweiterte und einfache Implementierung, Pings ohne Cookies)",
+      "url": "https://support.google.com/analytics/answer/9976101"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-06",
+      "reference": "Google Tag Platform, Übersicht zum Einwilligungsmodus, Abschnitt \"Consent mode HTTP parameters\" (gcs überträgt ad_storage und analytics_storage, der Aufbau des Werts steht dort nicht)",
+      "url": "https://developers.google.com/tag-platform/security/concepts/consent-mode"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Herstellerdokumentation zu HTTP-Sicherheits-Headern"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "IETF, Internet-Draft draft-ietf-httpbis-rfc6265bis, Abschnitt zum Attribut HttpOnly",
+      "url": "https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "IETF, Internet-Draft draft-ietf-httpbis-rfc6265bis, Abschnitt zum Attribut Secure",
+      "url": "https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "IETF, Internet-Draft draft-ietf-httpbis-rfc6265bis, Abschnitt zum Speichermodell (ein Cookie mit SameSite None wird ohne Secure ignoriert)",
+      "url": "https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "MDN, Anleitung zu HTTP-Cookies, Attribut HttpOnly (Cookies, die eine Sitzung tragen, sollten es haben)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "MDN, Anleitung zu HTTP-Cookies, Attribut SameSite",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "MDN, Anleitung zu HTTP-Cookies, Attribut Secure",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-28",
+      "reference": "MDN, Header Integrity-Policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy"
+    },
+    {
+      "kind": "guidance",
+      "reference": "Open-Graph-Protokoll"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "Overlay Fact Sheet, Liste der Overlay-Produkte (Erklärung von Fachleuten für Barrierefreiheit, keine Behörde)",
+      "url": "https://overlayfactsheet.com/en/"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "RFC 9116, Abschnitt 2.5.3 (Contact), 2.5.5 (Expires) und 3 (Ort der Datei)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9116"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-28",
+      "reference": "Subresource Integrity, Abschnitt 3.8 Integrity-Policy",
+      "url": "https://www.w3.org/TR/sri-2/#integrity-policy-section"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-12-21",
+      "reference": "Überwachungsstellen des Bundes und der Länder für die Barrierefreiheit von Informationstechnik, gemeinsame Einschätzung zu Overlay-Tools (für Webauftritte öffentlicher Stellen), Stand März 2025",
+      "url": "https://www.bfit-bund.de/DE/Publikation/einschaetzung-overlaytools.html"
+    },
+    {
+      "kind": "guidance",
+      "readOn": "2026-11-27",
+      "reference": "WCAG 2.1, Erfolgskriterien der Stufen A und AA, die EN 301 549 V3.2.1 in Abschnitt 9 übernimmt",
+      "url": "https://www.w3.org/TR/WCAG21/"
+    },
+    {
+      "kind": "guidance",
+      "reference": "WordPress-Dokumentation zu Versionsangaben in den Adressen von Dateien"
+    },
+    {
+      "kind": "note",
+      "readOn": "2026-12-06",
+      "reference": "Google Tag Manager Server-side, Anleitung zu Transformationen (gcs gleich G100 oder G110 als Bedingung für verweigertes analytics_storage)",
+      "url": "https://developers.google.com/tag-platform/tag-manager/server-side/transformations"
+    },
+    {
+      "kind": "note",
+      "readOn": "2026-11-27",
+      "reference": "Nur eine Beobachtung. Keine gelesene Quelle regelt, was eine Seite mit dem Signal tun muss"
+    },
+    {
+      "kind": "convention",
+      "reference": "Tabelle bekannter Dienste, jeder Eintrag mit der Dokumentation des Anbieters als Quelle"
+    },
+    {
+      "kind": "convention",
+      "reference": "Üblicher Maßstab für schnelles und langsames Laden einer Seite auf dem Handy, im Labor gemessen"
+    },
+    {
+      "kind": "convention",
+      "reference": "Zwei Klicks als Richtwert, das Gesetz nennt keine Zahl"
+    }
+  ],
+  "steps": [
+    {
+      "findingIds": [
+        "LE1",
+        "LE2"
+      ],
+      "key": "legal-reach",
+      "text": "Impressum und Datenschutzerklärung in Kopf- oder Fußzeile aller Seiten verlinken und prüfen, dass beide Seiten ohne Anmeldung mit Status 200 antworten.",
+      "title": "Impressum und Datenschutzerklärung erreichbar machen"
+    },
+    {
+      "findingIds": [
+        "LE3"
+      ],
+      "key": "legal-disputes",
+      "text": "Klären, ob an Verbraucher verkauft wird und ob ein Hinweis zur Verbraucherschlichtung nötig ist, und den Link zur eingestellten EU-Plattform entfernen.",
+      "title": "Hinweis zur Verbraucherschlichtung klären"
+    },
+    {
+      "findingIds": [
+        "SE2",
+        "SE3",
+        "SE4",
+        "SE5"
+      ],
+      "key": "seo-metadata",
+      "text": "Meta-Beschreibungen kürzen, Überschriften und Vorschaubild setzen und falsche Angaben in Titeln und Beschreibungen korrigieren.",
+      "title": "Angaben in Suchergebnissen korrigieren"
+    },
+    {
+      "findingIds": [
+        "SE1",
+        "TE1",
+        "TE2"
+      ],
+      "key": "technical-basics",
+      "text": "Sicherheits-Header setzen, Weiterleitungen auf einen Schritt kürzen, Komprimierung einschalten und Canonical-, Sprach- und Indexierungsangaben ergänzen oder berichtigen.",
+      "title": "Technische Grundlagen prüfen"
+    }
+  ]
+}

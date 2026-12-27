@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+    <!--
+        The pictures of the README, one <section> each, in the look of the product (`apps/service/DESIGN.md`, "The Look"). Open the file to work on it
+        and run `node scripts/readme-pictures.mjs` to draw it. The websites and their data are made up; no rule counts, prices or limits, they change.
+    -->
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>README pictures</title>
+        <style>
+            @font-face {
+                font-family: "Inter";
+                font-weight: 100 900;
+                src: url("../../apps/service/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+            }
+
+            :root {
+                --ink: #1b1714;
+                --paper: #ffffff;
+                --canvas: #f4f4f4;
+                --rule: #ebebeb;
+                --secondary: #5b5b5e;
+                --candle: #ffd27a;
+                --persimmon: #ff8b3d;
+                --vermilion: #e2402a;
+                --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background: var(--canvas);
+                color: var(--ink);
+                font:
+                    400 15px/1.5 Inter,
+                    sans-serif;
+            }
+
+            section {
+                display: grid;
+                overflow: hidden;
+                position: relative;
+            }
+
+            /* Apart, so that no picture catches an edge of the next one. */
+            section + section {
+                margin-top: 24px;
+            }
+
+            [data-ground] {
+                position: relative;
+            }
+
+            [data-ground] > canvas {
+                height: 100%;
+                inset: 0;
+                position: absolute;
+                width: 100%;
+            }
+
+            [data-ground] > :not(canvas) {
+                position: relative;
+            }
+
+            ol,
+            ul {
+                list-style: none;
+            }
+
+            b {
+                font-weight: 600;
+            }
+
+            .mono {
+                font: 400 13px/1.5 var(--mono);
+                overflow-wrap: anywhere;
+            }
+
+            .quiet {
+                color: var(--secondary);
+            }
+
+            .small {
+                font-size: 13px;
+            }
+
+            .window {
+                background: var(--paper);
+                box-shadow: 0 24px 48px -16px rgb(27 23 20 / 0.35);
+                display: grid;
+            }
+
+            .window > * + * {
+                border-top: 1px solid var(--rule);
+            }
+
+            .bar {
+                align-items: center;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px 24px;
+                justify-content: space-between;
+                padding: 16px 24px;
+            }
+
+            .mark {
+                fill: currentColor;
+                flex: none;
+                height: 12px;
+                width: 12px;
+            }
+
+            .counts {
+                display: flex;
+                font-variant-numeric: tabular-nums;
+                gap: 16px;
+            }
+
+            .counts span {
+                align-items: center;
+                display: flex;
+                gap: 6px;
+            }
+
+            /* hero */
+            #hero {
+                background: var(--ink);
+                color: #fff;
+                grid-template-columns: 1fr 300px;
+                height: 440px;
+            }
+
+            #hero h1 {
+                align-self: center;
+                font-size: 60px;
+                font-weight: 600;
+                letter-spacing: -0.04em;
+                line-height: 1.04;
+                padding-left: 56px;
+            }
+
+            #hero h1 span {
+                color: #b3b0ad;
+                display: block;
+            }
+
+            #hero svg {
+                align-self: center;
+                height: 330px;
+                justify-self: center;
+                margin-right: 56px;
+            }
+
+            /* report */
+            #report,
+            #history,
+            #agent {
+                padding: 56px;
+            }
+
+            .finding {
+                display: grid;
+                gap: 6px 24px;
+                grid-template-columns: 88px 1fr;
+                padding: 24px;
+            }
+
+            .finding .severity {
+                align-items: center;
+                display: flex;
+                font-weight: 600;
+                gap: 8px;
+                height: 24px;
+            }
+
+            .finding p {
+                font-size: 17px;
+                text-wrap: pretty;
+            }
+
+            .finding dl {
+                display: grid;
+                font-size: 13px;
+                gap: 2px 16px;
+                grid-column: 2;
+                grid-template-columns: max-content 1fr;
+                margin-top: 6px;
+            }
+
+            .finding dt {
+                color: var(--secondary);
+            }
+
+            /* consent */
+            #consent {
+                background: var(--paper);
+                border: 1px solid var(--rule);
+                grid-template-columns: 300px 1fr;
+            }
+
+            #consent > div {
+                padding: 40px;
+            }
+
+            #consent .zero {
+                border-right: 1px solid var(--rule);
+                display: grid;
+                gap: 16px;
+            }
+
+            #consent .zero strong {
+                font-size: 208px;
+                font-weight: 600;
+                letter-spacing: -0.06em;
+                line-height: 0.78;
+                margin-left: -10px;
+                padding-top: 8px;
+            }
+
+            #consent .zero p {
+                align-self: end;
+                font-size: 22px;
+                font-weight: 600;
+                letter-spacing: -0.02em;
+                line-height: 1.25;
+            }
+
+            #consent .requests {
+                align-content: space-between;
+                display: grid;
+                gap: 20px;
+            }
+
+            #consent li {
+                display: grid;
+                gap: 6px;
+                grid-template-columns: 1fr auto;
+            }
+
+            #consent li i {
+                background: var(--ink);
+                grid-column: 1 / -1;
+                height: 10px;
+            }
+
+            #consent li + li {
+                margin-top: 18px;
+            }
+
+            #consent .banner {
+                align-items: center;
+                border: 1px dashed var(--ink);
+                display: flex;
+                font-size: 13px;
+                justify-content: space-between;
+                padding: 12px 16px;
+            }
+
+            /* groups */
+            #groups {
+                grid-template-columns: repeat(5, 1fr);
+                height: 280px;
+            }
+
+            #groups > div {
+                align-content: space-between;
+                display: grid;
+                gap: 24px;
+                padding: 24px 16px 24px 18px;
+            }
+
+            #groups svg {
+                fill: none;
+                height: 28px;
+                stroke: currentColor;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-width: 1.6;
+                width: 28px;
+            }
+
+            #groups h2 {
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: -0.02em;
+                line-height: 1.2;
+                margin-top: 16px;
+            }
+
+            #groups p {
+                font-size: 15px;
+                line-height: 1.45;
+            }
+
+            /* history */
+            #history .runs {
+                display: grid;
+                gap: 0;
+                grid-template-columns: repeat(6, 1fr);
+                padding: 32px 24px 24px;
+            }
+
+            #history .run {
+                display: grid;
+                gap: 12px;
+                grid-template-rows: 168px auto;
+                justify-items: center;
+            }
+
+            #history .stack {
+                align-content: end;
+                display: grid;
+                gap: 5px;
+                grid-template-columns: repeat(2, 24px);
+            }
+
+            #history .stack i {
+                background: #d4d3d1;
+                height: 24px;
+            }
+
+            #history i.new {
+                background: var(--ink);
+            }
+
+            #history i.fixed {
+                background: none;
+                border: 1.5px dashed #7d7d80;
+            }
+
+            #history .legend {
+                display: flex;
+                flex-wrap: wrap;
+                font-size: 14px;
+                gap: 8px 24px;
+                padding: 16px 24px;
+            }
+
+            #history .legend span {
+                align-items: center;
+                display: flex;
+                gap: 8px;
+            }
+
+            #history .legend i {
+                background: #d4d3d1;
+                height: 14px;
+                width: 14px;
+            }
+
+            #history .legend i.new {
+                background: var(--ink);
+            }
+
+            #history .legend i.fixed {
+                background: none;
+            }
+
+            /* agent */
+            #agent {
+                background: var(--ink);
+                gap: 16px;
+            }
+
+            #agent .ask {
+                background: #2c2622;
+                color: #fff;
+                font-size: 17px;
+                justify-self: end;
+                padding: 16px 20px;
+            }
+
+            #agent ol {
+                counter-reset: step;
+            }
+
+            #agent li {
+                counter-increment: step;
+                display: grid;
+                gap: 2px 16px;
+                grid-template-columns: 28px 1fr;
+                padding: 18px 24px;
+            }
+
+            #agent li + li {
+                border-top: 1px solid var(--rule);
+            }
+
+            #agent li::before {
+                background: var(--ink);
+                color: #fff;
+                content: counter(step);
+                display: grid;
+                font: 700 12px/1 var(--mono);
+                grid-row: 1 / 3;
+                height: 28px;
+                place-items: center;
+            }
+
+            #agent li b {
+                line-height: 1.4;
+                padding-top: 3px;
+            }
+
+            @media (max-width: 500px) {
+                #hero {
+                    align-content: center;
+                    grid-template-columns: 1fr;
+                    height: 520px;
+                }
+
+                #hero h1 {
+                    font-size: 45px;
+                    order: 2;
+                    padding: 24px 24px 0;
+                }
+
+                #hero svg {
+                    height: 270px;
+                    margin: 0;
+                }
+
+                #report,
+                #history,
+                #agent {
+                    padding: 24px 16px;
+                }
+
+                .bar {
+                    padding: 14px 16px;
+                }
+
+                .finding {
+                    grid-template-columns: 1fr;
+                    padding: 18px 16px;
+                }
+
+                .finding p {
+                    font-size: 16px;
+                }
+
+                .finding dl {
+                    gap: 0 12px;
+                    grid-column: 1;
+                }
+
+                #consent {
+                    grid-template-columns: 1fr;
+                }
+
+                #consent > div {
+                    padding: 28px 20px;
+                }
+
+                #consent .zero {
+                    align-items: end;
+                    border-bottom: 1px solid var(--rule);
+                    border-right: 0;
+                    grid-template-columns: auto 1fr;
+                }
+
+                #consent .zero strong {
+                    font-size: 144px;
+                    margin-left: -6px;
+                }
+
+                #consent .zero p {
+                    font-size: 19px;
+                }
+
+                #groups {
+                    grid-template-columns: 1fr;
+                    height: auto;
+                }
+
+                #groups > div {
+                    gap: 4px;
+                    padding: 18px 20px;
+                }
+
+                #groups header {
+                    align-items: center;
+                    display: flex;
+                    gap: 12px;
+                }
+
+                #groups h2 {
+                    margin: 0;
+                }
+
+                #history .runs {
+                    padding: 24px 8px 16px;
+                }
+
+                #history .run {
+                    grid-template-rows: 132px auto;
+                }
+
+                /* Five runs, so that the dates stay readable. */
+                #history .runs {
+                    grid-template-columns: repeat(5, 1fr);
+                }
+
+                #history .run:first-child {
+                    display: none;
+                }
+
+                #history .run .mono {
+                    font-size: 12px;
+                }
+
+                #history .stack {
+                    gap: 4px;
+                    grid-template-columns: repeat(2, 18px);
+                }
+
+                #history .stack i {
+                    height: 18px;
+                }
+
+                #history .legend {
+                    padding: 14px 16px;
+                }
+
+                #agent .ask {
+                    font-size: 16px;
+                    margin-left: 32px;
+                }
+
+                #agent li {
+                    gap: 2px 12px;
+                    padding: 16px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <svg width="0" height="0" style="position: absolute">
+            <symbol id="high" viewBox="0 0 16 16"><path d="M8 2.2L14.2 13.4H1.8z" /></symbol>
+            <symbol id="medium" viewBox="0 0 16 16"><path d="M8 1.8L14.2 8 8 14.2 1.8 8z" /></symbol>
+            <symbol id="low" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+        </svg>
+
+        <section id="hero" data-ground="night">
+            <h1>Your website, <span>seen from outside.</span></h1>
+        </section>
+
+        <section id="report" data-ground="warm">
+            <div class="window">
+                <div class="bar">
+                    <b>bergmann-raeder.example</b>
+                    <div class="counts">
+                        <span
+                            ><svg class="mark"><use href="#high" /></svg>2</span
+                        >
+                        <span
+                            ><svg class="mark"><use href="#medium" /></svg>6</span
+                        >
+                        <span
+                            ><svg class="mark"><use href="#low" /></svg>3</span
+                        >
+                    </div>
+                </div>
+                <div class="finding">
+                    <span class="severity"
+                        ><svg class="mark"><use href="#high" /></svg>High</span
+                    >
+                    <p>A request was sent to <b>www.googletagmanager.com</b> before a choice was made in the banner.</p>
+                    <dl>
+                        <dt>Basis</dt>
+                        <dd>§ 25 TDDDG</dd>
+                        <dt>Seen on</dt>
+                        <dd>Start page</dd>
+                    </dl>
+                </div>
+                <div class="finding">
+                    <span class="severity"
+                        ><svg class="mark"><use href="#medium" /></svg>Medium</span
+                    >
+                    <p>The privacy policy does not mention Matomo, although the page loads <b>matomo.bergmann-raeder.example</b>.</p>
+                    <dl>
+                        <dt>Basis</dt>
+                        <dd>Art. 13 GDPR</dd>
+                        <dt>Seen on</dt>
+                        <dd class="mono">/datenschutz</dd>
+                    </dl>
+                </div>
+                <div class="bar small quiet"><span>2 of 11 observations. Not legal advice.</span><span>Example data</span></div>
+            </div>
+        </section>
+
+        <section id="consent">
+            <div class="zero" data-ground="glow">
+                <strong>0</strong>
+                <p>clicks in the banner. Three requests are already out.</p>
+            </div>
+            <div class="requests">
+                <ul>
+                    <li><span class="mono">www.googletagmanager.com</span><span class="mono quiet">sent after 0.4 s</span><i style="width: 31%"></i></li>
+                    <li><span class="mono">fonts.googleapis.com</span><span class="mono quiet">sent after 0.7 s</span><i style="width: 54%"></i></li>
+                    <li><span class="mono">matomo.bergmann-raeder.example</span><span class="mono quiet">sent after 1.1 s</span><i style="width: 85%"></i></li>
+                </ul>
+                <div class="banner"><b>Cookie banner</b><span>still waiting for a choice</span></div>
+                <p class="small quiet">Example data</p>
+            </div>
+        </section>
+
+        <section id="groups">
+            <div style="background: #fff3da">
+                <header>
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.600 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"
+                        />
+                    </svg>
+                    <h2>Consent</h2>
+                </header>
+                <p>“Reject” sits one layer deeper than “Accept all”.</p>
+            </div>
+            <div style="background: #ffe3ac">
+                <header>
+                    <svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v5h6M10 9H8M16 13H8M16 17H8" /></svg>
+                    <h2>Imprint &amp; privacy</h2>
+                </header>
+                <p>The privacy policy does not name a service the page loads.</p>
+            </div>
+            <div style="background: #ffd27a">
+                <header>
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="4" r="1.600" />
+                        <path d="M4 8.500l5 1.500v4.500L7 21M20 8.500L15 10v4.500l2 6.500M9 14.500h6" />
+                    </svg>
+                    <h2>Accessi&shy;bility</h2>
+                </header>
+                <p>Three images on the product page have no text alternative.</p>
+            </div>
+            <div style="background: #ffb05c">
+                <header>
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="8" cy="21" r="1" />
+                        <circle cx="19" cy="21" r="1" />
+                        <path d="M2 2h2l2.700 12.400a2 2 0 0 0 2 1.600h9.700a2 2 0 0 0 2-1.600L22 7H5.100" />
+                    </svg>
+                    <h2>Shop obligations</h2>
+                </header>
+                <p>The order button says “Weiter” (continue).</p>
+            </div>
+            <div style="background: #ff8b3d">
+                <header>
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.300-4.300" />
+                    </svg>
+                    <h2>Search &amp; tech</h2>
+                </header>
+                <p>The sitemap lists four addresses that answer with 404.</p>
+            </div>
+        </section>
+
+        <section id="history" data-ground="mist">
+            <div class="window">
+                <div class="bar"><b>weingut-reichl.example</b><span class="small quiet">Example data</span></div>
+                <div class="runs"></div>
+                <div class="legend">
+                    <span><i class="new"></i>new</span><span><i></i>unchanged</span><span><i class="fixed"></i>fixed since the run before</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="agent" data-ground="ember">
+            <p class="ask">Turn the latest check of my website into a work plan.</p>
+            <div class="window">
+                <ol>
+                    <li>
+                        <b>Load Google Tag Manager only after the choice</b
+                        ><span class="small quiet">Verify: open the start page and make no choice. No request to www.googletagmanager.com.</span>
+                    </li>
+                    <li>
+                        <b>Name Matomo in the privacy policy</b
+                        ><span class="small quiet">Verify: the policy names the service, its purpose and how long data is kept.</span>
+                    </li>
+                    <li>
+                        <b>Give three product images a text alternative</b
+                        ><span class="small quiet">Verify: each image has an alt text that says what it shows.</span>
+                    </li>
+                </ol>
+                <div class="bar small quiet"><span class="mono">lanthari.de/mcp</span><span>Example data</span></div>
+            </div>
+        </section>
+
+        <script>
+            const { body, eyes, flame, viewBox } = globalThis.LANTERN ?? { body: [], eyes: [], flame: [], viewBox: "0 0 1 1" };
+            const paths = (shapes, attributes) => shapes.map((d) => `<path d="${d}" fill-rule="evenodd" ${attributes} />`).join("");
+
+            // The spirit with its flame, as `Lantern` draws it (`apps/service/src/components/app/marks.tsx`), in the black of the dark page.
+            document
+                .querySelector("#hero")
+                .insertAdjacentHTML(
+                    "beforeend",
+                    `<svg viewBox="${viewBox}"><defs><linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="8" y2="468"><stop offset="0" stop-color="#e2402a" /><stop offset="0.5" stop-color="#ff8b3d" /><stop offset="1" stop-color="#ffd27a" /></linearGradient></defs>${paths(flame, 'fill="url(#flame)"')}${paths(flame, 'fill="#ffd27a" fill-opacity="0.85" transform="translate(150 291) scale(0.8) translate(-150 -291)"')}${paths(body, 'fill="#0c0a09"')}${paths(eyes, 'fill="#f1e5dc"')}</svg>`,
+                );
+
+            // Unchanged, new and fixed findings of each run, oldest first.
+            const runs = [
+                ["3 Nov", 0, 9, 0],
+                ["10 Nov", 7, 0, 2],
+                ["17 Nov", 5, 1, 2],
+                ["24 Nov", 4, 0, 2],
+                ["1 Dec", 4, 3, 0],
+                ["8 Dec", 3, 1, 4],
+            ];
+
+            document.querySelector(".runs").innerHTML = runs
+                .map(
+                    ([day, unchanged, fresh, fixed]) =>
+                        `<div class="run"><div class="stack">${'<i class="fixed"></i>'.repeat(fixed)}${'<i class="new"></i>'.repeat(fresh)}${"<i></i>".repeat(unchanged)}</div><span class="mono">${day}</span></div>`,
+                )
+                .join("");
+
+            /*
+             * The ground of a picture: soft blobs of the warm colours, drawn as an ordered dither of square dots like the colour fields of the product.
+             * A ground is its steps from dark to bright (or pale to strong) and its blobs: x and y as a share of the picture, radius in px, strength.
+             */
+            const GROUNDS = {
+                glow: {
+                    blobs: [
+                        [0.05, 0, 330, 1],
+                        [1.1, 1, 300, 0.75],
+                    ],
+                    steps: ["#fff3da", "#ffd27a", "#ff8b3d"],
+                },
+                ember: { blobs: [[0.5, 1.05, 420, 1]], steps: ["#1b1714", "#4a2016", "#e2402a", "#ff8b3d"] },
+                mist: {
+                    blobs: [
+                        [0.1, 0.1, 340, 0.55],
+                        [0.95, 0.85, 420, 0.62],
+                    ],
+                    steps: ["#ffffff", "#ffe9bd", "#ffd27a", "#ff8b3d"],
+                },
+                night: { blobs: [["spirit", 0, 270, 1.05]], steps: ["#1b1714", "#5a2416", "#e2402a", "#ff8b3d", "#ffd27a"] },
+                warm: {
+                    blobs: [
+                        [0, 0.1, 460, 0.6],
+                        [1, 0.25, 420, 0.8],
+                        [0.6, 1.1, 380, 1],
+                    ],
+                    steps: ["#fff3da", "#ffd27a", "#ff8b3d", "#e2402a"],
+                },
+            };
+            const DOT = 3;
+            const BAYER = [
+                0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33,
+                9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21,
+            ];
+
+            const drawGround = (picture) => {
+                const { blobs, steps } = GROUNDS[picture.dataset.ground];
+                const box = picture.getBoundingClientRect();
+                const spirit = picture.querySelector("svg")?.getBoundingClientRect();
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+                const scale = Math.min(1, box.width / 838 + 0.25);
+                const centres = blobs.map(([x, y, radius, strength]) =>
+                    x === "spirit"
+                        ? [spirit.x - box.x + spirit.width / 2, spirit.y - box.y + spirit.height * 0.55, radius * scale, strength]
+                        : [x * box.width, y * box.height, radius * scale, strength],
+                );
+
+                canvas.width = box.width * 2;
+                canvas.height = box.height * 2;
+
+                for (let row = 0; row * DOT < box.height; row += 1) {
+                    for (let column = 0; column * DOT < box.width; column += 1) {
+                        const level = centres.reduce(
+                            (sum, [x, y, radius, strength]) =>
+                                sum + strength * Math.exp(-(((column * DOT - x) ** 2 + (row * DOT - y) ** 2) / (radius * 0.55) ** 2)),
+                            0,
+                        );
+                        const place = Math.min(level, 1) * (steps.length - 1);
+                        const threshold = (BAYER[(row % 8) * 8 + (column % 8)] + 0.5) / 64;
+
+                        context.fillStyle = steps[Math.min(steps.length - 1, Math.floor(place) + (place % 1 > threshold ? 1 : 0))];
+                        context.fillRect(column * DOT * 2, row * DOT * 2, DOT * 2, DOT * 2);
+                    }
+                }
+
+                picture.prepend(canvas);
+            };
+
+            globalThis.drawn = document.fonts.ready.then(() => {
+                // Whole pixels: a picture that ends between two shows a pale line at its edge.
+                document.querySelectorAll("section").forEach((picture) => (picture.style.height = `${Math.ceil(picture.getBoundingClientRect().height)}px`));
+                document.querySelectorAll("[data-ground]").forEach(drawGround);
+            });
+        </script>
+    </body>
+</html>

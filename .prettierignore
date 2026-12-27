@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+# The service carries its own formatting preset and is gated by its own build, typecheck and test.
+apps/service
+
+# Reports a test compares byte for byte (`src/server/engine-server-area-report.test.ts`): a formatter must not rewrite them.
+src/server/__reports__
+
+.vis

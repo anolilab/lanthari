@@ -1,0 +1,29 @@
+# The build context of `Dockerfile.engine` is the repository root. Everything is left out first and the files the image needs are let back in,
+# so a new file at the root (a key, an env file, a state folder) is never sent to the builder by accident.
+*
+
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!src
+
+# Never in an image, even when they sit under a folder let in above.
+**/.dev.vars*
+**/.deploy-secrets.env
+**/.env
+**/.env.*
+**/.alchemy
+**/.lunora
+**/.git
+**/node_modules
+**/.DS_Store
+**/dist
+**/*.pem
+**/*.key
+
+# Tests, fixtures and reports: the engine does not read them.
+**/*.test.ts
+**/*.test.tsx
+**/*.browser.test.ts
+**/__reports__
+src/lib/site-check/reference

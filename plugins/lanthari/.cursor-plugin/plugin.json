@@ -1,0 +1,13 @@
+{
+    "name": "lanthari",
+    "displayName": "Lanthari",
+    "version": "1.0.0",
+    "description": "Read the latest website check in Lanthari as a work order, fix findings in your code and mark them.",
+    "author": { "name": "Anolilab", "email": "support@lanthari.de" },
+    "homepage": "https://lanthari.de/en/integrations",
+    "license": "FSL-1.1-ALv2",
+    "keywords": ["lanthari", "website check", "accessibility", "privacy"],
+    "logo": "assets/logo.png",
+    "skills": "./skills/",
+    "mcpServers": { "lanthari": { "url": "https://lanthari.de/mcp" } }
+}

@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "lanthari": {
+            "type": "http",
+            "url": "https://lanthari.de/mcp"
+        }
+    }
+}

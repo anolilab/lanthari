@@ -1,0 +1,77 @@
+"name": "Tests"
+
+"on": # yamllint disable-line rule:truthy
+    "pull_request":
+        "types": ["opened", "synchronize", "reopened"]
+    "push":
+        "branches": ["main"]
+    "workflow_dispatch": # yamllint disable-line rule:empty-values
+
+"concurrency":
+    "group": "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}"
+    "cancel-in-progress": "${{ github.event_name != 'push' }}"
+
+"permissions": {}
+
+"jobs":
+    "test":
+        "name": "Typecheck, test and build (node-${{ matrix.node }})"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 30
+        "permissions":
+            "contents": "read"
+        "strategy":
+            "fail-fast": false
+            "matrix":
+                "node": ["22.24.0", "24.24.0"]
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  # `repo-rules --base HEAD^1` reads the first parent: on a pull request the checkout is a merge commit, so that is the target branch.
+                  "fetch-depth": 2
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version": "${{ matrix.node }}"
+                  "cache": "pnpm"
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # The targets live in project.json (engine) and apps/service/project.json (service). The browser suites need a local
+            # browser and stay out of this job (the reference sites have their own workflow, `reference-sites.yml`); the service's codegen runs first through `dependsOn`.
+            # `--skip-toolchain`: the matrix picks the Node version on purpose, so vis must not compare it with .nvmrc or install another.
+            - "name": "Typecheck"
+              "run": "pnpm exec vis run typecheck --skip-toolchain"
+
+            # The correctness rules of oxlint, with the type-aware ones that find a promise nobody awaits; `.oxlintrc.json` says what is left out and why.
+            - "name": "Lint"
+              "run": "pnpm run lint:oxlint"
+
+            - "name": "Test"
+              "run": "pnpm exec vis run test --skip-toolchain"
+
+            # The service's production build stops without the two widget variables (`apps/service/build-guard.ts`): Cloudflare's public test key and the flag are enough for a build that is not deployed.
+            - "name": "Build"
+              "env":
+                  "VITE_AUTH_CAPTCHA": "1"
+                  "VITE_TURNSTILE_SITE_KEY": "1x00000000000000000000AA"
+              "run": "pnpm exec vis run build --skip-toolchain"
+
+            # The checkout is a merge commit, so its first parent is the target branch: a pull request answers only for what it adds.
+            - "name": "Check the repository rules"
+              "run": "pnpm run repo-rules --base HEAD^1"
+
+            - "name": "Check that the schema baseline is committed"
+              "run": "pnpm --filter service run check:schema-baseline"
+
+            # Findings already triaged live in .secrets-baseline.json; a new one fails the job.
+            - "name": "Secret scan"
+              "run": "pnpm exec vis secrets"

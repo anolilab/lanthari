@@ -1,0 +1,56 @@
+"name": "Service e2e"
+
+# The service's whole integration suite against a local stack (engine and dev worker), with nothing skipped: a skip means a
+# missing dependency and fails the run. Offline (no ENGINE_LIVE_TARGET): the live run tests that make the engine check a real site are left out, so
+# CI checks no public site. The browser checks are off (`ENGINE_BROWSER=0`): their groups are then "not tested", which no
+# test here depends on.
+"on": # yamllint disable-line rule:truthy
+    "pull_request":
+        "types": ["opened", "synchronize", "reopened"]
+    "push":
+        "branches": ["main"]
+    "workflow_dispatch": # yamllint disable-line rule:empty-values
+
+"concurrency":
+    "group": "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}"
+    "cancel-in-progress": "${{ github.event_name != 'push' }}"
+
+"permissions": {}
+
+"jobs":
+    "e2e":
+        "name": "Integration suite, offline"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 30
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "cache": "pnpm"
+
+            # The test harness reads the local D1 file with the sqlite3 command line.
+            - "name": "Install sqlite3"
+              "run": "sudo apt-get update && sudo apt-get install --yes sqlite3"
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            - "name": "Codegen"
+              "run": "pnpm --filter service run codegen"
+
+            - "name": "Integration suite"
+              "run": "pnpm service:test:e2e"
+              "env":
+                  "ENGINE_BROWSER": "0"

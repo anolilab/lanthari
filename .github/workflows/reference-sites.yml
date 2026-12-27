@@ -1,0 +1,86 @@
+"name": "Reference sites"
+
+# The reference sites of the consent checks (src/lib/site-check/reference): invented pages on the loopback address, each run
+# through the real capture in Chrome and every consent rule, compared with the written-down correct result. About ten to sixteen
+# minutes, so it is its own workflow. On a pull request it runs only when what it exercises changes (the capture, the consent
+# tools, the consent rules, the vendor list, the reference sites, the shared top-level files of the engine, the files outside those folders
+# that the suite imports (listed one by one below), the dependencies); on a push to main it runs for every change under
+# `src/lib/site-check` and for the same files outside it, so a change elsewhere in the engine is still seen once it lands. When the
+# suite imports a new file from outside these folders, add it here: the files it imports can be listed by following the imports of
+# `src/lib/site-check/reference/*.test.ts`; `pnpm test:reference` also runs `src/lib/site-check/capture/rebinding.browser.test.ts` (the address check on a page served from a non-public address) and `src/lib/site-check/capture/pinned-proxy.browser.test.ts` (the pinning proxy, which imports `src/server/pinned-proxy.ts`, listed below). A missing browser fails the run (`REFERENCE_REQUIRE_BROWSER`); it reaches no public site.
+"on": # yamllint disable-line rule:truthy
+    "pull_request":
+        "paths":
+            - ".github/workflows/reference-sites.yml"
+            - "src/lib/site-check/*.ts"
+            - "src/lib/site-check/capture/**"
+            - "src/lib/site-check/consent/**"
+            - "src/lib/site-check/data/consent-tool-storage.ts"
+            - "src/lib/site-check/data/functional-storage.ts"
+            - "src/lib/site-check/legal/pages.ts"
+            - "src/lib/site-check/reference/**"
+            - "src/lib/site-check/rules/consent/**"
+            - "src/lib/site-check/scan/html.ts"
+            - "src/lib/site-check/scan/scan.ts"
+            - "src/lib/site-check/scan/structured-data.ts"
+            - "src/lib/site-check/vendors/**"
+            - "src/lib/local-browser.ts"
+            - "src/lib/public-url/domain.ts"
+            - "src/lib/public-url/guard.ts"
+            - "src/lib/public-url/url.ts"
+            - "src/server/pinned-proxy.ts"
+            - "vitest.config.ts"
+            - "package.json"
+            - "pnpm-lock.yaml"
+    "push":
+        "branches": ["main"]
+        "paths":
+            - ".github/workflows/reference-sites.yml"
+            - "src/lib/site-check/**"
+            - "src/lib/local-browser.ts"
+            - "src/lib/public-url/domain.ts"
+            - "src/lib/public-url/guard.ts"
+            - "src/lib/public-url/url.ts"
+            - "src/server/pinned-proxy.ts"
+            - "vitest.config.ts"
+            - "package.json"
+            - "pnpm-lock.yaml"
+    "workflow_dispatch": # yamllint disable-line rule:empty-values
+
+"concurrency":
+    "group": "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}"
+    "cancel-in-progress": "${{ github.event_name != 'push' }}"
+
+"permissions": {}
+
+"jobs":
+    "reference":
+        "name": "Reference sites"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 45
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "cache": "pnpm"
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # The Chrome of the runner image (/usr/bin/google-chrome) is the browser; the suite finds it itself.
+            - "name": "Reference sites"
+              "run": "pnpm test:reference"
+              "env":
+                  "REFERENCE_REQUIRE_BROWSER": "1"

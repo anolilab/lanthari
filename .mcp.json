@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "vis": {
+            "command": "pnpm",
+            "args": ["exec", "vis-mcp"]
+        }
+    }
+}

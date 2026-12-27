@@ -1,0 +1,10 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "de.lanthari/lanthari",
+    "title": "Lanthari",
+    "description": "Read a website's check findings as a work order, mark them and start checks.",
+    "version": "1.0.0",
+    "websiteUrl": "https://lanthari.de/en/integrations",
+    "icons": [{ "src": "https://lanthari.de/logo512.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+    "remotes": [{ "type": "streamable-http", "url": "https://lanthari.de/mcp" }]
+}

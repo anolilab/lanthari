@@ -1,0 +1,58 @@
+"name": "Accessibility contexts"
+
+# Measures how many pages of a site the accessibility passes read with 1, 2, 3 and 4 browser contexts at once, on a GitHub runner with the
+# Chrome of the runner image (plan 036). The table goes to the summary of the run. By hand only: it reaches a public site, which must be
+# one whose owner agreed to be scanned (the default is the canary site).
+"on": # yamllint disable-line rule:truthy
+    "workflow_dispatch":
+        "inputs":
+            "origin":
+                "description": "Site to measure (its owner must have agreed to be scanned)"
+                "default": "https://anolilab.com/"
+                "required": false
+            "pages":
+                "description": "How many pages"
+                "default": "18"
+                "required": false
+
+"concurrency":
+    "group": "${{ github.workflow }}"
+    "cancel-in-progress": false
+
+"permissions": {}
+
+"jobs":
+    "measure":
+        "name": "Measure"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 15
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "cache": "pnpm"
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # The inputs go in through the environment, not into the command line, so a value cannot be read as shell.
+            # `shell: bash` runs with `-eo pipefail`, so a crash of the script fails the step instead of being hidden by `tee`.
+            - "name": "Measure"
+              "shell": "bash"
+              "env":
+                  "ORIGIN": "${{ inputs.origin }}"
+                  "PAGES": "${{ inputs.pages }}"
+              "run": |
+                  node --import ./src/cli/register.mjs src/cli/measure-a11y-contexts.ts "$ORIGIN" "$PAGES" | tee -a "$GITHUB_STEP_SUMMARY"

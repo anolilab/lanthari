@@ -1,0 +1,21 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "lanthari-studio",
+    "main": "src/worker.ts",
+    "compatibility_date": "2026-06-10",
+    // The Worker checks the Cloudflare Access token itself, so a mistake in the Access application cannot expose the console.
+    // `ACCESS_AUD` is the audience tag of that application (an identifier, not a secret). An empty value makes every
+    // request answer 403.
+    "vars": {
+        "ACCESS_TEAM_DOMAIN": "divine-river-4bea.cloudflareaccess.com",
+        "ACCESS_AUD": "cb7a45d070c7a5b590a47e676e3142e8388050bf680f39ff026fbcc2f1880b63", // secret-scanner:allow -- the audience tag of the Access application: an identifier, not a secret.
+    },
+    "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "single-page-application" },
+    // The app Worker, called through a service binding: no cross-origin request, and the app's own origin rules stay as they are.
+    "services": [{ "binding": "LANTHARI", "service": "lanthari" }],
+    // The host is the only way in: no workers.dev address and no preview URLs outside Cloudflare Access.
+    "workers_dev": false,
+    "preview_urls": false,
+    "routes": [{ "pattern": "studio.lanthari.de", "custom_domain": true }],
+    "observability": { "enabled": true },
+}

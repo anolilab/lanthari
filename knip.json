@@ -1,0 +1,23 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "workspaces": {
+        ".": {
+            "entry": ["src/cli/*.{ts,mjs}", "scripts/*.mjs"],
+            "project": ["src/**/*.{ts,tsx,mjs}", "scripts/**/*.mjs"],
+            "ignoreBinaries": ["cwebp", "openssl"]
+        },
+        "apps/service": {
+            "entry": ["lunora/**/*.ts", "scripts/*.ts", "alchemy.run.ts", "build-guard.ts"],
+            "project": ["src/**/*.{ts,tsx,mdx,css}", "lunora/**/*.ts", "scripts/**/*.{ts,mjs}", "tests/**/*.{ts,tsx}"],
+            "ignoreBinaries": ["rule-counts", "sqlite3"]
+        },
+        "apps/studio": {
+            "entry": ["src/main.ts"],
+            "project": ["src/**/*.ts", "tests/**/*.{ts,tsx}"]
+        }
+    },
+    "ignoreExportsUsedInFile": true,
+    "ignoreIssues": {
+        "apps/service/src/components/ui/**": ["exports", "types"]
+    }
+}

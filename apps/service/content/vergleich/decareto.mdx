@@ -1,0 +1,60 @@
+---
+title: "decareto und Lanthari im Vergleich, Stand 13.12.2026"
+description: "decareto und Lanthari im Vergleich: Benachrichtigungen, Export und White Label nebeneinander, mit Quellen beider Seiten."
+published: "2026-12-13"
+tags: ["Vergleich", "Barrierefreiheit", "decareto"]
+tool: "decareto"
+group: "scanner"
+checked: "2026-12-13"
+sources:
+  - label: "decareto, Startseite"
+    url: "https://decareto.com/"
+  - label: "decareto, deutsche Startseite"
+    url: "https://decareto.com/de/"
+  - label: "decareto, Datenschutz-Audit"
+    url: "https://decareto.com/gdpr/compliance-check/"
+  - label: "decareto, Barrierefreiheit-Audit"
+    url: "https://decareto.com/accessibility/checker/"
+---
+
+decareto beschreibt sich auf der englischen Startseite als „White-label platform for website compliance audit“. Lanthari prüft Websites von außen und meldet Beobachtungen.
+
+## Lanthari in Kürze
+
+- 213 Regeln, die eine Beobachtung oder eine Frage melden können, in acht Berichtsgruppen: Barrierefreiheit 29, KI-Assistenten 9, Einwilligung 17, Rechtsseiten 46, Performance 10, SEO 32, Shop 30 und Technik 40.
+- Der Cookie-Banner wird in einem echten Browser in vier Zuständen beobachtet: ohne Wahl, nach Ablehnen, nach Annehmen und mit dem Signal Global Privacy Control.
+- Barrierefreiheit prüft Lanthari mit axe-core 4.14.1 und einigen Browser-Proben. Von den 55 Erfolgskriterien der WCAG 2.2 der Stufen A und AA haben 24 mindestens eine teilweise automatisierte Prüfung, bei WCAG 2.1 sind es 23 von 50. Bei jeder Prüfung liest der Browser eine Stichprobe von bis zu 10 Seiten auf Barrierefreiheit. In Pro kommen bis zu 30 und in Agency bis zu 90 weitere Seiten im Wechsel dazu; über mehrere Prüfungen liest Lanthari zusammen mit der Stichprobe in Pro bis zu 100 und in Agency bis zu 500 Seiten je Website.
+- Über HTTP liest eine Prüfung die festen Seiten (Startseite, Navigation, Rechtsseiten, angeheftete Seiten) und weitere Seiten aus der Sitemap oder über Links, denen sie folgt: bis zu 20 im Tarif Free, 60 in Pro und 150 in Agency. Insgesamt liest eine Prüfung höchstens 150 Seiten.
+- Geplante Prüfungen sind in Free monatlich möglich, in Pro bis zu wöchentlich und in Agency bis zu täglich. Prüfungen auf Abruf lassen sich in Free 3-mal, in Pro 30-mal und in Agency 300-mal im Monat starten. Eine Website in Free, drei in Pro, 25 in Agency.
+- Pro und Agency enthalten E-Mail-Benachrichtigungen, eine HTTP-API, geführte manuelle Tests und einen Entwurf der Informationen zur Barrierefreiheit nach dem BFSG. In allen Tarifen lassen sich Berichte als JSON und CSV exportieren. In allen Tarifen lässt sich der Bericht über die Druckfunktion des Browsers als PDF speichern. Agency enthält White Label (Organisationsname und Logo auf dem Bericht, signierte Freigabe-Links) und Prüfungen hinter einem Login.<PaidPlansNote />
+
+## decareto nach den eigenen Seiten
+
+- Die deutsche Startseite nennt „White-Label Plattform für Website-Compliance-Analyse: DSGVO · TDDDG · BFSG“ und die Produkte „Datenschutz-Audit“, „Datenschutzgenerator“ und „Barrierefreiheit-Audit“. Die englische Startseite schreibt „White-label platform for website compliance audit“.
+- Die Seite zum Barrierefreiheit-Audit schreibt „Testing according to WCAG 2.1 AA & BITV criteria“ und „alt texts, color contrasts, keyboard navigation and ARIA attributes“.
+- Die Seite zum Datenschutz-Audit schreibt „issues with cookies, trackers, external services, server security, consent banners and legal notices“ und „Checks whether cookies and services requiring consent are reliably blocked by the consent banner“.
+- Die Seite zum Barrierefreiheit-Audit schreibt „24/7 alerts for newly detected issues“, „Create PDF or CSV exports with just one click.“ und „Use reports to coordinate with stakeholders and as the basis for the legally required accessibility statement.“ Die Seite zum Datenschutz-Audit schreibt „Create PDF reports that comply with corporate design guidelines“.
+- Zu White Label schreibt die Seite zum Barrierefreiheit-Audit „100% white-label agency solution“ und „The professional accessibility audits can be handed over to your clients under your own branding.“
+- Zur Zielgruppe schreibt die deutsche Startseite „Compliance-Teams, Datenschutzbeauftragte, Kanzleien und Web-Agenturen“, die englische „For compliance managers, data protection officers, law firms and web agencies“.
+
+## Nebeneinander
+
+| Kriterium | Lanthari | decareto |
+| --- | --- | --- |
+| Benachrichtigungen | Lanthari schickt eine E-Mail an die eingetragenen Empfänger, wenn eine Prüfung neue Beobachtungen ab der eingestellten Schwere findet; die Beobachtungen der ersten Prüfung einer Website zählen nicht als neu. | Die Seite zum Barrierefreiheit-Audit schreibt „24/7 alerts for newly detected issues“. |
+| Export und Berichtsformate | Lanthari exportiert Berichte als JSON und CSV; als PDF lässt sich ein Bericht über die Druckfunktion des Browsers speichern. | Die Seite zum Barrierefreiheit-Audit schreibt „Create PDF or CSV exports with just one click.“ |
+| White Label | Lanthari kann Berichte mit Organisationsnamen und Logo versehen und über signierte Freigabe-Links teilen. | Die Seite zum Barrierefreiheit-Audit schreibt „The professional accessibility audits can be handed over to your clients under your own branding.“ |
+
+## So haben wir verglichen
+
+Verglichen wurde, was beide Anbieter auf ihren eigenen Seiten zum selben Merkmal schreiben. Quellen sind bei decareto dessen eigene Seiten, gelesen am 13.12.2026, und bei Lanthari der Code vom selben Tag. Zitate stehen im Wortlaut der Quelle, auch wenn sie englisch sind. Verglichen wurde das Barrierefreiheit-Audit von decareto. Jede Zelle der Tabelle stützt sich auf die eigene Seite des jeweiligen Anbieters. Welche Lanthari-Tarife die Funktionen enthalten, steht im Abschnitt zu Lanthari weiter oben. Was diese Seite zu decareto nicht nennt, wurde nicht verglichen, und die Liste zu Lanthari beschreibt nur Lanthari. Zahlen, Tarife, Preise, Grenzen und kostenlose Angebote anderer Anbieter nennt diese Seite grundsätzlich nicht. Dass etwas auf dieser Seite nicht vorkommt, sagt nichts darüber, ob ein Anbieter es anbietet. Die Werkzeuge selbst wurden nicht ausprobiert.
+
+Angaben ändern sich. Prüfe sie vor einer Entscheidung auf den Seiten des Anbieters, die unter diesem Beitrag aufgeführt sind.
+
+## Häufige Fragen
+
+### Was prüft decareto?
+
+Das Barrierefreiheit-Audit nennt „WCAG 2.1 AA & BITV criteria“ und „alt texts, color contrasts, keyboard navigation and ARIA attributes“.
+
+<Cta label="Seite prüfen">Gib die Adresse deiner Website ein und sieh, was die Prüfung von außen findet. Die einmalige Prüfung ist kostenlos und braucht kein Konto.</Cta>

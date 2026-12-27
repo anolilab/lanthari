@@ -1,0 +1,56 @@
+---
+title: "Eye-Able and Lanthari compared, 13 December 2026"
+description: "Eye-Able and Lanthari compared: notifications, export and API side by side, with sources for both sides."
+published: "2026-12-13"
+tags: ["Comparison", "Accessibility", "Eye-Able"]
+tool: "Eye-Able"
+group: "scanner"
+checked: "2026-12-13"
+sources:
+  - label: "Eye-Able, platform"
+    url: "https://eye-able.com/platform"
+  - label: "Eye-Able, Audit & Report"
+    url: "https://eye-able.com/audit-report"
+  - label: "Eye-Able, help article on the API"
+    url: "https://help.eye-able.com/report-ergebnisse-%C3%BCber-die-api-abfragen"
+---
+
+Eye-Able's product page has "Website Audit & Report" in its title and names "Eye-Able Audit" and "Eye-Able Report". Lanthari checks websites from the outside and reports observations.
+
+## Lanthari in brief
+
+- 213 rules that can report an observation or a question, in eight report groups: accessibility 29, AI assistants 9, consent 17, legal pages 46, performance 10, SEO 32, shop 30 and technical 40.
+- For accessibility, Lanthari uses axe-core 4.14.1 and a few browser probes. Of the 55 success criteria in WCAG 2.2 at levels A and AA, 24 have at least one partly automated check; for WCAG 2.1 it is 23 of 50. The browser-based accessibility check reads a sample of up to 10 pages per check. Pro adds up to 30 more pages on a rotating basis and Agency up to 90. Over several checks, the sample and the rotation together cover up to 100 pages per site on Pro and up to 500 on Agency.
+- Over HTTP, a check reads the fixed pages (home page, navigation, legal pages, pinned pages) and further pages from the sitemap or from links it follows: up to 20 on the Free plan, 60 on Pro and 150 on Agency. In all, a check reads no more than 150 pages.
+- Scheduled checks can run monthly on Free, up to weekly on Pro and up to daily on Agency. On-demand checks: 3 a month on Free, 30 on Pro and 300 on Agency. The number of sites is 1 on Free, 3 on Pro and 25 on Agency.
+- Pro and Agency include email alerts, an HTTP API, guided manual tests and a draft of the accessibility information under the BFSG. On every plan, reports can be exported as JSON and CSV. On every plan, the report can be saved as a PDF through the browser's print function. Agency includes white label (organisation name and logo on the report, signed share links) and checks behind a login.<PaidPlansNote />
+
+## Eye-Able according to its own pages
+
+- The product page ("Eye-Able Audit & Report") says "Coverage of EN301549 through automated and guided tests" and "Automated testing and PDF check (according to WCAG and PDF/UA)".
+- Under "Content & web analysis", the platform page says "tool for detecting broken links, SEO and performance issues, spelling errors, readability and more". The product page adds "Measure performance with Lighthouse, check for broken links and improve readability".
+- The product page says "Get notified via email when new reports are published", "You can export reports as PDF, Excel, JSON or CSV files" and "Accessibility statement is automatically generated".
+- The help article on the API says "Über die API von Eye-Able Report kannst du Ergebnisse abfragen und neue Scans starten" (through the API you can query results and start new scans) and "Die Ergebnisse werden im JSON-Format ausgegeben" (the results come as JSON).
+- On who it is for, the platform page says "for any organisation that needs to meet accessibility requirements and improve the usability of its digital services".
+
+## Side by side
+
+| Criterion | Lanthari | Eye-Able |
+| --- | --- | --- |
+| Notifications | Lanthari sends an email to the recipients set up for the site when a check finds new observations at or above the chosen severity; the observations of a site's first check do not count as new. | The product page says "Get notified via email when new reports are published". |
+| Export and report formats | Lanthari exports reports as JSON and CSV; a report can be saved as a PDF through the browser's print function. | The product page says "You can export reports as PDF, Excel, JSON or CSV files". |
+| API | Lanthari has an HTTP API. | The help article on the API says "Über die API von Eye-Able Report kannst du Ergebnisse abfragen und neue Scans starten" (through the API you can query results and start new scans). |
+
+## How we compared
+
+We compared what both vendors write on their own pages about the same attribute. The sources are Eye-Able's own pages, read on 13 December 2026, and Lanthari's code from the same day. Quotes are verbatim. Where the original is German, the quote stays German and is followed by an English gloss in brackets, which is our wording and not a quote. The product page describes "Eye-Able Audit" as "Standalone browser extension" and "Eye-Able Report" as "Part of the Eye-Able Dashboard". The help article is about "Eye-Able Report". Each cell of the table is sourced from the page of that vendor. Which Lanthari plans include which features is listed in the Lanthari section above. What this page does not mention about Eye-Able was not compared, and the list about Lanthari describes only Lanthari. As a rule, this page does not state other vendors' figures, plans, prices, limits or free offers. Leaving something out says nothing about whether either vendor offers it. We did not try the tools themselves.
+
+These details can change, so check them on the vendor's pages listed below before you decide.
+
+## Frequently asked questions
+
+### What does Eye-Able check?
+
+For Audit & Report, the product page says "Coverage of EN301549 through automated and guided tests". Under "Content & web analysis", the platform page names "broken links, SEO and performance issues, spelling errors, readability and more".
+
+<Cta label="Check a site">Enter the address of your website and see what the check finds from the outside. The one-off check is free and needs no account.</Cta>

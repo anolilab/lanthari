@@ -1,0 +1,4 @@
+{
+    "note": "Sites the owner agrees to have scanned by the canary. Add a site only with the owner's consent; blocked on the owner's list (plan 009, Part 15). anolilab.com is the owner's own site.",
+    "sites": ["https://anolilab.com"]
+}

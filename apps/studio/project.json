@@ -1,0 +1,47 @@
+{
+    "$schema": "../../node_modules/@visulima/vis/schemas/project.schema.json",
+    "name": "studio",
+    "projectType": "application",
+    "targets": {
+        "typecheck": {
+            "command": "pnpm run typecheck",
+            "description": "Type-check the Studio page and its Worker",
+            "type": "test",
+            "cache": true,
+            "inputs": [
+                "{projectRoot}/src/**",
+                "{projectRoot}/tests/**",
+                "{projectRoot}/tsconfig.json",
+                "{projectRoot}/package.json",
+                "{workspaceRoot}/pnpm-lock.yaml"
+            ]
+        },
+        "test": {
+            "command": "pnpm run test",
+            "description": "Test the Worker's Access check and the forwarding to the app",
+            "type": "test",
+            "cache": true,
+            "inputs": ["{projectRoot}/src/**", "{projectRoot}/tests/**", "{projectRoot}/package.json", "{workspaceRoot}/pnpm-lock.yaml"]
+        },
+        "build": {
+            "command": "pnpm run build",
+            "description": "Build the Studio page into dist/",
+            "type": "build",
+            "cache": true,
+            "inputs": [
+                "{projectRoot}/src/**",
+                "{projectRoot}/index.html",
+                "{projectRoot}/vite.config.ts",
+                "{projectRoot}/package.json",
+                "{workspaceRoot}/pnpm-lock.yaml"
+            ],
+            "outputs": ["{projectRoot}/dist/**"]
+        },
+        "deploy:studio": {
+            "command": "pnpm run wrangler:deploy",
+            "description": "Build the page and deploy the Studio Worker to Cloudflare. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; runs from the deploy workflow when the Studio changed",
+            "type": "build",
+            "cache": false
+        }
+    }
+}

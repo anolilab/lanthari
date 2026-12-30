@@ -1,9 +1,9 @@
 "name": "Semantic Pull Request"
 
 # The pull request title is the squash or merge subject, so it follows Conventional Commits like the commits here.
-# `pull_request_target` runs the workflow from the base branch and checks out nothing, so a title cannot run code.
+# `pull_request` and not `pull_request_target`, which GitHub blocks in public repositories: the check only reads the title and checks out nothing.
 "on": # yamllint disable-line rule:truthy
-    "pull_request_target":
+    "pull_request":
         "types": ["opened", "reopened", "edited", "synchronize"]
 
 "permissions": {}
@@ -19,7 +19,6 @@
         "timeout-minutes": 10
         "permissions":
             "pull-requests": "read" # to read the title (amannn/action-semantic-pull-request)
-            "statuses": "write" # to mark the status of the analyzed pull request
         "steps":
             - "name": "Harden Runner"
               "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1

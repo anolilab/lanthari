@@ -3,23 +3,25 @@
         "findings": [
             "a11y-info-page-authority|https://anolilab.com/de/barrierefreiheitserklaerung",
             "a11y-needs-review|color-contrast",
-            "a11y-reflow-horizontal-scroll|https://anolilab.com/de/widerrufsbelehrung",
+            "a11y-text-spacing-clipped|https://anolilab.com/",
             "a11y-text-spacing-clipped|https://anolilab.com/de/imprint",
             "a11y-text-spacing-clipped|https://anolilab.com/de/privacy",
             "a11y-text-spacing-clipped|https://anolilab.com/de/widerrufsbelehrung",
+            "a11y-text-spacing-clipped|https://anolilab.com/terms",
             "consent-button-values|first|oklch(0.145 0 0)|rgb(255, 255, 255)|true",
             "consent-legal-links-covered|Arzt- und ZahnarztpraxenPraxis-Websites, Online-Terminbuchung und Patientenbefragungen, barrierefrei und datenschutzgerecht gebaut.Praxis-Websites, mit denen Patienten zurechtkommen, mit Online-Termin|https://anolilab.com/de/industries/aerzte-und-zahnaerzte",
             "legal-imprint-conditional-ask|https://anolilab.com/de/imprint",
             "legal-privacy-dpo-question|https://anolilab.com/de/privacy",
             "legal-privacy-required-data-question|https://anolilab.com/de/privacy",
             "legal-privacy-service-not-seen|https://anolilab.com/de/privacy",
-            "performance-ttfb-slow|https://anolilab.com/",
             "technical-caa-missing|anolilab.com|issue|issuewild",
+            "technical-csp-weak|https://anolilab.com/",
             "technical-dmarc-missing|anolilab.com",
             "technical-integrity-policy-missing|Integrity-Policy|Integrity-Policy-Report-Only|https://anolilab.com/|integrity",
+            "technical-isolation-headers-missing|https://anolilab.com/",
             "technical-mta-sts-missing|anolilab.com"
         ],
         "notTested": [],
-        "rulesVersion": 62
+        "rulesVersion": 69
     }
 }

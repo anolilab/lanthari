@@ -172,7 +172,21 @@ const endTrial = async (owner: Session, organizationId: string): Promise<void> =
     trialAdmin ??= await signIn("it-harness-admin@example.com", "Harness Admin");
     makePlatformAdmin(trialAdmin);
 
-    await rpc(trialAdmin, "trials:adminEnd", { organizationId });
+    // One admin ends the trials of the whole suite and may do so 20 times a minute, so a refusal for that is waited out. A person's second
+    // organisation has no trial, which is as good as an ended one.
+    for (let attempt = 0; ; attempt += 1) {
+        const ended = await rpc(trialAdmin, "trials:adminEnd", { organizationId });
+
+        if (ended.ok || ended.code === "NOT_FOUND") {
+            break;
+        }
+
+        if (ended.code !== "TOO_MANY_REQUESTS" || attempt === 10) {
+            throw new Error(`the trial of ${organizationId} could not be ended: ${String(ended.code)} ${String(ended.message)}`);
+        }
+
+        await sleep(3000);
+    }
 
     for (let attempt = 0; attempt < 40; attempt += 1) {
         const listed = await rpc<{ trialEndsAt?: number }>(owner, "sites:list", {}, organizationId);

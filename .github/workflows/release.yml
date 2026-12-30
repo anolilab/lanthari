@@ -1,0 +1,82 @@
+"name": "Release"
+
+# Every push to `main` opens or updates one release pull request ("chore(release): version packages"): the next version of `apps/service`
+# and its changelog, from the conventional commits since the last release (`release` in `vis.config.ts`). Merging that pull request is the
+# release: this workflow then makes the tag `v<version>` with a GitHub release, and the tag starts `deploy.yml`, which waits for the approval
+# of the `production` environment.
+"on": # yamllint disable-line rule:truthy
+    "push":
+        "branches": ["main"]
+    "workflow_dispatch": # yamllint disable-line rule:empty-values
+
+"concurrency":
+    "group": "release"
+    "cancel-in-progress": false
+
+"permissions": {}
+
+"jobs":
+    "release":
+        "name": "Release"
+        "if": "${{ github.repository == 'anolilab/lanthari' && github.ref == 'refs/heads/main' }}"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 15
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            # The history and the tags: the changelog is made from the commits since the last release.
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "fetch-depth": 0
+                  "persist-credentials": false
+
+            # The version in the manifest has no tag: the commit that set it is a merged release pull request. Asked on every push, so a run
+            # that failed here is made up for by the next one. vis does not do this step: it leaves private packages out when it looks for
+            # releases without a tag. The token is a person's and not GITHUB_TOKEN, whose tags start no other workflow.
+            - "name": "Tag a merged release"
+              "id": "tag"
+              "env":
+                  "GH_TOKEN": "${{ secrets.SEMANTIC_RELEASE_GITHUB_TOKEN }}"
+              "run": |
+                  version="$(jq -r .version apps/service/package.json)"
+                  if [[ "$version" == "0.0.0" ]] || git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+                      echo "released=false" >> "$GITHUB_OUTPUT"
+                      exit 0
+                  fi
+
+                  commit="$(git log -1 --format=%H -G'^ *"version":' -- apps/service/package.json)"
+                  awk -v heading="## $version" '$0 == heading { on = 1; next } /^## / { on = 0 } on' apps/service/CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+                  gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$commit" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"
+                  echo "released=true" >> "$GITHUB_OUTPUT"
+
+            - "if": "${{ steps.tag.outputs.released == 'false' }}"
+              "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "if": "${{ steps.tag.outputs.released == 'false' }}"
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  # No package cache: a cache a pull request wrote must not reach a job that holds a token.
+                  "package-manager-cache": false
+
+            - "name": "Install"
+              "if": "${{ steps.tag.outputs.released == 'false' }}"
+              "run": |
+                  pnpm install --frozen-lockfile
+                  node scripts/vis-release-paths.mjs
+
+            # `--allow-full-history` is for the time before the first tag only; after it the range starts at the last tag.
+            - "name": "Open or update the release pull request"
+              "if": "${{ steps.tag.outputs.released == 'false' }}"
+              "env":
+                  "GH_TOKEN": "${{ secrets.SEMANTIC_RELEASE_GITHUB_TOKEN }}"
+                  "VIS_GH_TOKEN": "${{ secrets.SEMANTIC_RELEASE_GITHUB_TOKEN }}"
+                  "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"
+                  "GIT_AUTHOR_NAME": "github-actions[bot]"
+                  "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"
+                  "GIT_COMMITTER_NAME": "github-actions[bot]"
+              "run": "pnpm exec vis release ci release --generate --allow-full-history"

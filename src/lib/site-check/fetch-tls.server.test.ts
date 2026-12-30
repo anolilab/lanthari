@@ -185,6 +185,8 @@ const fetchOnce = async (certificate: Throwaway, options: Parameters<typeof crea
 
 /** What this Node's default ClientHello offers, which decides what the hybrid cases can show: a library that does not offer the group cannot handshake with a server that allows only it. */
 const hybridOffered = await offersHybridGroup();
+/** Node 22 negotiates the hybrid group and does not name it, so the fact has no `group` there. Node 24, which the engine runs on, names it. */
+const hybridGroup = Number(process.versions.node.split(".")[0]) >= 24 ? { group: "X25519MLKEM768" } : {};
 
 describe.skipIf(!opensslIsThere())("the TLS facts of a response", () => {
     let dir = "";
@@ -203,7 +205,7 @@ describe.skipIf(!opensslIsThere())("the TLS facts of a response", () => {
         const response = await fetchOnce(ec, { ecdhCurve: "X25519MLKEM768" });
 
         expect(response.tls).toBe("TLSv1.3");
-        expect(response.tlsFacts).toStrictEqual({ group: "X25519MLKEM768", hybridOffered: true });
+        expect(response.tlsFacts).toStrictEqual({ ...hybridGroup, hybridOffered: true });
     });
 
     it.skipIf(!hybridOffered)("reads the hybrid group from a server that has both, and the classical group when the server allows only X25519", async () => {
@@ -211,14 +213,13 @@ describe.skipIf(!opensslIsThere())("the TLS facts of a response", () => {
         const both = await fetchOnce(ec, { ecdhCurve: "X25519MLKEM768:X25519" });
 
         expect(classical.tlsFacts).toStrictEqual({ group: "X25519", hybridOffered: true });
-        expect(both.tlsFacts).toStrictEqual({ group: "X25519MLKEM768", hybridOffered: true });
+        expect(both.tlsFacts).toStrictEqual({ ...hybridGroup, hybridOffered: true });
     });
 
     it("says the checker did not offer the hybrid group when its ClientHello did not, and reads the classical group of a server that has both", async () => {
         const both = await fetchOnce(ec, { ecdhCurve: "X25519MLKEM768:X25519" });
 
-        expect(both.tlsFacts?.hybridOffered).toBe(hybridOffered);
-        expect(both.tlsFacts?.group).toBe(hybridOffered ? "X25519MLKEM768" : "X25519");
+        expect(both.tlsFacts).toStrictEqual({ ...(hybridOffered ? hybridGroup : { group: "X25519" }), hybridOffered });
     });
 
     it("reads TLS 1.2 and its classical group from a server that does not take TLS 1.3", async () => {

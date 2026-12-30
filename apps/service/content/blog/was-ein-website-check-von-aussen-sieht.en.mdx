@@ -1,0 +1,62 @@
+---
+title: "What a website check sees from outside, and what it misses"
+description: "What a website check sees from outside: the cookie banner, legal pages, accessibility, shop obligations and technical basics. And what stays hidden from it."
+published: "2026-12-12"
+updated: "2026-12-29"
+tags: ["Website check", "Ruleset"]
+---
+
+A website check sees what can be observed from outside your website: the cookie banner, the legal pages, accessibility, the mandatory details in a shop and the technical basics of the site. It cannot judge whether something is a legal violation in your particular case. Pages behind a login are visible to it only with a stored test account.
+
+## What “from the outside” means for a website check
+
+For the one-off check you enter only the address, and you need no account. Lanthari tests the page in a browser and observes, among other things, which services it loads. That is how the check sees which requests go out before anyone chooses in the cookie banner, and which go out afterwards. Most checks take one to two minutes.
+
+Some things cannot be seen from the outside. Whether a chat on your site uses AI is one of them. The check recognises the chats of some providers by their address and asks whether the chat says at the start that you are writing with an AI.
+
+## The six check groups and their rules
+
+Lanthari sorts its rules into six groups. On 30 December 2026 there are 229 rules in total.
+
+| Group                    | What the check observes                                                                                         | Rules                                   |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Consent                  | What the cookie banner does before and after someone chooses, and whether “Reject” can be reached straight away | 20, of which 18 under the TDDDG         |
+| Legal notice and privacy | Whether both pages can be reached and match the services the site really loads                                  | 52, of which 22 under the DSGVO         |
+| Accessibility            | Text alternatives, contrast and labels, plus browser tests for reflow, text spacing and keyboard focus          | 29, of which 21 under the BFSG and WCAG |
+| Shop obligations         | The label of the order button and other mandatory details in the order flow                                     | 30, of which 23 under the BGB and PAngV |
+| Search and tech          | Sitemap, error pages, structured data, language tags and other basics for findability and speed                 | 89                                      |
+| AI assistants            | Whether the start page's text can be read without a script, whether pages allow text snippets and what the site says about AI training, verified websites only | 9 |
+
+Only rules that can report an observation or a question are counted. Rules that report just “all fine” are left out.
+
+## What an observation looks like
+
+Every observation has a severity (high, medium or low), names its basis and carries a recommendation. Two invented examples, as the start page shows them:
+
+- High: “Reject” is only reachable on the banner’s second layer, “Accept all” on the first.
+- Medium: The page loads fonts from fonts.googleapis.com without the privacy policy naming the service.
+
+There is no score, and a report is neither a seal of approval nor a grade. Each run is compared with the one before, so you see what is new, what was fixed and what stayed the same. The [example report](/en/example-report) shows how a whole report is built.
+
+## What is not checked
+
+A report describes what was observed. What follows from it in your case is for a professional to judge. In detail:
+
+- Whether something is a legal violation in your case. The check is observation, not legal advice.
+- Accessibility that cannot be observed automatically. The guides for the individual criteria say what the test covers and what a person has to check.
+- Pages behind a login. The check reads them only with a stored test account, on the Agency plan, and at most ten pages. If the login fails, that area appears under “not checked” with the reason, for example a wrong password or a captcha.<PaidPlansNote />
+- Tests that cannot be completed on a page. They appear in the report under “not checked”.
+
+Where the check cannot know what you intend, it asks a question instead of making a claim. For multilingual sites, for example, it asks whether a default version (x-default) is intended.
+
+## Who may check what
+
+The one-off check runs for publicly reachable websites, as long as their robots.txt does not block the start page. It is limited per visitor and overall. Regular checks are available only for websites whose domain you have confirmed, by DNS record, file or meta tag.
+
+## Why the number of rules changes
+
+On 30 December 2026 the ruleset is at version 69. Every change that affects what a check reports is listed on the [ruleset changes](/en/ruleset-changes) page (in German). On 11 December 2026, for example, the comparison of the privacy policy with the services a site loads gained eighteen more services, among them Google Analytics, Vimeo and Cloudflare. After that change, the first check counts as the starting point and sends no notification.
+
+If the version has changed since the last run, the report says so. Differences can then come from the rules and not from your website. So the numbers here carry a date.
+
+<Cta label="Check a site">Enter the address of your website and see what a check finds from the outside. The one-off check is free and needs no account.</Cta>

@@ -1,0 +1,58 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the draft > matches its snapshot for a fixture check 1`] = `
+"Entwurf. Lanthari erstellt diesen Text aus den Prüfergebnissen; er ist keine Rechtsberatung. Prüfe und ergänze ihn, bevor du ihn veröffentlichst.
+
+Informationen zur Barrierefreiheit: Praxis Kunde
+
+Beschreibung der Dienstleistung
+
+Wir buchen Termine für eine Physiotherapiepraxis online.
+
+Ablauf der Dienstleistung
+
+[Beschreibe, was man zum Verständnis der Durchführung der Dienstleistung wissen muss, zum Beispiel den Ablauf einer Bestellung oder Buchung. Trifft das nicht zu, streiche diesen Abschnitt.]
+
+So wird die Barrierefreiheit geprüft
+
+[Beschreibe, wie die Dienstleistung die Anforderungen erfüllt: Bedienung per Tastatur, Screenreader, Alternativen für Bilder und Medien, verständliche Fehlermeldungen und alles, was du dafür getan hast.]
+
+Die Prüfung der Website orientiert sich an den Erfolgskriterien der WCAG 2.2 der Stufen A und AA und an der europäischen Norm EN 301 549. [Prüfe, ob du diesen Maßstab so nennen willst: Das Gesetz nennt keine Norm, die Bundesfachstelle Barrierefreiheit nennt die EN 301 549 und die WCAG als Orientierung.]
+
+Am 03.12.2026 wurde die Website automatisch geprüft: 12 Seiten gelesen, Regelwerk Version 7. Eine automatische Prüfung deckt nur einen Teil der Erfolgskriterien ab. Ihre offenen Beobachtungen stehen unter „Bekannte Barrieren“.
+
+Von Hand geprüft, ohne Beanstandung:
+
+- 2.4.3 Die Fokusreihenfolge ist sinnvoll
+
+Als nicht zutreffend eingestuft, weil es die Inhalte oder Funktionen nicht gibt:
+
+- 2.5.4 Schütteln und Kippen haben eine Alternative
+
+Bekannte Barrieren
+
+Folgende Barrieren sind bekannt:
+
+- Schaltflächen ohne Namen (WCAG 4.1.2)
+- Bilder ohne Alternativtext (WCAG 1.1.1)
+- 2.1.2 Der Fokus bleibt nirgends hängen (von Hand geprüft)
+
+Was nicht geprüft wurde
+
+- Von den 44 Erfolgskriterien, die nicht oder nur zum Teil automatisch geprüft werden, haben 40 noch kein Ergebnis einer Prüfung von Hand; 1 Ergebnis ist älter als zwölf Monate.
+- Die automatische Prüfung hat 12 Seiten gelesen, nicht die ganze Website.
+- [Nenne, was dieser Text nicht erfasst. § 1 Abs. 4 BFSG nimmt bestimmte Inhalte aus, zum Beispiel Online-Karten, Inhalte von Dritten, Archive sowie aufgezeichnete Medien und Büro-Dateien, die vor dem 28. Juni 2025 veröffentlicht wurden. Weitere Beispiele aus deiner Website: mobile Apps, PDF-Dokumente.]
+- [Berufst du dich auf eine grundlegende Veränderung der Dienstleistung (§ 16 BFSG) oder eine unverhältnismäßige Belastung (§ 17 BFSG), nenne das hier und beachte die Pflichten daraus. Sonst streiche diesen Hinweis.]
+- [Prüfe, ob die Pflicht für dich gilt: § 3 Abs. 3 BFSG nimmt Kleinstunternehmen, die Dienstleistungen anbieten, von § 3 Abs. 1 aus (Kleinstunternehmen: § 2 Nr. 17 BFSG). Was das für diese Informationen bedeutet, musst du selbst klären. Trifft es nicht zu, streiche diesen Hinweis.]
+
+Kontakt bei Barrieren
+
+Barrieren auf dieser Website melden: barrieren@kunde.example.de
+
+Stand: 04.12.2026
+
+Zuständige Marktüberwachungsbehörde
+
+[Trage hier die zuständige Marktüberwachungsbehörde ein. Welche das ist, regelt das Landesrecht deines Bundeslandes (§ 2 Nr. 22 BFSG).]
+"
+`;

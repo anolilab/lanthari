@@ -1,0 +1,344 @@
+"name": "Deploy"
+
+# Ships the service (`apps/service`) to Cloudflare when a version tag (`v*`) is pushed, the first deploy included: it creates the
+# infrastructure, sets the Worker secrets and deploys the Worker, in that order, from the values of the `production` GitHub
+# environment. Nothing is done by hand on a machine except the one-time setup in `apps/service/README.md` ("Before you deploy",
+# step 9): the Cloudflare zones, the sending domain and the Turnstile widget, the deploy token, and the values of the environment.
+#
+# Jobs:
+#   `verify`  no secret. The tagged commit is on `main`; typecheck, tests and a dry run of the deploy (every gate and the bundle,
+#             nothing published, no login).
+#   `deploy`  after `verify`, in the `production` environment (put the owner in its required reviewers: the tag alone should not
+#             be enough). Three steps with three sets of values: the infrastructure gets the token, the secrets step gets the
+#             secret values, and `lunora deploy` gets the token and the public build values only, so the build's own code never
+#             sees a secret value. The `VITE_*` values are public: define them as repository variables, which `verify` reads too (it has
+#             no environment); a value of the same name on the environment overrides the repository one in this job.
+#   `plan`    a manual run (`Run workflow`) shows what the infrastructure program would create, and changes nothing.
+#   `studio`  after `deploy`: the Studio (`apps/studio`, the console behind Cloudflare Access) is built and deployed only when it
+#             changed since the previous release tag (its files, or the pinned version of the Studio package or of `jose`);
+#             otherwise the job ends with a notice. A job that failed is re-run for the same tag and finds the same change.
+#
+# The D1 database, the R2 buckets and their EU jurisdiction cannot be changed once created; the program adopts what exists by
+# name (the Access applications by domain, the Turnstile widget by name), so the state of a run (kept in `.alchemy/` of the
+# runner, which is gone afterwards) is never needed again. The Access policies name the owner by email address; the address is
+# the secret `ACCESS_OWNER_EMAIL` of the `production` environment and is in no file of the repository; so are the address the
+# notification policies write to (`CLOUDFLARE_NOTIFICATION_EMAIL`) and the one the support mail is forwarded to
+# (`SUPPORT_FORWARD_EMAIL`). The token needs the Access
+# and Turnstile permissions in Edit besides D1, R2, Queues and Workers. Values that
+# cannot be redone (`DATA_ENCRYPTION_KEY`, `BETTER_AUTH_SECRET`, the admin token, the relay secret) are set only while the Worker
+# lacks them: see `apps/service/scripts/worker-secrets-plan.ts`.
+"on": # yamllint disable-line rule:truthy
+    "push":
+        "tags":
+            - "v*" # e.g. v1.0.0, v2.3.1-rc.1
+    "workflow_dispatch": # yamllint disable-line rule:empty-values
+
+# One deploy at a time, and a running one is never cancelled: a half-applied Worker deploy is worse than a queued tag.
+"concurrency":
+    "group": "deploy-production"
+    "cancel-in-progress": false
+
+"permissions": {}
+
+"jobs":
+    "verify":
+        "name": "Verify (typecheck, test, dry run)"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 30
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            # The whole history, to ask whether the tagged commit is an ancestor of `main`.
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "fetch-depth": 0
+                  "persist-credentials": false
+
+            # A tag can be pushed on any commit, a branch that was never reviewed included. Only a commit that is on `main` ships.
+            - "name": "Tagged commit is on main"
+              "if": "${{ startsWith(github.ref, 'refs/tags/') }}"
+              "run": |
+                  if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+                      echo "::error::$GITHUB_REF_NAME points at $GITHUB_SHA, which is not on main. Tag a commit of main."
+                      exit 1
+                  fi
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  # No package cache: a cache a pull request wrote must not reach a job that holds the Cloudflare token.
+                  "package-manager-cache": false
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # The targets live in apps/service/project.json; codegen runs first through `dependsOn`. The Node version is the one of
+            # `.nvmrc`, so vis has nothing to compare or install (`--skip-toolchain`).
+            - "name": "Typecheck"
+              "run": "pnpm exec vis run typecheck --skip-toolchain"
+
+            - "name": "Test"
+              "run": "pnpm exec vis run test --skip-toolchain"
+
+            # Every gate of `lunora deploy` and the Worker bundle, nothing published, no login. The D1 id of `wrangler.jsonc` is
+            # a placeholder until the deploy job writes the real one on its runner, so a made-up id stands in here. The VITE_*
+            # values are inlined into the client by the build, so the dry run needs the same ones as the deploy. This job has no
+            # `environment`, so they must be REPOSITORY variables (the deploy job reads the same ones).
+            - "name": "Dry run of the deploy"
+              "env":
+                  "VITE_AUTH_CAPTCHA": "${{ vars.VITE_AUTH_CAPTCHA }}"
+                  "VITE_POSTHOG_API_KEY": "${{ vars.VITE_POSTHOG_API_KEY }}"
+                  "VITE_POSTHOG_HOST": "${{ vars.VITE_POSTHOG_HOST }}"
+                  "VITE_TURNSTILE_SITE_KEY": "${{ vars.VITE_TURNSTILE_SITE_KEY }}"
+              "run": |
+                  sed -i 's/<replace-with-d1-create-id>/00000000-0000-0000-0000-000000000000/' apps/service/wrangler.jsonc
+                  pnpm exec vis run deploy:dry --skip-toolchain
+
+    "plan":
+        "name": "Plan of the infrastructure"
+        "needs": "verify"
+        "if": "${{ github.event_name == 'workflow_dispatch' }}"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 15
+        "environment":
+            "name": "production"
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "package-manager-cache": false
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # Changes nothing. Everything exists, so a plan should list adopted resources only (apps/service/README.md, "Before you
+            # apply the Access and Turnstile resources": a create, a replace or a delete is a stop).
+            - "name": "Plan"
+              "env":
+                  "ACCESS_OWNER_EMAIL": "${{ secrets.ACCESS_OWNER_EMAIL }}"
+                  "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+                  "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+                  "CLOUDFLARE_NOTIFICATION_EMAIL": "${{ secrets.CLOUDFLARE_NOTIFICATION_EMAIL }}"
+                  "SUPPORT_FORWARD_EMAIL": "${{ secrets.SUPPORT_FORWARD_EMAIL }}"
+              "run": "pnpm exec vis run deploy:plan --skip-toolchain"
+
+    "deploy":
+        "name": "Deploy to Cloudflare"
+        "needs": "verify"
+        # A manual run stops after `verify` and `plan`; only a pushed tag deploys.
+        "if": "${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 60
+        "environment":
+            "name": "production"
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "package-manager-cache": false
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # If the production environment does not exist yet, GitHub makes an empty one on the first run: stop before any call.
+            - "name": "The environment is set up"
+              "env":
+                  "ACCESS_OWNER_EMAIL": "${{ secrets.ACCESS_OWNER_EMAIL }}"
+                  "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+                  "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+                  "CLOUDFLARE_NOTIFICATION_EMAIL": "${{ secrets.CLOUDFLARE_NOTIFICATION_EMAIL }}"
+                  "SUPPORT_FORWARD_EMAIL": "${{ secrets.SUPPORT_FORWARD_EMAIL }}"
+                  "VITE_AUTH_CAPTCHA": "${{ vars.VITE_AUTH_CAPTCHA }}"
+                  "VITE_TURNSTILE_SITE_KEY": "${{ vars.VITE_TURNSTILE_SITE_KEY }}"
+              "run": |
+                  if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" || -z "$ACCESS_OWNER_EMAIL" || -z "$CLOUDFLARE_NOTIFICATION_EMAIL" || -z "$SUPPORT_FORWARD_EMAIL" || -z "$VITE_TURNSTILE_SITE_KEY" || "$VITE_AUTH_CAPTCHA" != "1" ]]; then
+                      echo "::error::The production environment lacks CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ACCESS_OWNER_EMAIL, CLOUDFLARE_NOTIFICATION_EMAIL, SUPPORT_FORWARD_EMAIL (secrets), VITE_TURNSTILE_SITE_KEY (variable, repository or environment) or VITE_AUTH_CAPTCHA set to 1 (variable, repository or environment): without the last one nobody can sign in."
+                      exit 1
+                  fi
+
+            # The D1 database, the two R2 buckets (EU), the two queues, the four Access applications and the Turnstile widget: created, or
+            # adopted by name (the applications by domain) when they exist.
+            - "name": "Infrastructure"
+              "env":
+                  "ACCESS_OWNER_EMAIL": "${{ secrets.ACCESS_OWNER_EMAIL }}"
+                  "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+                  "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+                  "CLOUDFLARE_NOTIFICATION_EMAIL": "${{ secrets.CLOUDFLARE_NOTIFICATION_EMAIL }}"
+                  "SUPPORT_FORWARD_EMAIL": "${{ secrets.SUPPORT_FORWARD_EMAIL }}"
+                  "WRANGLER_SEND_METRICS": "false"
+              "run": "pnpm exec vis run deploy:infra --skip-toolchain"
+
+            # `wrangler.jsonc` holds a placeholder for the database id, which exists only after the step above. Write the real one on
+            # this runner (the committed file stays as it is), and refuse an id in the file that is not the database's.
+            - "name": "Database id"
+              "working-directory": "apps/service"
+              "env":
+                  "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+                  "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+                  "WRANGLER_SEND_METRICS": "false"
+              "run": |
+                  id="$(pnpm exec wrangler d1 list --json | jq -r '[.[] | select(.name == "lanthari-db")][0].uuid // empty')"
+                  if [[ ! "$id" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+                      echo "::error::The database lanthari-db was not found in the account."
+                      exit 1
+                  fi
+                  if grep -q '<replace-with-d1-create-id>' wrangler.jsonc; then
+                      sed -i "s/<replace-with-d1-create-id>/$id/" wrangler.jsonc
+                  elif ! grep -q "\"database_id\": \"$id\"" wrangler.jsonc; then
+                      echo "::error::wrangler.jsonc names another database id than lanthari-db has."
+                      exit 1
+                  fi
+
+            # The values of the environment; the first value that cannot be redone is set once and never changed from here.
+            - "name": "Worker secrets"
+              "env":
+                  "BETTER_AUTH_SECRET": "${{ secrets.BETTER_AUTH_SECRET }}"
+                  "BETTER_AUTH_URL": "${{ secrets.BETTER_AUTH_URL }}"
+                  "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+                  "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+                  "CREEM_API_KEY": "${{ secrets.CREEM_API_KEY }}"
+                  "CREEM_WEBHOOK_SECRET": "${{ secrets.CREEM_WEBHOOK_SECRET }}"
+                  "DATA_ENCRYPTION_KEY": "${{ secrets.DATA_ENCRYPTION_KEY }}"
+                  "ENGINE_SECRET": "${{ secrets.ENGINE_SECRET }}"
+                  "ENGINE_URL": "${{ secrets.ENGINE_URL }}"
+                  "LUNORA_ADMIN_TOKEN": "${{ secrets.LUNORA_ADMIN_TOKEN }}"
+                  "LUNORA_ORIGIN_URL": "${{ secrets.LUNORA_ORIGIN_URL }}"
+                  "LUNORA_RELAY_SECRET": "${{ secrets.LUNORA_RELAY_SECRET }}"
+                  "MAIL_FROM": "${{ secrets.MAIL_FROM }}"
+                  "TURNSTILE_SECRET": "${{ secrets.TURNSTILE_SECRET }}"
+                  "WRANGLER_SEND_METRICS": "false"
+              "run": "pnpm exec vis run deploy:secrets --skip-toolchain"
+
+            # With `workers_dev` off, wrangler prints the custom domain without a scheme, so the deploy would find no address to probe
+            # and fail after a successful publish. A fresh runner has no link; this records the public origin the Worker answers on.
+            - "name": "Link the public origin"
+              "working-directory": "apps/service"
+              "run": "pnpm exec lunora link --url https://lanthari.de"
+
+            # `lunora deploy` runs codegen, the drift gate, the client build and the Worker bundle itself, then publishes and probes
+            # `/_lunora/health/ready`. It sees the token and the public build values, and no secret value.
+            - "name": "Deploy"
+              "env":
+                  "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+                  "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+                  "VITE_AUTH_CAPTCHA": "${{ vars.VITE_AUTH_CAPTCHA }}"
+                  "VITE_POSTHOG_API_KEY": "${{ vars.VITE_POSTHOG_API_KEY }}"
+                  "VITE_POSTHOG_HOST": "${{ vars.VITE_POSTHOG_HOST }}"
+                  "VITE_TURNSTILE_SITE_KEY": "${{ vars.VITE_TURNSTILE_SITE_KEY }}"
+                  "WRANGLER_SEND_METRICS": "false"
+              "run": "pnpm exec vis run deploy --skip-toolchain"
+
+            # The schema baseline is committed with each schema change (`test.yml` checks that), so a deploy should never rewrite it; it
+            # is kept in case it does. `wrangler.jsonc` also changes, on this runner only, and stays out: anyone who can read the
+            # repository can download an artifact, and every deploy looks the database id up again. This step only reports.
+            - "name": "Schema baseline the deploy changed"
+              "id": "rewritten"
+              "if": "${{ !cancelled() }}"
+              "run": |
+                  if [[ -n "$(git status --porcelain -- apps/service/lunora/.lunora-schema.json)" ]]; then
+                      echo "changed=true" >> "$GITHUB_OUTPUT"
+                      echo "::notice::The deploy changed the schema baseline; it is in the artifact 'deploy-schema-baseline'. Commit it in a pull request."
+                  else
+                      echo "changed=false" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - "name": "Keep the schema baseline"
+              "if": "${{ !cancelled() && steps.rewritten.outputs.changed == 'true' }}"
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
+              "with":
+                  # `.lunora-schema.json` is a hidden file, which upload-artifact skips unless told not to.
+                  "include-hidden-files": true
+                  "if-no-files-found": "warn"
+                  "name": "deploy-schema-baseline"
+                  "path": "apps/service/lunora/.lunora-schema.json"
+                  "retention-days": 7
+
+    "studio":
+        "name": "Deploy the Studio"
+        "needs": "deploy"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 15
+        "environment":
+            "name": "production"
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            # The history and the tags, to compare with the previous release.
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "fetch-depth": 0
+                  "persist-credentials": false
+
+            # The previous release is the newest `v*` tag before this commit. No previous tag (the first release) deploys.
+            - "name": "Did the Studio change since the previous release?"
+              "id": "changed"
+              "run": |
+                  prev="$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)"
+                  if [[ -z "$prev" ]]; then
+                      echo "changed=true" >> "$GITHUB_OUTPUT"
+                      echo "::notice::No earlier release tag: the Studio is deployed."
+                  elif ! git diff --quiet "$prev" "$GITHUB_SHA" -- apps/studio \
+                      || grep -Eq '^[+-] *"(@lunora/studio|jose)"' <<< "$(git diff -U0 "$prev" "$GITHUB_SHA" -- pnpm-workspace.yaml)"; then
+                      echo "changed=true" >> "$GITHUB_OUTPUT"
+                      echo "::notice::The Studio changed since $prev: it is deployed."
+                  else
+                      echo "changed=false" >> "$GITHUB_OUTPUT"
+                      echo "::notice::The Studio did not change since $prev: it is not deployed again."
+                  fi
+
+            - "if": "${{ steps.changed.outputs.changed == 'true' }}"
+              "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "if": "${{ steps.changed.outputs.changed == 'true' }}"
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "package-manager-cache": false
+
+            - "name": "Install"
+              "if": "${{ steps.changed.outputs.changed == 'true' }}"
+              "run": "pnpm install --frozen-lockfile"
+
+            # Builds the page, then `wrangler deploy` (apps/studio/project.json). It needs the Cloudflare token and nothing else:
+            # the Access audience in `wrangler.jsonc` is an identifier, and the admin token is typed into the console.
+            - "name": "Deploy the Studio"
+              "if": "${{ steps.changed.outputs.changed == 'true' }}"
+              "env":
+                  "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+                  "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+                  "WRANGLER_SEND_METRICS": "false"
+              "run": "pnpm exec vis run deploy:studio --skip-toolchain"

@@ -1,0 +1,137 @@
+{
+    "$schema": "../../node_modules/@visulima/vis/schemas/project.schema.json",
+    "name": "service",
+    "projectType": "application",
+    "implicitDependencies": [
+        "lanthari"
+    ],
+    "targets": {
+        "codegen": {
+            "command": "pnpm run codegen",
+            "description": "Generate the Lunora bindings under lunora/_generated",
+            "type": "build",
+            "cache": true,
+            "inputs": [
+                "{projectRoot}/lunora/**",
+                "!{projectRoot}/lunora/_generated/**",
+                "{projectRoot}/package.json",
+                "{workspaceRoot}/pnpm-lock.yaml"
+            ],
+            "outputs": [
+                "{projectRoot}/lunora/_generated/**"
+            ]
+        },
+        "typecheck": {
+            "command": "pnpm run typecheck",
+            "description": "Type-check the service; needs the generated Lunora bindings",
+            "type": "test",
+            "cache": true,
+            "dependsOn": [
+                "codegen"
+            ],
+            "inputs": [
+                "{projectRoot}/src/**",
+                "{projectRoot}/lunora/**",
+                "{projectRoot}/vite.config.ts",
+                "{projectRoot}/tsconfig.json",
+                "{projectRoot}/lingui.config.ts",
+                "{projectRoot}/package.json",
+                "{workspaceRoot}/pnpm-lock.yaml"
+            ]
+        },
+        "test": {
+            "command": "pnpm run test",
+            "description": "Service unit tests",
+            "type": "test",
+            "cache": true,
+            "dependsOn": [
+                "codegen"
+            ],
+            "inputs": [
+                "{projectRoot}/src/**",
+                "{projectRoot}/lunora/**",
+                "{projectRoot}/tests/**",
+                "{projectRoot}/vite.config.ts",
+                "{projectRoot}/vitest.config.ts",
+                "{projectRoot}/tsconfig.json",
+                "{projectRoot}/lingui.config.ts",
+                "{projectRoot}/package.json",
+                "{workspaceRoot}/pnpm-lock.yaml"
+            ]
+        },
+        "build": {
+            "command": "pnpm run build",
+            "description": "Production build; also regenerates src/content/rule-counts.ts from the engine rules in the workspace root",
+            "type": "build",
+            "cache": true,
+            "dependsOn": [
+                "codegen"
+            ],
+            "inputs": [
+                "{projectRoot}/src/**",
+                "!{projectRoot}/src/content/rule-counts.ts",
+                "{projectRoot}/lunora/**",
+                "{projectRoot}/public/**",
+                "{projectRoot}/content/**",
+                "{projectRoot}/source.config.ts",
+                "{projectRoot}/vite.config.ts",
+                "{projectRoot}/tsconfig.json",
+                "{projectRoot}/tsr.config.json",
+                "{projectRoot}/wrangler.jsonc",
+                "{projectRoot}/lingui.config.ts",
+                "{projectRoot}/.env*",
+                "{projectRoot}/package.json",
+                "{workspaceRoot}/src/**",
+                "{workspaceRoot}/tsconfig.json",
+                "{workspaceRoot}/pnpm-lock.yaml",
+                "{workspaceRoot}/package.json"
+            ],
+            "outputs": [
+                "{projectRoot}/dist/**",
+                "{projectRoot}/.output/**",
+                "{projectRoot}/src/content/rule-counts.ts"
+            ],
+            "fingerprintEnv": [
+                "VITE_*",
+                "PUBLIC_AUTH_URL",
+                "NEXT_PUBLIC_AUTH_URL"
+            ]
+        },
+        "deploy:dry": {
+            "command": "pnpm exec lunora deploy --dry-run",
+            "description": "Run every gate of the deploy and bundle the Worker without publishing; needs no Cloudflare login. Refuses a placeholder in wrangler.jsonc",
+            "type": "build",
+            "cache": false,
+            "dependsOn": [
+                "codegen"
+            ]
+        },
+        "deploy:plan": {
+            "command": "pnpm exec alchemy --no-input plan --config alchemy.run.ts --stage production",
+            "description": "Show what the infrastructure program would create or change (the D1 database, the R2 buckets, the queues, the Access applications, the Turnstile widget); changes nothing. Needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ACCESS_OWNER_EMAIL, CLOUDFLARE_NOTIFICATION_EMAIL and SUPPORT_FORWARD_EMAIL",
+            "type": "build",
+            "cache": false
+        },
+        "deploy:infra": {
+            "command": "pnpm exec alchemy --no-input deploy --config alchemy.run.ts --stage production --yes",
+            "description": "Create the D1 database, the two R2 buckets, the queues, the Access applications and the Turnstile widget, or adopt them by name or domain when they exist (the program sets AdoptPolicy.adopt). Bucket jurisdictions cannot be changed after creation. Needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ACCESS_OWNER_EMAIL, CLOUDFLARE_NOTIFICATION_EMAIL and SUPPORT_FORWARD_EMAIL",
+            "type": "build",
+            "cache": false
+        },
+        "deploy:secrets": {
+            "command": "node --import ./scripts/register.mjs scripts/worker-secrets.ts",
+            "description": "Set the Worker secrets from the environment (scripts/worker-secrets-plan.ts): values that cannot be redone are set once, the others follow the environment, an empty optional name is left alone. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID",
+            "type": "build",
+            "cache": false
+        },
+        "deploy": {
+            "command": "pnpm exec lunora deploy --health-check",
+            "description": "Deploy the Worker to Cloudflare and probe its health route. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID and a D1 id in wrangler.jsonc; runs from the deploy workflow on a version tag after deploy:infra and deploy:secrets. Without a terminal the secrets gate stops on a missing secret it knows and mints nothing",
+            "type": "build",
+            "cache": false,
+            "dependsOn": [
+                "codegen"
+            ]
+        }
+    }
+}

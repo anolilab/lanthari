@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+
+pnpm exec vis staged || exit 1
+
+# vis:secrets-hook
+pnpm exec vis secrets --staged --quiet || exit 1

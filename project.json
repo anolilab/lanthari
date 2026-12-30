@@ -1,0 +1,33 @@
+{
+    "$schema": "./node_modules/@visulima/vis/schemas/project.schema.json",
+    "name": "lanthari",
+    "projectType": "application",
+    "targets": {
+        "typecheck": {
+            "command": "pnpm run typecheck",
+            "description": "Type-check the engine under src/",
+            "type": "test",
+            "cache": true,
+            "inputs": [
+                "{projectRoot}/src/**",
+                "{projectRoot}/tsconfig.json",
+                "{projectRoot}/vitest.config.ts",
+                "{projectRoot}/package.json",
+                "{projectRoot}/pnpm-lock.yaml"
+            ]
+        },
+        "test": {
+            "command": "pnpm exec vitest run --exclude '**/*.browser.test.ts'",
+            "description": "Engine tests without the browser suites, which need a local browser and run in browser-suites.yml and reference-sites.yml",
+            "type": "test",
+            "cache": true,
+            "inputs": [
+                "{projectRoot}/src/**",
+                "{projectRoot}/tsconfig.json",
+                "{projectRoot}/vitest.config.ts",
+                "{projectRoot}/package.json",
+                "{projectRoot}/pnpm-lock.yaml"
+            ]
+        }
+    }
+}

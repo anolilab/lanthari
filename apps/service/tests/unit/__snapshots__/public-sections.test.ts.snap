@@ -1,0 +1,303 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the files the sitemap and llms.txt are built from > serve llms.txt with agents only 1`] = `
+"# Lanthari
+
+> Lanthari prüft eine Website von außen gegen deutsche Regeln (Cookie-Banner, Impressum und Datenschutz, Barrierefreiheit, Shop-Pflichten, Technik), hält den Verlauf fest und meldet, was sich seit der letzten Prüfung geändert hat. Beobachtung, keine Rechtsberatung.
+
+Die Seiten gibt es auf Deutsch und Englisch; jede Sprache hat eigene Adressen.
+
+## Prüfen
+
+- [Kostenlose Prüfung](/check): Eine Adresse prüfen, ohne Konto.
+- [Free check](/en/check): The same page in English.
+- [Beispielbericht](/example-report): So sieht ein Ergebnis aus. Die Daten darin sind erfunden.
+- [Example report](/en/example-report): The same page in English. The findings in it are in German.
+- [Regelwerk](/ruleset-changes): Die Änderungen am Regelwerk.
+- [Integrationen](/integrationen): Anleitungen für KI-Assistenten, Alarme, API und CI.
+- [Integrations](/en/integrations): The same page in English.
+- [Hilfe](/hilfe): So erreicht man den Betreiber.
+- [Support](/en/support): The same page in English.
+
+## Artikel
+
+- [Titel a.mdx](/blog/a): Beschreibung.
+- [Titel a.en.mdx](/en/blog/a): Beschreibung.
+- [Titel b.en.mdx](/en/blog/b): Beschreibung.
+
+## KI-Agenten und API
+
+MCP-Endpunkt (Streamable HTTP, Anmeldung per OAuth oder persönlichem Token): https://app.example/mcp
+
+- [KI-Agenten und MCP-Server als Text](/ki-agenten.md): Verbinden, Werkzeuge, Rechte, Regeln und Grenzen, als Markdown.
+- [KI-Agenten und MCP-Server](/ki-agenten): Dieselbe Seite als HTML.
+- [AI agents and the MCP server as text](/en/agents.md): The same page in English, as Markdown.
+- [AI agents and the MCP server](/en/agents): The English page as HTML.
+- [API-Referenz](/ki-agenten/api): Schlüssel, Routen und Fehler der HTTP-API.
+- [API reference](/en/agents/api): The same page in English.
+- [OpenAPI-Datei](/api/v1/openapi.json): Die maschinenlesbare Beschreibung der HTTP-API.
+- [Server Card](/mcp/server-card): Beschreibung des MCP-Servers nach der Server-Card-Erweiterung des MCP (SEP-2127, dort als „Final“ geführt); das Repository der Erweiterung nennt sie noch experimentell, die Form kann sich ändern.
+"
+`;
+
+exports[`the files the sitemap and llms.txt are built from > serve llms.txt with both off 1`] = `
+"# Lanthari
+
+> Lanthari prüft eine Website von außen gegen deutsche Regeln (Cookie-Banner, Impressum und Datenschutz, Barrierefreiheit, Shop-Pflichten, Technik), hält den Verlauf fest und meldet, was sich seit der letzten Prüfung geändert hat. Beobachtung, keine Rechtsberatung.
+
+Die Seiten gibt es auf Deutsch und Englisch; jede Sprache hat eigene Adressen.
+
+## Prüfen
+
+- [Kostenlose Prüfung](/check): Eine Adresse prüfen, ohne Konto.
+- [Free check](/en/check): The same page in English.
+- [Beispielbericht](/example-report): So sieht ein Ergebnis aus. Die Daten darin sind erfunden.
+- [Example report](/en/example-report): The same page in English. The findings in it are in German.
+- [Regelwerk](/ruleset-changes): Die Änderungen am Regelwerk.
+- [Integrationen](/integrationen): Anleitungen für KI-Assistenten, Alarme, API und CI.
+- [Integrations](/en/integrations): The same page in English.
+- [Hilfe](/hilfe): So erreicht man den Betreiber.
+- [Support](/en/support): The same page in English.
+
+## Artikel
+
+- [Titel a.mdx](/blog/a): Beschreibung.
+- [Titel a.en.mdx](/en/blog/a): Beschreibung.
+- [Titel b.en.mdx](/en/blog/b): Beschreibung.
+"
+`;
+
+exports[`the files the sitemap and llms.txt are built from > serve llms.txt with both on 1`] = `
+"# Lanthari
+
+> Lanthari prüft eine Website von außen gegen deutsche Regeln (Cookie-Banner, Impressum und Datenschutz, Barrierefreiheit, Shop-Pflichten, Technik), hält den Verlauf fest und meldet, was sich seit der letzten Prüfung geändert hat. Beobachtung, keine Rechtsberatung.
+
+Die Seiten gibt es auf Deutsch und Englisch; jede Sprache hat eigene Adressen.
+
+## Prüfen
+
+- [Kostenlose Prüfung](/check): Eine Adresse prüfen, ohne Konto.
+- [Free check](/en/check): The same page in English.
+- [Beispielbericht](/example-report): So sieht ein Ergebnis aus. Die Daten darin sind erfunden.
+- [Example report](/en/example-report): The same page in English. The findings in it are in German.
+- [Prüfungen nach Thema](/pruefen): Was die Prüfung bei Barrierefreiheit, Cookie-Banner, rechtlichen Seiten, Shop-Pflichten, Suche und Technik ansieht.
+- [Barrierefreiheit prüfen](/pruefen/barrierefreiheit): Was ein Browser-Test an einer Seite automatisch beobachtet und was von Hand zu prüfen bleibt.
+- [Cookie-Banner prüfen](/pruefen/cookie-banner): Was die Website lädt und speichert, bevor und nachdem jemand im Banner wählt.
+- [Impressum und Datenschutzerklärung prüfen](/pruefen/impressum-datenschutz): Ob beide Seiten erreichbar sind und welche geladenen Dienste die Erklärung nennt.
+- [Shop-Pflichten prüfen](/pruefen/shop-pflichten): Widerruf, Preisangaben, Versand und Lieferzeit in einem Shop.
+- [Auffindbarkeit in der Suche prüfen](/pruefen/suche): Titel, Sitemap, Sprachangaben und strukturierte Daten.
+- [Technische Grundlagen prüfen](/pruefen/technik): Verbindung, Sicherheits-Header, E-Mail-Einträge und Ladezeit.
+- [Website checks by topic](/en/checks): The same pages in English.
+- [Regelwerk](/ruleset-changes): Die Änderungen am Regelwerk.
+- [Integrationen](/integrationen): Anleitungen für KI-Assistenten, Alarme, API und CI.
+- [Integrations](/en/integrations): The same page in English.
+- [Hilfe](/hilfe): So erreicht man den Betreiber.
+- [Support](/en/support): The same page in English.
+
+## Artikel
+
+- [Titel a.mdx](/blog/a): Beschreibung.
+- [Titel a.en.mdx](/en/blog/a): Beschreibung.
+- [Titel b.en.mdx](/en/blog/b): Beschreibung.
+
+## KI-Agenten und API
+
+MCP-Endpunkt (Streamable HTTP, Anmeldung per OAuth oder persönlichem Token): https://app.example/mcp
+
+- [KI-Agenten und MCP-Server als Text](/ki-agenten.md): Verbinden, Werkzeuge, Rechte, Regeln und Grenzen, als Markdown.
+- [KI-Agenten und MCP-Server](/ki-agenten): Dieselbe Seite als HTML.
+- [AI agents and the MCP server as text](/en/agents.md): The same page in English, as Markdown.
+- [AI agents and the MCP server](/en/agents): The English page as HTML.
+- [API-Referenz](/ki-agenten/api): Schlüssel, Routen und Fehler der HTTP-API.
+- [API reference](/en/agents/api): The same page in English.
+- [OpenAPI-Datei](/api/v1/openapi.json): Die maschinenlesbare Beschreibung der HTTP-API.
+- [Server Card](/mcp/server-card): Beschreibung des MCP-Servers nach der Server-Card-Erweiterung des MCP (SEP-2127, dort als „Final“ geführt); das Repository der Erweiterung nennt sie noch experimentell, die Form kann sich ändern.
+"
+`;
+
+exports[`the files the sitemap and llms.txt are built from > serve llms.txt with topics only 1`] = `
+"# Lanthari
+
+> Lanthari prüft eine Website von außen gegen deutsche Regeln (Cookie-Banner, Impressum und Datenschutz, Barrierefreiheit, Shop-Pflichten, Technik), hält den Verlauf fest und meldet, was sich seit der letzten Prüfung geändert hat. Beobachtung, keine Rechtsberatung.
+
+Die Seiten gibt es auf Deutsch und Englisch; jede Sprache hat eigene Adressen.
+
+## Prüfen
+
+- [Kostenlose Prüfung](/check): Eine Adresse prüfen, ohne Konto.
+- [Free check](/en/check): The same page in English.
+- [Beispielbericht](/example-report): So sieht ein Ergebnis aus. Die Daten darin sind erfunden.
+- [Example report](/en/example-report): The same page in English. The findings in it are in German.
+- [Prüfungen nach Thema](/pruefen): Was die Prüfung bei Barrierefreiheit, Cookie-Banner, rechtlichen Seiten, Shop-Pflichten, Suche und Technik ansieht.
+- [Barrierefreiheit prüfen](/pruefen/barrierefreiheit): Was ein Browser-Test an einer Seite automatisch beobachtet und was von Hand zu prüfen bleibt.
+- [Cookie-Banner prüfen](/pruefen/cookie-banner): Was die Website lädt und speichert, bevor und nachdem jemand im Banner wählt.
+- [Impressum und Datenschutzerklärung prüfen](/pruefen/impressum-datenschutz): Ob beide Seiten erreichbar sind und welche geladenen Dienste die Erklärung nennt.
+- [Shop-Pflichten prüfen](/pruefen/shop-pflichten): Widerruf, Preisangaben, Versand und Lieferzeit in einem Shop.
+- [Auffindbarkeit in der Suche prüfen](/pruefen/suche): Titel, Sitemap, Sprachangaben und strukturierte Daten.
+- [Technische Grundlagen prüfen](/pruefen/technik): Verbindung, Sicherheits-Header, E-Mail-Einträge und Ladezeit.
+- [Website checks by topic](/en/checks): The same pages in English.
+- [Regelwerk](/ruleset-changes): Die Änderungen am Regelwerk.
+- [Integrationen](/integrationen): Anleitungen für KI-Assistenten, Alarme, API und CI.
+- [Integrations](/en/integrations): The same page in English.
+- [Hilfe](/hilfe): So erreicht man den Betreiber.
+- [Support](/en/support): The same page in English.
+
+## Artikel
+
+- [Titel a.mdx](/blog/a): Beschreibung.
+- [Titel a.en.mdx](/en/blog/a): Beschreibung.
+- [Titel b.en.mdx](/en/blog/b): Beschreibung.
+"
+`;
+
+exports[`the files the sitemap and llms.txt are built from > serve the sitemap with agents only 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://lanthari.de/</loc></url>
+<url><loc>https://lanthari.de/check</loc></url>
+<url><loc>https://lanthari.de/example-report</loc></url>
+<url><loc>https://lanthari.de/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/en</loc></url>
+<url><loc>https://lanthari.de/en/check</loc></url>
+<url><loc>https://lanthari.de/en/example-report</loc></url>
+<url><loc>https://lanthari.de/en/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/blog</loc></url>
+<url><loc>https://lanthari.de/blog/a</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://lanthari.de/en/blog</loc></url>
+<url><loc>https://lanthari.de/en/blog/a</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://lanthari.de/en/blog/b</loc><lastmod>2026-11-01</lastmod></url>
+<url><loc>https://lanthari.de/vergleich</loc></url>
+<url><loc>https://lanthari.de/vergleich/t1</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://lanthari.de/vergleich/t2</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://lanthari.de/en/compare</loc></url>
+<url><loc>https://lanthari.de/en/compare/t1</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://lanthari.de/integrationen</loc></url>
+<url><loc>https://lanthari.de/en/integrations</loc></url>
+<url><loc>https://lanthari.de/hilfe</loc></url>
+<url><loc>https://lanthari.de/en/support</loc></url>
+<url><loc>https://lanthari.de/ki-agenten</loc></url>
+<url><loc>https://lanthari.de/ki-agenten/api</loc></url>
+<url><loc>https://lanthari.de/en/agents</loc></url>
+<url><loc>https://lanthari.de/en/agents/api</loc></url>
+</urlset>
+"
+`;
+
+exports[`the files the sitemap and llms.txt are built from > serve the sitemap with both off 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://lanthari.de/</loc></url>
+<url><loc>https://lanthari.de/check</loc></url>
+<url><loc>https://lanthari.de/example-report</loc></url>
+<url><loc>https://lanthari.de/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/en</loc></url>
+<url><loc>https://lanthari.de/en/check</loc></url>
+<url><loc>https://lanthari.de/en/example-report</loc></url>
+<url><loc>https://lanthari.de/en/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/blog</loc></url>
+<url><loc>https://lanthari.de/blog/a</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://lanthari.de/en/blog</loc></url>
+<url><loc>https://lanthari.de/en/blog/a</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://lanthari.de/en/blog/b</loc><lastmod>2026-11-01</lastmod></url>
+<url><loc>https://lanthari.de/vergleich</loc></url>
+<url><loc>https://lanthari.de/vergleich/t1</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://lanthari.de/vergleich/t2</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://lanthari.de/en/compare</loc></url>
+<url><loc>https://lanthari.de/en/compare/t1</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://lanthari.de/integrationen</loc></url>
+<url><loc>https://lanthari.de/en/integrations</loc></url>
+<url><loc>https://lanthari.de/hilfe</loc></url>
+<url><loc>https://lanthari.de/en/support</loc></url>
+</urlset>
+"
+`;
+
+exports[`the files the sitemap and llms.txt are built from > serve the sitemap with both on 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://lanthari.de/</loc></url>
+<url><loc>https://lanthari.de/check</loc></url>
+<url><loc>https://lanthari.de/example-report</loc></url>
+<url><loc>https://lanthari.de/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/en</loc></url>
+<url><loc>https://lanthari.de/en/check</loc></url>
+<url><loc>https://lanthari.de/en/example-report</loc></url>
+<url><loc>https://lanthari.de/en/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/blog</loc></url>
+<url><loc>https://lanthari.de/blog/a</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://lanthari.de/en/blog</loc></url>
+<url><loc>https://lanthari.de/en/blog/a</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://lanthari.de/en/blog/b</loc><lastmod>2026-11-01</lastmod></url>
+<url><loc>https://lanthari.de/vergleich</loc></url>
+<url><loc>https://lanthari.de/vergleich/t1</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://lanthari.de/vergleich/t2</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://lanthari.de/en/compare</loc></url>
+<url><loc>https://lanthari.de/en/compare/t1</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://lanthari.de/integrationen</loc></url>
+<url><loc>https://lanthari.de/en/integrations</loc></url>
+<url><loc>https://lanthari.de/hilfe</loc></url>
+<url><loc>https://lanthari.de/en/support</loc></url>
+<url><loc>https://lanthari.de/pruefen</loc></url>
+<url><loc>https://lanthari.de/pruefen/barrierefreiheit</loc></url>
+<url><loc>https://lanthari.de/pruefen/cookie-banner</loc></url>
+<url><loc>https://lanthari.de/pruefen/impressum-datenschutz</loc></url>
+<url><loc>https://lanthari.de/pruefen/shop-pflichten</loc></url>
+<url><loc>https://lanthari.de/pruefen/suche</loc></url>
+<url><loc>https://lanthari.de/pruefen/technik</loc></url>
+<url><loc>https://lanthari.de/en/checks</loc></url>
+<url><loc>https://lanthari.de/en/checks/accessibility</loc></url>
+<url><loc>https://lanthari.de/en/checks/cookie-banner</loc></url>
+<url><loc>https://lanthari.de/en/checks/legal-pages</loc></url>
+<url><loc>https://lanthari.de/en/checks/shop-duties</loc></url>
+<url><loc>https://lanthari.de/en/checks/search</loc></url>
+<url><loc>https://lanthari.de/en/checks/technical-basics</loc></url>
+<url><loc>https://lanthari.de/ki-agenten</loc></url>
+<url><loc>https://lanthari.de/ki-agenten/api</loc></url>
+<url><loc>https://lanthari.de/en/agents</loc></url>
+<url><loc>https://lanthari.de/en/agents/api</loc></url>
+</urlset>
+"
+`;
+
+exports[`the files the sitemap and llms.txt are built from > serve the sitemap with topics only 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://lanthari.de/</loc></url>
+<url><loc>https://lanthari.de/check</loc></url>
+<url><loc>https://lanthari.de/example-report</loc></url>
+<url><loc>https://lanthari.de/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/en</loc></url>
+<url><loc>https://lanthari.de/en/check</loc></url>
+<url><loc>https://lanthari.de/en/example-report</loc></url>
+<url><loc>https://lanthari.de/en/ruleset-changes</loc><lastmod>RULE_CHANGES[0].date</lastmod></url>
+<url><loc>https://lanthari.de/blog</loc></url>
+<url><loc>https://lanthari.de/blog/a</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://lanthari.de/en/blog</loc></url>
+<url><loc>https://lanthari.de/en/blog/a</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://lanthari.de/en/blog/b</loc><lastmod>2026-11-01</lastmod></url>
+<url><loc>https://lanthari.de/vergleich</loc></url>
+<url><loc>https://lanthari.de/vergleich/t1</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://lanthari.de/vergleich/t2</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://lanthari.de/en/compare</loc></url>
+<url><loc>https://lanthari.de/en/compare/t1</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://lanthari.de/integrationen</loc></url>
+<url><loc>https://lanthari.de/en/integrations</loc></url>
+<url><loc>https://lanthari.de/hilfe</loc></url>
+<url><loc>https://lanthari.de/en/support</loc></url>
+<url><loc>https://lanthari.de/pruefen</loc></url>
+<url><loc>https://lanthari.de/pruefen/barrierefreiheit</loc></url>
+<url><loc>https://lanthari.de/pruefen/cookie-banner</loc></url>
+<url><loc>https://lanthari.de/pruefen/impressum-datenschutz</loc></url>
+<url><loc>https://lanthari.de/pruefen/shop-pflichten</loc></url>
+<url><loc>https://lanthari.de/pruefen/suche</loc></url>
+<url><loc>https://lanthari.de/pruefen/technik</loc></url>
+<url><loc>https://lanthari.de/en/checks</loc></url>
+<url><loc>https://lanthari.de/en/checks/accessibility</loc></url>
+<url><loc>https://lanthari.de/en/checks/cookie-banner</loc></url>
+<url><loc>https://lanthari.de/en/checks/legal-pages</loc></url>
+<url><loc>https://lanthari.de/en/checks/shop-duties</loc></url>
+<url><loc>https://lanthari.de/en/checks/search</loc></url>
+<url><loc>https://lanthari.de/en/checks/technical-basics</loc></url>
+</urlset>
+"
+`;

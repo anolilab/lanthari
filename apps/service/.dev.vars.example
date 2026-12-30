@@ -1,0 +1,123 @@
+# Local dev secrets for the worker. `pnpm service:setup` writes `.dev.vars` (gitignored) from this
+# file with fresh secrets, and later adds keys that appear here; it never changes a value you set.
+#
+# A deployment does not use this file: `docs/deploy-env.md` lists every name with what it is, whether it is required and where
+# its value comes from, and whether `lunora env generate` makes it. The names marked there as development only
+# (WORKER_ENV, PAYMENT_PROVIDER, DEV_PAYMENT_SECRET, ALERT_CHANNEL_TEST_ORIGIN) must never be deployed.
+
+# Required — every request builds better-auth first, and it refuses to start
+# without a secret. Setup generates one (openssl rand -base64 32).
+BETTER_AUTH_SECRET="replace-with-openssl-rand-base64-32"
+
+# Seals stored secrets (payout details, channel credentials, site logins; `lunora/lib/secret-box.ts`). A key of its own, so
+# rotating BETTER_AUTH_SECRET never makes stored data unreadable. At least 32 characters. Without it the features that store a
+# secret turn themselves off. Setup generates one (openssl rand -base64 32).
+DATA_ENCRYPTION_KEY=""
+
+# Only while rotating DATA_ENCRYPTION_KEY: the key the stored data was sealed with before. Set it to the old value when you set a
+# new key, so what is stored still opens; it is sealed under the new key the next time it is saved. Never generated, leave it
+# empty otherwise.
+DATA_ENCRYPTION_KEY_PREVIOUS=""
+
+# Pins better-auth's origin to the dev server. Never put an `http://` value into `wrangler.jsonc`
+# `vars`: it turns off the `Secure` flag on session cookies. The MCP server derives its resource from
+# this value, so a deployment sets it too, to its public `https://` origin (a secret or a var), or the
+# MCP server stays off.
+BETTER_AUTH_URL="http://localhost:5173"
+
+# Billing through Creem — uncomment once you have a Creem account. Only payment
+# calls need these: without them the rest of the app runs, and checkout / the
+# billing portal fail with "payments are not configured".
+# CREEM_API_KEY="creem_test_..."
+# CREEM_SERVER="test"
+# CREEM_WEBHOOK_SECRET="whsec_..."
+
+# Local payments without a provider account: checkout and the billing portal run on the dev provider
+# (`lunora/payment/dev-provider.ts`), whose buttons send the events a provider would. Development only:
+# it refuses to start unless WORKER_ENV is "development". Remove the line to use Creem's keys above.
+PAYMENT_PROVIDER="dev"
+# Signs the dev provider's events and portal links; never the real webhook secret. Setup generates one.
+DEV_PAYMENT_SECRET=""
+
+# The MCP server for coding agents (plan 012): OAuth sign-in with an organisation step and consent, and personal tokens.
+# On by default, here and in a deployment; it needs BETTER_AUTH_URL (the resource is derived from it) and is off with one log
+# line without it. Set it to "0" to turn it off: /mcp, the discovery documents and the agent pages then answer 404. The line is
+# active, and "1" the same as unset, so that `lunora env doctor` knows the name.
+MCP_ENABLED="1"
+
+# The token ChatGPT's plugin portal shows to prove the domain; it is answered at /.well-known/openai-apps-challenge. Public, not a
+# secret. Empty: that address answers 404.
+# lunora:optional
+OPENAI_APPS_CHALLENGE=""
+
+# The topic pages (/pruefen, /checks) are noindex, not in the sitemap and not linked unless this is 1. A deployment sets it to 1 only when the
+# production browser exists; development has it on.
+TOPIC_PAGES_INDEXED="1"
+
+# Whether Pro and Agency can be bought. Off unless it is 1: no checkout starts, no new referral link is made, and the pages and mails say that the paid
+# plans come later. Development has it on, so the local payment provider and the demo data work. A deployment sets it once `lunora/plans.ts` holds the real
+# product ids. Set it to "0" here to see what a visitor sees until then.
+PAID_PLANS_ENABLED="1"
+
+# The referral programme (a link, 20 % for 12 months, paid out by hand). Off unless this is 1: with it off there is no link, no attribution when an
+# organisation is created, no commission booked from a payment, and the settings tab, the sign-up code and the privacy section are not shown.
+# A payment provider that does not allow a merchant to pay commissions itself needs it off. Development has it on.
+REFERRALS_ENABLED="1"
+
+# The origin checkout and the billing portal send the customer back to.
+APP_BASE_URL="http://localhost:5173"
+
+# The worker's own public origin. The scheduler Durable Object dispatches every
+# `ctx.scheduler.runAfter` / `runAt` job back to it, and refuses to schedule
+# without it (ORIGIN_NOT_CONFIGURED): alert unsubscribes, site erasure and the
+# check cadence all go through the scheduler.
+LUNORA_ORIGIN_URL="http://localhost:5173"
+
+# `development` lets `dev.seedDemo` write demo data; leave it unset in production.
+WORKER_ENV="development"
+
+# Sender address for verification, password-reset and alert mails.
+MAIL_FROM="Lanthari <noreply@localhost>"
+
+# The site-check engine the runs and the free check call.
+ENGINE_URL="http://127.0.0.1:8090"
+
+# Signs every request to the engine; the engine answers nothing that is not signed with it. Setup generates one. A separately
+# started engine needs the same value as ENGINE_SECRET in its own environment.
+ENGINE_SECRET=""
+
+# Only while rotating ENGINE_SECRET: the engine's old secret, which it still accepts. Set it on the engine only. Empty by default
+# (a `lunora doctor` note about it being unfilled is expected).
+ENGINE_SECRET_PREVIOUS=""
+
+# Cloudflare Turnstile secret for the free check. The test secret always passes.
+TURNSTILE_SECRET="1x0000000000000000000000000000000AA"
+
+# Set to 1 to refuse every new run and free check while stored data stays readable.
+# KILL_SWITCH="1"
+
+# Shows the legal area setting (Germany, Austria, Switzerland) on a site's settings page and lets a check use it. Off until the
+# rule texts of each country are approved: with it off the setting is refused and every site is checked as a German one.
+# LEGAL_AREA_ENABLED="1"
+# The rules of Austrian and Swiss law (none yet in the code; each later step brings its own). They run for a site whose legal area is that country, and only
+# while LEGAL_AREA_ENABLED is on. Off until the rule texts of the country are approved.
+# LEGAL_AREA_AT="1"
+# LEGAL_AREA_CH="1"
+
+# Admin bearer token: the Lunora CLI (`lunora backup ...`), the nightly backup and the live tests run under it.
+# Setup generates one (openssl rand -hex 32).
+LUNORA_ADMIN_TOKEN=""
+
+# Signs the calls between the worker, the shard registry and the shards (the backup finds every organisation's shard through
+# the registry, and refuses without it). Setup generates one (openssl rand -hex 32).
+LUNORA_RELAY_SECRET=""
+
+# Development only: send chat alerts (Slack, Teams, Discord, Telegram, Google Chat) to a local receiver instead of the provider, so a
+# test alert in development never reaches a real chat. Each message goes to this origin on the path the provider's address has,
+# with no DNS check. Empty it to send for real. A production build ignores it.
+ALERT_CHANNEL_TEST_ORIGIN="http://127.0.0.1:9391"
+
+# Not used: system mail goes through the Cloudflare `send_email` binding, which wins over this key whenever the binding exists. The name
+# is marked optional so that the secrets gate of `lunora deploy` does not ask for a secret the app never reads.
+# lunora:optional
+RESEND_API_KEY=""

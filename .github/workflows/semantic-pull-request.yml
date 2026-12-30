@@ -1,0 +1,45 @@
+"name": "Semantic Pull Request"
+
+# The pull request title is the squash or merge subject, so it follows Conventional Commits like the commits here.
+# `pull_request_target` runs the workflow from the base branch and checks out nothing, so a title cannot run code.
+"on": # yamllint disable-line rule:truthy
+    "pull_request_target":
+        "types": ["opened", "reopened", "edited", "synchronize"]
+
+"permissions": {}
+
+"concurrency":
+    "group": "${{ github.workflow }}-${{ github.event.pull_request.number }}"
+    "cancel-in-progress": true
+
+"jobs":
+    "semantic-pull-request":
+        "name": "Semantic Pull Request"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 10
+        "permissions":
+            "pull-requests": "read" # to read the title (amannn/action-semantic-pull-request)
+            "statuses": "write" # to mark the status of the analyzed pull request
+        "steps":
+            - "name": "Harden Runner"
+              "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "name": "Validate PR title"
+              "uses": "amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5" # v6.1.4
+              "env":
+                  "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+              "with":
+                  "types": |
+                      build
+                      chore
+                      ci
+                      docs
+                      feat
+                      fix
+                      perf
+                      refactor
+                      revert
+                      style
+                      test

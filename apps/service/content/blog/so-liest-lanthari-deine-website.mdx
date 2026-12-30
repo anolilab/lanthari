@@ -1,0 +1,97 @@
+---
+title: "So liest Lanthari deine Website: User-Agent, Seiten, Grenzen"
+description: "Lanthari liest öffentliche Seiten wie ein Besucher und meldet sich als LanthariSiteCheck. Welche Seiten, wie oft, mit welchen Grenzen und was du freigibst."
+published: "2026-12-12"
+updated: "2026-12-23"
+tags: ["Prüfbedingungen", "Website-Check"]
+---
+
+Lanthari liest die öffentlich erreichbaren Seiten deiner Website so, wie es ein Besucher tut, und meldet sich dabei mit dem User-Agent `LanthariSiteCheck/1.0 (+https://lanthari.de/scanning-terms)`. Nur bei den Prüfungen einer bestätigten Domain gibt es eine Ausnahme: höchstens einmal in 30 Tagen ruft Lanthari die Startseite unter dem Namen von zwei KI-Crawlern ab (siehe unten). Eine Prüfung liest höchstens 150 Seiten, und höchstens vier Anfragen laufen gleichzeitig zu deiner Website. Alle Grenzen hier gelten mit Stand 23. Dezember 2026, Grundlage sind die [Prüfbedingungen](/scanning-terms).
+
+## Woran du die Prüfung erkennst
+
+Wer in seinen Zugriffsdaten nachsieht, sucht nach `LanthariSiteCheck`. Der volle User-Agent der Seitenabfragen lautet `LanthariSiteCheck/1.0 (+https://lanthari.de/scanning-terms)`, und die Adresse darin führt zu den Prüfbedingungen. Nur der Besuch unter dem Namen von KI-Crawlern (unten) nennt sich anders.
+
+Eine zweite Kennung gibt es für die Nachweisprüfung, die regelmäßige Prüfungen voraussetzen. Sie ruft die Startseite, den Pfad `/.well-known/lanthari.txt` und einen DNS-Eintrag ab und meldet sich als `LanthariVerify/1.0`.
+
+Diesen Namen senden die Browser-Besuche für Einwilligungsbanner und Barrierefreiheit nicht, denn der Browser, in dem sie laufen, nennt sich selbst. Von welchen IP-Adressen die Anfragen kommen, wechselt, eine Liste gibt es nicht.
+
+Bei den Prüfungen einer bestätigten Domain gibt es eine dritte Kennung, die auch für die Browser-Besuche gilt: den Header `X-Lanthari-Check` mit einem geheimen Wert, den du in den Einstellungen deiner Website abrufst. Die Prüfung sendet ihn erst, wenn du den Wert zum ersten Mal abgerufen hast, und der Nachweis der Domain sendet ihn nicht. Der Test eines Logins sendet ihn wie die Prüfung. Beide senden ihn nur über https und nur an deine bestätigte Adresse, mit oder ohne www, an keine andere und auch nicht nach einer Weiterleitung auf eine andere Adresse. Nicht jede Anfrage des Browsers trägt ihn. Die einmalige kostenlose Prüfung sendet ihn nie.
+
+## Was die Prüfung auf deiner Website tut
+
+Sie lädt öffentlich erreichbare Seiten einer Domain und liest Kopfzeilen und Quelltext. Soweit ein Browser zur Verfügung steht, prüft sie Einwilligungsbanner und Barrierefreiheit. Beim ersten Laden vermerkt sie außerdem, was der Browser über eine HTTPS-Seite meldet, die etwas über HTTP anfordert. Eine eigene Anfrage stellt sie dafür nicht.
+
+Sie meldet Beobachtungen, keine Rechtsbewertung.
+
+## Welche Seiten gelesen werden
+
+Bei Prüfungen einer bestätigten Domain werden immer die Startseite, bis zu 8 Seiten aus der Navigation, die Rechtsseiten und die angehefteten Seiten gelesen. Die einmalige kostenlose Prüfung hat keine angehefteten Seiten und liest die Startseite, die Navigation und die Rechtsseiten nur, soweit deine robots.txt sie nicht sperrt. Dazu kommt aus jedem Bereich deiner Website, also dem ersten Teil der Adresse, eine Seite. Weitere Seiten folgen, bis die Zahl erreicht ist, die der Plan erlaubt: 20, 60 oder 150. Bei der einmaligen kostenlosen Prüfung sind es 20 weitere Seiten. Insgesamt liest eine Prüfung nie mehr als 150.
+
+Welche Seiten es gibt, liest Lanthari aus der Sitemap. Gemeint sind die Dateien, die deine robots.txt nennt, sonst `/sitemap.xml`. Bei Prüfungen mit mehr als 20 weiteren Seiten liest Lanthari auch `/sitemap_index.xml`. Komprimierte Dateien und Index-Dateien gehen bis zu 3 Ebenen tief, aber nur auf deiner Website selbst. Hat die Website keine brauchbare Sitemap, folgt Lanthari den Links der gelesenen Seiten innerhalb derselben Website.
+
+## Was Lanthari aus der robots.txt macht
+
+Nennt deine robots.txt einen Abschnitt für `LanthariSiteCheck`, gilt nur dieser. Sonst gilt der Abschnitt für alle Programme. Was seine Disallow-Regeln sperren, wird nicht gelesen. Eine Crawl-delay-Zeile wendet Lanthari nicht an.
+
+Die einmalige kostenlose Prüfung wendet die Regeln auf jede Seite an, die sie liest, auch auf die Startseite, die Navigation und die Rechtsseiten, und prüft jede Weiterleitung, bevor sie ihr folgt. Sie fragt deine robots.txt ab, bevor sie eine Seite abruft. Sperrt die Datei die Startseite, oder antwortet sie mit einem Serverfehler oder gar nicht, findet keine kostenlose Prüfung statt: Es wird nur die robots.txt abgefragt, bei einer weiterleitenden Startseite auch der Status der Weiterleitungen, und kein Seiteninhalt gelesen. Leitet die Startseite erst danach auf eine Adresse um, die deine robots.txt sperrt, fragt die Prüfung diese Adresse nie ab. Was sie bis dahin gelesen hat, verwirft sie, ohne es zu speichern. Eine Seite, die die robots.txt sperrt, meldet der Bericht als nicht gelesen und nicht als fehlend. Die Sitemap-Dateien, die deine robots.txt selbst nennt, liest die kostenlose Prüfung weiterhin. Bei Prüfungen einer Domain, die du bestätigt hast, gelten die Regeln nur für die ausgewählten Seiten, und die Startseite, die Navigation, die Rechtsseiten und die angehefteten Seiten liest die Prüfung weiter.
+
+Zwei Fälle führen dazu, dass nichts weiter gelesen wird. Antwortet die robots.txt mit einem Serverfehler oder gar nicht, gilt die Website als gesperrt. Dann liest die Prüfung weder eine Sitemap noch weitere Seiten. Leitet die Startseite auf eine andere Website weiter, liest sie deren Sitemap und Seiten nicht.
+
+## Feste Adressen, nur bei bestätigten Domains
+
+Bei den Prüfungen einer bestätigten Domain, nie bei der einmaligen kostenlosen Prüfung, fragt Lanthari als letzten Schritt höchstens 12 feste Adressen ab, auf die keine Seite verlinkt: `/.git/HEAD`, `/.svn/entries`, `/.env`, `/wp-config.php.bak`, `/backup.zip`, `/dump.sql`, `/.DS_Store`, `/uploads/`, `/backup/`, `/backups/`, `/.well-known/security.txt` und, wenn dort keine Datei liegt, `/security.txt`. Die Liste ist fest und wird nie aus dem Inhalt deiner Website gebildet.
+
+Jede Adresse wird mit GET und `Range: bytes=0-199` abgefragt. Von jeder Antwort behält Lanthari höchstens die ersten 200 Byte, folgt keiner Weiterleitung und behält nur, ob die Adresse abrufbar ist: Der Inhalt wird nicht gespeichert, nicht im Bericht gezeigt und nicht protokolliert. Das Netzwerk liefert die Antwort in Stücken, und Lanthari nimmt ein ganzes Stück entgegen, auch wenn es länger als 200 Byte ist, bevor es den Anfang behält. Eine Adresse zählt nur dann als abrufbar, wenn der Anfang zu der Datei passt, die dort zu erwarten ist, eine Fehlerseite mit Status 200 zählt nicht. Antwortet deine Website auf eine Datei, die nicht öffentlich sein soll, mit 401 oder 403, gilt sie als nicht abrufbar. Bei 429, einem Serverfehler oder einer Prüfseite gegen automatische Abrufe gilt die Adresse als nicht geprüft, bei der security.txt auch bei 401 und 403. Abgefragt wird nur deine bestätigte Adresse, mit oder ohne www: Führt deine Startseite auf eine andere Adresse, auch eine desselben Anbieters, fragt Lanthari dort nichts ab. Die robots.txt gilt für diese Abfragen nicht, weil du die Prüfung als Inhaber beauftragt hast.
+
+## Dateien für KI-Assistenten, nur bei bestätigten Domains
+
+Bei den Prüfungen einer bestätigten Domain, nie bei der einmaligen kostenlosen Prüfung, kommen nach den festen Adressen weitere Anfragen dazu. Drei gehören zu dem, was deine Website KI-Assistenten zeigt: `/llms.txt`, `/.well-known/tdmrep.json` und deine Startseite mit dem Header `Accept: text/markdown`. Sechs weitere fragen nach Dateien, die Standards für KI-Agenten vorsehen, alle unter `/.well-known/`: `api-catalog` (ein Verzeichnis deiner Programmierschnittstellen, RFC 9727), `oauth-authorization-server` (RFC 8414) und `oauth-protected-resource` (RFC 9728), beides Beschreibungen für die Anmeldung per OAuth, `ai-catalog.json` (der Katalog, über den KI-Programme MCP-Server finden), `agent-card.json` (die Visitenkarte eines A2A-Agenten) und `agent-skills/index.json` (ein Verzeichnis von Fähigkeiten für Agenten). Erkennt Lanthari deine Website als Shop, fragt es zwei weitere ab, `/.well-known/ucp` und `/.well-known/acp.json`, die Dateien, mit denen Agenten für einen Einkauf bei dir anfragen. Nennt dein Verzeichnis von Agenten-Fähigkeiten einen Fingerabdruck je Datei, fragt Lanthari bis zu drei dieser Dateien auf deiner Website ab und vergleicht den Fingerabdruck. Das sind höchstens 14 Anfragen, bei einer Website ohne Shop und ohne ein solches Verzeichnis 9. Zusammen mit den festen Adressen sind es höchstens 26 Anfragen im selben Zeitfenster von 10 Sekunden. Auch hier gilt: GET, keine Weiterleitung, nur deine bestätigte Adresse, und die robots.txt gilt nicht, weil du die Prüfung als Inhaber beauftragt hast. Die Adressen sind fest. Nur die bis zu drei Skill-Dateien nimmt Lanthari aus deinem Verzeichnis, und nur, wenn sie auf deiner Website mit https liegen, ohne Zugangsdaten, Parameter und Anker.
+
+Die Anfrage nach Markdown unterscheidet sich von der Seitenabfrage nur im Header `Accept`, ohne `Range` und ohne andere Kodierung. Bei den Dateien für KI-Agenten nennt der Header `Accept` JSON, beim API-Katalog auch `application/linkset+json`. Lanthari liest von jeder Antwort höchstens 256 KB, von der `tdmrep.json` höchstens 16 KB, und beurteilt bei der `llms.txt` und der Antwort auf die Anfrage nach Markdown die ersten 2.000 Byte. Eine längere Datei gilt als nicht geprüft. Als Fehler zählt nur eine Antwort 200, die sich als JSON ausgibt und sich nicht lesen lässt oder ein Feld nicht hat, das ihr Standard verlangt. Eine HTML-Seite, dieselbe Seite wie deine Fehlerseite, ein anderer Medientyp, eine Weiterleitung, eine andere Antwort als 200 und ein JSON-Fehlerobjekt, das keines der Felder des Standards hat, zählen als keine Datei. Bei 401, 403, 429, einem Serverfehler oder einer Prüfseite gegen automatische Abrufe gilt die Datei als nicht geprüft. Behalten wird nur das Urteil, nicht der Inhalt: ob die Datei da und gültig ist, ob `issuer` oder `resource` zur Adresse der Datei passt, ob eine Skill-Datei ihrem Fingerabdruck entspricht und ob eine Datei etwas enthält, das wie ein Schlüssel oder Token aussieht, nur die Art und nie der Wert. Auf der Startseite, die Lanthari ohnehin liest, schaut es nach Formularen mit dem WebMCP-Attribut `toolname`. Eine fehlende Datei ist nie ein Befund.
+
+## Besuch unter dem Namen von KI-Crawlern, nur bei bestätigten Domains
+
+Hier nennt sich Lanthari nicht `LanthariSiteCheck`. Bei den Prüfungen einer bestätigten Domain, nie bei der einmaligen kostenlosen Prüfung, ruft Lanthari als letzten Schritt die Startseite zusätzlich unter dem Namen von zwei KI-Crawlern ab: `OAI-SearchBot` von OpenAI und `PerplexityBot` von Perplexity. Dafür sendet es den User-Agent, den der Betreiber in seiner Dokumentation nennt (gelesen am 23. Dezember 2026 auf `developers.openai.com/api/docs/bots` und `docs.perplexity.ai/guides/bots`). Die Abfragen kommen aber von der Adresse der Prüfung, nicht von den Adressen der Betreiber.
+
+Der Grund: Die Betreiber raten, ihren Crawler nach Namen und nach ihren veröffentlichten Adressen zuzulassen. Eine Website, die ihn nur nach dem Namen prüft, sieht echte und falsche Besucher nicht auseinander, und viele Schutzdienste prüfen deshalb beides. Lanthari zeigt dir, wie deine Startseite auf diese Namen antwortet. Eine Abweisung ist bei einer gut geschützten Website normal und kein Beweis, dass der echte Crawler ausgesperrt ist. Im Bericht steht das Ergebnis als Information, nie als Befund, mit dem Datum des Besuchs.
+
+Der Besuch findet höchstens einmal in 30 Tagen statt und besteht aus höchstens vier Anfragen nacheinander, jede mit GET auf die Startseite, ohne Weiterleitung und nur mit den ersten 32 KB der Antwort: erst eine mit dem eigenen Namen der Prüfung zum Vergleich, dann je eine unter dem Namen der beiden Crawler, und bei einer Abweisung noch einmal die zum Vergleich. In den Prüfungen dazwischen zeigt der Bericht das letzte Ergebnis mit seinem Datum. Sperrt deine robots.txt die Startseite für einen der beiden Namen, ruft Lanthari diesen Namen nicht ab. Lässt sich die robots.txt nicht lesen oder hat deine Website um Ruhe gebeten (429 oder 503 mit `Retry-After`), gibt es keinen Besuch. Die Anfragen senden den Header `X-Lanthari-Check` nicht, auch die zum Vergleich nicht. Sie laufen im selben Zeitfenster von 10 Sekunden wie die übrigen festen Adressen, zusammen sind es höchstens 30 Anfragen.
+
+## Was mit den Links auf deinen Seiten passiert
+
+Links fragt nur die regelmäßige Prüfung ab, die einmalige kostenlose nicht. Sie fragt höchstens 200 Adressen auf deiner Website ab und höchstens 100 Adressen auf anderen Websites. Bei jeder anderen Website sind es höchstens 4 Anfragen. Die robots.txt, Wiederholungen und Weiterleitungen zählen mit.
+
+Jede Adresse wird mit HEAD abgefragt. Bei der Antwort 405 oder 501 und bei einer abgelehnten oder abgebrochenen Verbindung folgt eine Anfrage mit GET, ohne dass der Inhalt gelesen wird. Auch hier gelten die Disallow-Regeln der robots.txt. Reihum kommen die Adressen dran, bei jeder Prüfung zuerst die, die noch nie oder am längsten nicht abgefragt wurden.
+
+Gemeldet werden Adressen mit dem Status 404, 410 oder 5xx, ohne auflösbaren Namen, mit ungültigem Zertifikat, mit einer Weiterleitung im Kreis oder mit einer abgelehnten oder abgebrochenen Verbindung.
+
+## Die Grenzen auf einen Blick
+
+| Grenze                           | Wert                                         | Gilt für                                            |
+| -------------------------------- | -------------------------------------------- | --------------------------------------------------- |
+| Gleichzeitige Anfragen           | höchstens 4 je Website, höchstens 8 insgesamt | alle Seitenabfragen                                 |
+| Zeit je Anfrage                  | 10 Sekunden                                  | Seitenabfragen                                      |
+| Zeit für das Lesen einer Website | höchstens 20 Sekunden                        | Seitenabfragen                                      |
+| Weiterleitungen                  | höchstens 5 je Adresse                       | Startseite und übrige Seiten                        |
+| Seiten je Prüfung                | höchstens 150                                | alle Prüfungen                                      |
+| Besuch unter dem Namen von KI-Crawlern | höchstens 4 Anfragen, höchstens einmal in 30 Tagen, nur die Startseite | Prüfungen bestätigter Domains, nie die kostenlose Prüfung |
+| Feste Adressen                   | höchstens 12 Anfragen, je Antwort höchstens 200 Byte | Prüfungen bestätigter Domains, nie die kostenlose Prüfung |
+| Dateien für KI-Assistenten und -Agenten | höchstens 14 weitere Anfragen (9 ohne Shop und ohne Fähigkeiten-Verzeichnis), höchstens 256 KB je Antwort | Prüfungen bestätigter Domains, nie die kostenlose Prüfung |
+| Sitemap-Dateien und Adressen     | höchstens 5 Dateien und 200 Adressen         | kostenlose Prüfung, Prüfungen mit bis zu 20 weiteren Seiten |
+| Sitemap-Dateien und Adressen     | höchstens 50 Dateien und 10.000 Adressen     | Prüfungen mit mehr weiteren Seiten                  |
+| Zeit für die Link-Abfrage        | 5 Sekunden je Anfrage, höchstens 30 insgesamt | regelmäßige Prüfungen                               |
+
+Seiten, die bis zum Ablauf der 20 Sekunden nicht gelesen sind, meldet die Prüfung als nicht erreicht und nicht als Fehler.
+
+## Was du als Inhaber tun kannst
+
+Willst du die Prüfung in einer Firewall zulassen, geht das nach dem User-Agent `LanthariSiteCheck`, nach IP-Adressen nicht. Der User-Agent gilt nur für die Seitenabfragen: Die Browser-Besuche nennen sich selbst, und der Besuch unter dem Namen von KI-Crawlern sendet bewusst den Namen der Crawler. Willst du wissen, ob die echten Crawler durchkommen, such im Protokoll deiner Firewall oder deines CDN nach `OAI-SearchBot` und `PerplexityBot` zusammen mit den Adressen, die OpenAI (`https://openai.com/searchbot.json`) und Perplexity (`https://www.perplexity.ai/perplexitybot.json`) veröffentlichen.
+
+Hast du deine Domain bestätigt, geht es für beide mit dem Header: Rufe in den Einstellungen deiner Website unter „Prüfung in der Bot-Abwehr zulassen“ den Wert ab und lege in deiner Firewall oder Bot-Abwehr eine Regel an, die bei „Header `X-Lanthari-Check` hat diesen Wert“ die Bot-Prüfungen überspringt oder die Anfrage durchlässt, sofern deine Bot-Abwehr solche Regeln erlaubt. Wer den Wert kennt, kann die Bot-Abwehr deiner Website umgehen. Behandle ihn wie ein Passwort und erzeuge ihn neu, wenn er bekannt geworden sein könnte: Die Prüfung sendet ab dann nur den neuen Wert. Der alte lässt Anfragen weiter durch, bis du ihn in deiner Regel ersetzt. Bei Cloudflare geht das laut dessen Dokumentation (Stand 21. Dezember 2026) in den kostenpflichtigen Tarifen mit einer eigenen Regel (Custom rule): Bedingung „Header `X-Lanthari-Check` ist gleich dem Wert“, Aktion „Skip“ mit der Option „All Super Bot Fight Mode rules“. Den Bot Fight Mode des kostenlosen Tarifs kann keine Regel überspringen, du kannst ihn nur ausschalten, etwa für die Zeit der Prüfung. Eine Regel auf IP-Adressen hilft nicht, weil die Prüfung keine festen IP-Adressen hat. Bei anderen Firewalls brauchst du eine Regel auf den Request-Header, wenn deine Firewall auf einen Header prüfen kann. Die einmalige kostenlose Prüfung lässt sich auf diesem Weg nicht zulassen.
+
+Willst du bestimmte Seiten ausnehmen, trägst du in deiner robots.txt einen Abschnitt für `LanthariSiteCheck` ein und sperrst sie mit Disallow. Die einmalige kostenlose Prüfung liest dann keine Seite, die du sperrst, auch nicht die Startseite. Bei den Prüfungen deiner bestätigten Domain gilt das für die ausgewählten Seiten, nicht für Startseite, Navigation, Rechtsseiten und angeheftete Seiten. Achte darauf, dass die robots.txt überhaupt antwortet, sonst liest die Prüfung weder eine Sitemap noch weitere Seiten, und die kostenlose Prüfung findet nicht statt.
+
+Regelmäßige Prüfungen laufen nur für Seiten, deren Inhaber die Domain bestätigt hat. Eine einmalige kostenlose Prüfung braucht keinen Nachweis, ist aber pro Besucher und insgesamt begrenzt. Wie ein Bericht aussieht, zeigt der [Beispielbericht](/example-report).
+
+<Cta label="Seite prüfen">Gib die Adresse deiner Website ein und sieh, was ein Check von außen findet. Die einmalige Prüfung kostet nichts und läuft ohne Konto.</Cta>

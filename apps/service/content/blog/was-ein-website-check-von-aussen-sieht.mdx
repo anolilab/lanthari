@@ -1,0 +1,62 @@
+---
+title: "Was ein Website-Check von außen sieht und was nicht"
+description: "Was ein Website-Check von außen sieht: Cookie-Banner, Rechtstexte, Barrierefreiheit, Shop-Pflichten und Technik. Und was ihm verborgen bleibt."
+published: "2026-12-12"
+updated: "2026-12-29"
+tags: ["Website-Check", "Regelwerk"]
+---
+
+Ein Website-Check sieht, was sich von außen an deiner Website beobachten lässt: den Cookie-Banner, die Rechtstexte, die Barrierefreiheit, die Pflichtangaben im Shop und die Technik der Seite. Ob etwas in deinem Einzelfall ein Rechtsverstoß ist, kann er nicht beurteilen. Was hinter einem Login liegt, sieht er nur mit einem hinterlegten Testkonto.
+
+## Was „von außen“ bei einem Website-Check heißt
+
+Für die einmalige Prüfung gibst du nur die Adresse ein, ein Konto brauchst du nicht. Lanthari testet die Seite dann in einem Browser und beobachtet unter anderem, welche Dienste sie lädt. So sieht der Check, welche Anfragen hinausgehen, bevor jemand im Cookie-Banner wählt, und welche danach. Das dauert meist ein bis zwei Minuten.
+
+Manches lässt sich von außen nicht sehen. Ob ein Chat auf deiner Seite eine KI nutzt, ist so ein Fall. Der Check erkennt Chats einiger Anbieter an ihrer Adresse und fragt, ob der Chat zu Beginn sagt, dass man mit einer KI schreibt.
+
+## Die sechs Prüfgruppen und ihre Regeln
+
+Lanthari ordnet seine Regeln in sechs Gruppen. Stand 30. Dezember 2026 sind es zusammen 229.
+
+| Gruppe                    | Was der Check beobachtet                                                                                      | Regeln                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Einwilligung              | Was der Cookie-Banner tut, bevor und nachdem jemand wählt, und ob „Ablehnen“ gleich erreichbar ist            | 20, davon 18 zum TDDDG             |
+| Impressum und Datenschutz | Ob beide Seiten erreichbar sind und zu den Diensten passen, die die Website wirklich lädt                     | 52, davon 22 zur DSGVO             |
+| Barrierefreiheit          | Textalternativen, Kontraste und Beschriftungen, dazu Browsertests zu Umbruch, Textabständen und Tastaturfokus | 29, davon 21 zum BFSG und zur WCAG |
+| Shop-Pflichten            | Die Beschriftung des Bestell-Buttons und weitere Pflichtangaben im Bestellablauf                              | 30, davon 23 zum BGB und zur PAngV |
+| Suche und Technik         | Sitemap, Fehlerseiten, strukturierte Daten, Sprachangaben und weitere Grundlagen für Auffindbarkeit und Tempo | 89                                 |
+| KI-Assistenten            | Ob der Text der Startseite ohne Skript lesbar ist, ob Seiten Textauszüge zulassen und was die Website zum KI-Training sagt, nur bei bestätigten Websites | 9 |
+
+Gezählt werden die Regeln, die eine Beobachtung oder eine Frage melden können. Regeln, die nur „in Ordnung“ melden, zählen nicht mit.
+
+## Wie eine Beobachtung aussieht
+
+Jede Beobachtung hat einen Schweregrad (hoch, mittel oder niedrig), nennt die Grundlage und enthält eine Empfehlung. Zwei erfundene Beispiele, wie sie auch die Startseite zeigt:
+
+- Hoch: „Ablehnen“ ist erst auf der zweiten Ebene des Banners erreichbar, „Alle akzeptieren“ auf der ersten.
+- Mittel: Die Seite lädt Schriften von fonts.googleapis.com, ohne dass die Datenschutzerklärung den Dienst nennt.
+
+Eine Punktzahl gibt es nicht. Ein Bericht ist weder Gütesiegel noch Note. Jeder Lauf wird mit dem davor verglichen, du siehst also, was neu ist, was behoben wurde und was gleich blieb. Wie ein ganzer Bericht aufgebaut ist, zeigt der [Beispielbericht](/example-report).
+
+## Was nicht geprüft wird
+
+Ein Bericht beschreibt, was beobachtet wurde. Was daraus im Einzelfall folgt, beurteilt eine Fachperson. Im Einzelnen gilt:
+
+- Ob etwas in deinem Einzelfall ein Rechtsverstoß ist. Der Check ist Beobachtung, keine Rechtsberatung.
+- Barrierefreiheit, soweit sie sich nicht automatisch beobachten lässt. Die Anleitungen zu den einzelnen Kriterien sagen, was der Test abdeckt und was eine Person prüfen muss.
+- Seiten hinter einem Login. Sie liest die Prüfung nur mit einem gespeicherten Testkonto, im Plan Agency, und höchstens zehn Seiten. Scheitert die Anmeldung, steht der Bereich unter „nicht geprüft“, mit dem Grund, zum Beispiel einem falschen Passwort oder einem Captcha.<PaidPlansNote />
+- Tests, die auf einer Seite nicht abgeschlossen werden. Sie stehen im Bericht unter „nicht geprüft“.
+
+Wo der Check nicht wissen kann, was du willst, stellt er eine Frage statt einer Behauptung. So fragt er bei mehrsprachigen Seiten, ob eine Standardfassung (x-default) gewollt ist.
+
+## Wer was prüfen darf
+
+Die einmalige Prüfung läuft für öffentlich erreichbare Websites, solange deren robots.txt die Startseite nicht sperrt. Sie ist pro Besucher und insgesamt begrenzt. Regelmäßige Prüfungen gibt es nur für Websites, deren Domain du bestätigt hast, per DNS-Eintrag, Datei oder Meta-Tag.
+
+## Warum sich die Zahl der Regeln ändert
+
+Das Regelwerk hat eine Versionsnummer, am 30. Dezember 2026 ist es Version 69. Jede Änderung daran, die beeinflusst, was ein Check meldet, steht auf der Seite [Änderungen am Regelwerk](/ruleset-changes). Am 11. Dezember 2026 kam zum Beispiel der Abgleich der Datenschutzerklärung mit achtzehn weiteren Diensten dazu, darunter Google Analytics, Vimeo und Cloudflare. Die erste Prüfung nach dieser Änderung gilt als Ausgangspunkt und löst keine Benachrichtigung aus.
+
+Hat sich die Version seit dem letzten Lauf geändert, sagt der Bericht das. Unterschiede können dann von den Regeln kommen und nicht von deiner Website. Darum tragen die Zahlen hier ein Datum.
+
+<Cta label="Seite prüfen">Gib die Adresse deiner Website ein und sieh, was ein Check von außen findet. Die einmalige Prüfung ist kostenlos und läuft ohne Konto.</Cta>

@@ -1,0 +1,173 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "lanthari",
+    "main": "lunora/server.ts",
+    "compatibility_date": "2026-06-10",
+    // `durable_object_io_tasks_prevent_eviction`: pending I/O (waitUntil, cross-Durable-Object RPC, timers) keeps a
+    // Durable Object alive after its last client disconnects, so a live-query refresh or a durable stream is not cut off
+    // mid-flight. It is the one behaviour of a 2026-10 date this app needs, without moving every other flag with it.
+    "compatibility_flags": ["nodejs_compat", "durable_object_io_tasks_prevent_eviction"],
+    // The database is created by `pnpm infra:deploy` (`alchemy.run.ts`); paste the printed `databaseId` over the placeholder.
+    "d1_databases": [{ "binding": "DB", "database_name": "lanthari-db", "database_id": "<replace-with-d1-create-id>", "jurisdiction": "eu" }],
+    "durable_objects": {
+        "bindings": [
+            {
+                "name": "SHARD",
+                "class_name": "ShardDO"
+            },
+            {
+                "name": "ADMIN_REVOCATIONS",
+                "class_name": "AdminRevocationDO"
+            },
+            {
+                "class_name": "SchedulerDO",
+                "name": "SCHEDULER"
+            },
+            {
+                "class_name": "ShardRegistryDO",
+                "name": "SHARD_REGISTRY"
+            },
+            {
+                "class_name": "EngineContainer",
+                "name": "CONTAINER_ENGINE"
+            },
+            {
+                "class_name": "EngineDurableContainer",
+                "name": "CONTAINER_ENGINE_DURABLE"
+            }
+        ],
+    },
+    "migrations": [
+        {
+            "tag": "v1",
+            "new_sqlite_classes": [
+                "ShardDO"
+            ]
+        },
+        {
+            "tag": "v2",
+            "new_sqlite_classes": [
+                "AdminRevocationDO"
+            ]
+        },
+        {
+            "new_sqlite_classes": [
+                "SchedulerDO"
+            ],
+            "tag": "v3"
+        },
+        {
+            "new_sqlite_classes": [
+                "ShardRegistryDO"
+            ],
+            "tag": "v4"
+        },
+        {
+            "new_sqlite_classes": [
+                "EngineContainer"
+            ],
+            "tag": "v5"
+        },
+        {
+            "new_sqlite_classes": [
+                "EngineDurableContainer"
+            ],
+            "tag": "v6"
+        }
+    ],
+    // The public origin: checkout return URLs and the links in mails and exports are built from it. `vars` is DEPLOYED configuration, so
+    // the dev value (`http://localhost:5173`) lives in `.dev.vars`, which wins over this under `wrangler dev`.
+    // `LUNORA_ORIGIN_URL` is deliberately NOT here: it is a secret (a var of the same name would clash with it), so `lunora doctor`'s
+    // warning that it is not in `vars` is expected. See `docs/deploy-env.md`.
+    // `AUTH_CAPTCHA` puts the Turnstile check on sign-up, sign-in and password reset (needs `TURNSTILE_SECRET`); the build twin `VITE_AUTH_CAPTCHA` must be set
+    // in the same build or nobody can sign in. A stack with `WORKER_ENV=development` never adds it. To switch it off in production: set this to "0" and deploy.
+    "vars": { "APP_BASE_URL": "https://lanthari.de", "AUTH_CAPTCHA": "1", "TOPIC_PAGES_INDEXED": "1" },
+    // The custom domain is the only way in: no `*.workers.dev` address and no per-version preview URLs. The domain's DNS record and
+    // certificate are created by Cloudflare when the Worker is deployed, because the zone is on the same account.
+    "workers_dev": false,
+    "preview_urls": false,
+    "routes": [{ "pattern": "lanthari.de", "custom_domain": true }],
+    "observability": { "enabled": true, "head_sampling_rate": 1, "redact_query_string": true, "traces": { "enabled": true, "head_sampling_rate": 0.1 }, "issues": { "enabled": true } },
+    // Deploy attribution and REST edge-cache scoping: the runtime stamps the
+    // version onto every request-log row, and keys stored REST responses by it so
+    // a deploy never serves the previous code's answers.
+    "version_metadata": {
+        "binding": "CF_VERSION_METADATA"
+    },
+    "upload_source_maps": true,
+    // The app mails arbitrary users, so the binding is not tied to one destination. `allowed_sender_addresses` pins the From address to the
+    // one `MAIL_FROM` uses; the address sits on the sending subdomain `tm.lanthari.de`, which is onboarded in Email Sending (`docs/deploy-env.md`).
+    "send_email": [
+        {
+            "name": "SEND_EMAIL",
+            "allowed_sender_addresses": ["noreply@tm.lanthari.de"]
+        }
+    ],
+    "queues": {
+        "consumers": [
+            {
+                "queue": "alert-queue",
+                "max_retries": 3,
+                "dead_letter_queue": "alert-queue-dlq"
+            },
+            {
+                "queue": "alert-queue-dlq"
+            }
+        ],
+        "producers": [
+            {
+                "binding": "QUEUE_ALERT_QUEUE",
+                "queue": "alert-queue"
+            },
+            {
+                "binding": "QUEUE_ALERT_QUEUE_DLQ",
+                "queue": "alert-queue-dlq"
+            }
+        ]
+    },
+    // The nightly backup of every shard into R2 (`backupCron` in `lunora/server.ts`; the string must match). The bucket is
+    // created by `pnpm infra:deploy` (`alchemy.run.ts`).
+    // The pictures of the elements a finding names (plan 035, part B; `lunora/lib/shots.ts`), in the EU like the backups: a customer's page can show
+    // personal data. Private, no public URL: the service serves a picture only to a signed-in member or through a share link (`lunora/http.ts`).
+    // Created by `pnpm infra:deploy` (`alchemy.run.ts`); the jurisdiction must be the same there.
+    "r2_buckets": [
+        { "binding": "BACKUP_BUCKET", "bucket_name": "lunora-backups", "jurisdiction": "eu" },
+        { "binding": "SHOTS_BUCKET", "bucket_name": "lanthari-finding-shots", "jurisdiction": "eu" }
+    ],
+    // The engine's Container (`lunora/containers.ts`, `Dockerfile.engine`) is never used in development: the engine is the one on this machine (`pnpm engine:dev`, `ENGINE_URL`;
+    // `lunora/lib/engine-link.ts`). Without this the dev server builds the image and refuses to start when no Docker is running.
+    "dev": { "enable_containers": false },
+    // Per address, in front of the app (lunora/lib/address-limit.ts). A hosted assistant sends the requests of all its users from a few
+    // addresses, so what it sends has room of its own: calls with an access token and the token exchange, and the registration of clients.
+    "ratelimits": [
+        { "name": "MCP_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 300, "period": 60 } },
+        { "name": "MCP_HOSTED_RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 3000, "period": 60 } },
+        { "name": "MCP_REGISTER_RATE_LIMITER", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } }
+    ],
+    "triggers": {
+        "crons": ["0 3 * * *"]
+    },
+    "containers": [
+        {
+            "class_name": "EngineContainer",
+            // The old default-scheduled application, kept for rollback during the move to durable_object. Where the instance runs: Cloudflare's EU jurisdiction. It does not decide where the image and snapshots are stored; the privacy page, the sub-processor page and the processing agreement say so.
+            "constraints": { "jurisdiction": "eu" },
+            "image": "../../Dockerfile.engine",
+            "image_build_context": "../..",
+            "instance_type": "standard-4",
+            "max_instances": 2
+        },
+        {
+            "class_name": "EngineDurableContainer",
+            // The replacement application. Its placement follows the Durable Object namespace's EU jurisdiction (DO_JURISDICTION in lunora/lib/jurisdiction.ts), not an application-level constraints block.
+            "scheduling_policy": "durable_object",
+            "images": {
+                "engine": {
+                    "build_context": "../..",
+                    "dockerfile": "../../Dockerfile.engine"
+                }
+            },
+            "name": "lanthari-engine-durable"
+        }
+    ],
+}

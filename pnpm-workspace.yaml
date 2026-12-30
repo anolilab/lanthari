@@ -1,0 +1,138 @@
+"catalogMode": "prefer"
+
+# Unquoted on purpose: vis reads this list with a line match on `packages:` and finds no workspace when the key is quoted
+# (https://github.com/visulima/vis/issues/365). Quote it again once that is fixed.
+packages:
+    - "apps/*"
+
+catalog:
+    "@alchemy.run/cloudflare": 2.0.0-beta.88
+    "@c15t/translations": 3.2.2
+    "@effect/platform-node": 4.2.1
+    "@lunora/auth": 1.0.0-alpha.308
+    "@lunora/container": 0.1.0-alpha.1
+    "@lunora/d1": 1.0.0-alpha.255
+    "@lunora/errors": 1.0.0-alpha.125
+    "@lunora/mail": 1.0.0-alpha.149
+    "@lunora/mcp": 1.0.0-alpha.314
+    "@lunora/payment": 1.0.0-alpha.293
+    "@lunora/queue": 1.0.0-alpha.156
+    "@lunora/react": 1.0.0-alpha.331
+    "@lunora/scheduler": 1.0.0-alpha.186
+    "@lunora/studio": 1.0.0-alpha.423
+    "@lunora/testing": 1.0.0-alpha.360
+    "@lunora/vite": 1.0.0-alpha.447
+    "@visulima/vis": 6.8.0
+    "@visulima/vis-mcp": 3.1.0
+    alchemy: 2.0.0-beta.88
+    c15t: 3.3.0
+    diff: 9.0.0
+    effect: 4.2.1
+    fumadocs-core: ^17.0.3
+    fumadocs-mdx: ^16.1.6
+    "jose": 6.3.1
+    "lunorash": 1.0.0-alpha.486
+    oxlint: 1.99.0
+    oxlint-tsgolint: 7.1.2000
+    posthog-js: 1.467.3
+    prettier: ^3.10.3
+    tldts: 7.6.10
+    zod: ^4.6.7
+
+"minimumReleaseAge": 1440
+
+# Published less than a day before the 2026-12-29 update. The gate above passes for it from 2026-12-30 02:00 UTC on, and this entry
+# can then be deleted. Exact versions only.
+"minimumReleaseAgeExclude":
+    - "@lunora/config@1.0.0-alpha.517"
+
+"shellEmulator": true
+
+"trustPolicy": "no-downgrade"
+"blockExoticSubdeps": true
+
+# trustPolicy compares by publish date only, not semver, so a maintainer who ships a
+# release line without provenance after an earlier line had it reads as a "downgrade".
+# Each entry below was checked against its publisher: all are the genuine maintainer,
+# just publishing outside a trusted-publisher pipeline. Pinned to exact versions so any
+# other publish of these packages still fails the check.
+"trustPolicyExclude":
+    - "chokidar@4.0.3" # paulmillr — same maintainer who signed 3.6.0 with provenance
+    - "semver@6.3.1" # lukekarrys (npm CLI team) — v6 backport, published after 7.5.x got provenance
+    - "@netlify/edge-bundler@14.10.3" # netlify-bot — official Netlify release bot
+    - "@netlify/zip-it-and-ship-it@14.7.0" # netlify-bot — official Netlify release bot
+    - "@netlify/serverless-functions-api@2.16.0 || 2.24.0" # netlify-bot — official Netlify release bot
+    - "tinyclip@0.1.13" # florian-lefebvre / 43081j (tinylibs org) — already in the committed lockfile
+
+"overrides":
+    # One exact version per Lunora package: alpha releases break each other and the
+    # registry ranges are not narrowed, so the set is pinned to the versions the
+    # service is tested against. Regenerate the list on a deliberate upgrade.
+    "@lunora/advisor": "1.0.0-alpha.313"
+    "@lunora/agent": "0.1.0-alpha.5"
+    "@lunora/ai": "0.1.0-alpha.5"
+    "@lunora/auth": "1.0.0-alpha.308"
+    "@lunora/bindings": "1.0.0-alpha.160"
+    "@lunora/cli": "1.0.0-alpha.577"
+    "@lunora/client": "1.0.0-alpha.359"
+    "@lunora/codegen": "1.0.0-alpha.518"
+    "@lunora/config": "1.0.0-alpha.517"
+    "@lunora/container": "0.1.0-alpha.1"
+    "@lunora/d1": "1.0.0-alpha.255"
+    "@lunora/do": "1.0.0-alpha.363"
+    "@lunora/errors": "1.0.0-alpha.125"
+    "@lunora/fingerprint": "1.0.0-alpha.13"
+    "@lunora/flags": "1.0.0-alpha.108"
+    "@lunora/mail": "1.0.0-alpha.149"
+    "@lunora/mcp": "1.0.0-alpha.314"
+    "@lunora/notify": "1.0.0-alpha.130"
+    "@lunora/observability": "1.0.0-alpha.222"
+    "@lunora/payment": "1.0.0-alpha.293"
+    "@lunora/platform": "1.0.0-alpha.103"
+    "@lunora/platform-cloudflare": "1.0.0-alpha.129"
+    "@lunora/queue": "1.0.0-alpha.156"
+    "@lunora/ratelimit": "1.0.0-alpha.205"
+    "@lunora/react": "1.0.0-alpha.331"
+    "@lunora/runtime": "1.0.0-alpha.348"
+    "@lunora/scheduler": "1.0.0-alpha.186"
+    "@lunora/seed": "1.0.0-alpha.289"
+    "@lunora/server": "1.0.0-alpha.340"
+    "@lunora/shard-engine": "1.0.0-alpha.270"
+    "@lunora/sql-store": "1.0.0-alpha.279"
+    "@lunora/studio": "1.0.0-alpha.423"
+    "@lunora/testing": "1.0.0-alpha.360"
+    "@lunora/values": "1.0.0-alpha.103"
+    "@lunora/vite": "1.0.0-alpha.447"
+    "@lunora/wire": "1.0.0-alpha.10"
+    "@lunora/workflow": "1.0.0-alpha.121"
+    # Parents still pin versions with published advisories.
+    "ws@>=8.0.0 <8.23.0": ">=8.23.0 <9"
+    "zod@>=4.0.0 <4.6.6": ">=4.6.6 <5"
+# pnpm 12 reads `allowBuilds` (it replaced `onlyBuiltDependencies`). Same eight packages as before.
+"allowBuilds":
+    "@anolilab/prettier-config": true
+    "@parcel/watcher": true
+    "@tailwindcss/oxide": true
+    "@visulima/vis": true
+    "core-js": true
+    "esbuild": true
+    "lmdb": true
+    "msgpackr-extract": true
+    "protobufjs": true
+    "rs-module-lexer": true
+    "sharp": true
+    "unrs-resolver": true
+    "vue-demi": true
+    "workerd": true
+    # Optional native builds the service does not need, so no C/C++ toolchain is required.
+    "cpu-features": false
+    "ssh2": false
+
+# Dependencies may offer agent skills; this repository keeps its own, curated set under `.agents/skills`.
+"permissions":
+    "@visulima/vis":
+        "skills": false
+    "@tanstack/react-router":
+        "skills": false
+    "@tanstack/react-start":
+        "skills": false

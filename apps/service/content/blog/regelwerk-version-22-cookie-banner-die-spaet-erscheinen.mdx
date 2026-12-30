@@ -1,0 +1,52 @@
+---
+title: "Regelwerk Version 22: Cookie-Banner, die spät erscheinen"
+description: "Seit Regelwerk Version 21 und 22 liest Lanthari auch Cookie-Banner, die erst nach vier bis acht Sekunden erscheinen. Darum melden Berichte plötzlich mehr."
+published: "2026-12-12"
+tags: ["Regelwerk", "Cookie-Banner"]
+---
+
+Lanthari meldet plötzlich etwas zu deinem Cookie-Banner, weil die Prüfung seit Regelwerk Version 21 und 22 länger auf ihn wartet. Ein Banner, der erst nach vier bis acht Sekunden erscheint, wird jetzt gelesen. Was vorher „nicht geprüft“ war oder gar nicht vorkam, kann als Beobachtung dastehen, ohne dass sich an deiner Website etwas geändert hat. Alle Angaben gelten mit Stand 12. Dezember 2026, aktuell ist Version 22.
+
+## Was Version 20, 21 und 22 geändert haben
+
+Alle drei Versionen gingen am 12. Dezember 2026 live. Sie betreffen, wann die Prüfung den Banner liest und wie sie die Auswahl im Banner auswertet.
+
+| Version | Änderung | Was sich für deine Website ändern kann |
+| --- | --- | --- |
+| 20 | Die Regel zur Auswahl im Banner vergleicht nur noch das Laden nach dem Neuladen. | Eine Beobachtung zur Auswahl im Banner kann wegfallen. |
+| 21 | Die Prüfung wartet vier statt anderthalb Sekunden auf den Banner. | Bei Bannern, die später als anderthalb Sekunden erscheinen, kommen Beobachtungen zu Schaltern und Schaltflächen hinzu, ebenso zu Verbindungen und Einträgen vor dem Klick. |
+| 22 | Erscheint der Banner erst nach dem Warten, liest die Prüfung die Seite ein zweites Mal. | Banner, die nach vier bis acht Sekunden erscheinen, werden gelesen. |
+
+Jeder Eintrag steht vollständig auf der Seite [Änderungen am Regelwerk](/ruleset-changes).
+
+## Warum jetzt Beobachtungen zu Schaltern und Schaltflächen erscheinen
+
+Viele Banner laden ihr eigenes Skript und erscheinen erst nach einigen Sekunden. Ihre Schaltflächen und Schalter waren dann beim ersten Lesen nicht auf der Seite. Bis Version 20 wartete die Prüfung nach dem Laden nur anderthalb Sekunden.
+
+Version 21 verlängert die Wartezeit auf vier Sekunden, nach dem ersten Laden und nach dem Neuladen. Nach dem Klick bleibt es bei anderthalb Sekunden. Gelesen wird der Banner in vier Zuständen: ohne Klick, nach Ablehnen, nach Akzeptieren und mit Global Privacy Control. Je Zustand dauert sie dadurch bis zu fünf Sekunden länger.
+
+Version 22 geht weiter. Findet die Prüfung im Zustand ohne Klick einen Banner erst nach dem Warten, liest sie die Seite ein zweites Mal und nimmt dieses Lesen statt des ersten. Ein angekreuzter Schalter galt vorher als nicht vorhanden, wenn der Banner im ersten Lesen unsichtbar blieb. Jetzt können Beobachtungen zu vorangekreuzten Schaltern, zu Schaltflächen und zur Beschriftung der Ablehnen-Schaltfläche erscheinen, wo vorher „nicht geprüft“ oder nichts stand.
+
+## Warum eine Beobachtung zu Verbindungen vor dem Klick dazukommen kann
+
+Was die Seite zwischen anderthalb und vier Sekunden nach dem Laden lädt oder speichert, zählt seit Version 21 als Aufruf vor dem Klick. Vorher zählte es beim Ablehnen und beim Akzeptieren als einer danach. Ohne Klick und mit Global Privacy Control zählte es schon früher dazu.
+
+Deshalb kann eine Beobachtung zu Verbindungen und Einträgen vor dem Klick erscheinen, die vorher fehlte. Bei einem Banner, der nach vier bis acht Sekunden erscheint, liest Version 22 die Cookies und Speichereinträge vor dem Klick zu einem späteren Zeitpunkt. Sie können dann mehr enthalten.
+
+## Warum eine Beobachtung zur Auswahl im Banner verschwinden kann
+
+Mit der Regel `consent-choice-changes-nothing` meldet Lanthari, dass die Auswahl im Banner an einigen Verbindungen und Einträgen nichts ändert. Seit Version 20 vergleicht sie in den vier Zuständen nur das Laden nach dem Neuladen. Das erste Laden fällt weg, weil es in jedem Zustand vor dem Klick liegt und nicht zeigen kann, was eine Auswahl geändert hat.
+
+Lädt bei dir ein Tracker vor dem Klick und fällt nach „Ablehnen“ weg, bekommst du diese Beobachtung nicht mehr. Vorher galt so ein Tracker zu Unrecht als von der Auswahl unberührt. Ändert die Auswahl auch nach dem Neuladen nichts, bekommst du sie weiterhin. Fehlt bei einem der vier Zustände das Neuladen, steht die Prüfung unter „nicht geprüft“.
+
+## Was weiterhin nicht gelesen wird
+
+Ein Banner, der später als vier Sekunden nach einer Ablehnung wiederkommt, wird weiterhin nicht gesehen. Zeigt die Seite beim Lesen keine Schaltfläche des erkannten Banners und gibt es keinen Schalter, steht die Prüfung auf vorangekreuzte Schalter und auf mehrdeutige Beschriftung seit Version 22 unter „nicht geprüft“. Vorher stand dort keine Beobachtung.
+
+## Woran du erkennst, dass die Regeln schuld sind
+
+Ändert sich das Regelwerk zwischen zwei Prüfungen, können sich Beobachtungen ändern, ohne dass sich an der Seite etwas geändert hat. Im Verlauf ist eine solche Prüfung gekennzeichnet. Warnmails wegen neuer Beobachtungen, die nur aus einer Regeländerung kommen, gehen nicht hinaus. Das steht so auf der Seite [Änderungen am Regelwerk](/ruleset-changes), dort auch die Einträge zu jeder Version.
+
+Eine neue Beobachtung kann heißen, dass der Check etwas liest oder anders einordnet als vorher. Ob es in deinem Fall ein Rechtsverstoß ist, sagt der Bericht nicht. Er ist Beobachtung, keine Rechtsberatung.
+
+<Cta label="Seite prüfen">Gib die Adresse deiner Website ein und sieh, was der Check an deinem Cookie-Banner liest. Die einmalige Prüfung kostet nichts und läuft ohne Konto.</Cta>

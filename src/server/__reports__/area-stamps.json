@@ -1,0 +1,92 @@
+{
+  "de, no flags": {
+    "digest": "7ab26db4b75606ba"
+  },
+  "de, at on": {
+    "digest": "7ab26db4b75606ba"
+  },
+  "de, at and ch on": {
+    "digest": "7ab26db4b75606ba"
+  },
+  "no area, at on": {
+    "digest": "7ab26db4b75606ba"
+  },
+  "at, no flags": {
+    "digest": "609d3b5b6ab5c571",
+    "legalArea": "at"
+  },
+  "at, at on": {
+    "areaRules": [
+      "at"
+    ],
+    "digest": "cd3f155f3deb7f3a",
+    "legalArea": "at"
+  },
+  "at, ch on": {
+    "areaRules": [
+      "ch"
+    ],
+    "digest": "01bc5efff296e085",
+    "legalArea": "at"
+  },
+  "at, at and ch on": {
+    "areaRules": [
+      "at",
+      "ch"
+    ],
+    "digest": "c6e459736ef17e95",
+    "legalArea": "at"
+  },
+  "ch, no flags": {
+    "digest": "e838919a08b9b4b4",
+    "legalArea": "ch"
+  },
+  "ch, ch on": {
+    "areaRules": [
+      "ch"
+    ],
+    "digest": "11fa51bfc70de2d1",
+    "legalArea": "ch"
+  },
+  "ch, at on": {
+    "areaRules": [
+      "at"
+    ],
+    "digest": "1cd1bf905b72efc6",
+    "legalArea": "ch"
+  },
+  "ch, at and ch on": {
+    "areaRules": [
+      "at",
+      "ch"
+    ],
+    "digest": "0b3ba7859fef10da",
+    "legalArea": "ch"
+  },
+  "ch, eu target, no flags": {
+    "digest": "e838919a08b9b4b4",
+    "legalArea": "ch"
+  },
+  "ch, eu target, ch on": {
+    "areaRules": [
+      "ch"
+    ],
+    "digest": "2a7f64c757ccb051",
+    "euTarget": true,
+    "legalArea": "ch"
+  },
+  "ch, eu target, at on": {
+    "areaRules": [
+      "at"
+    ],
+    "digest": "1cd1bf905b72efc6",
+    "legalArea": "ch"
+  },
+  "ch, eu target false, ch on": {
+    "areaRules": [
+      "ch"
+    ],
+    "digest": "11fa51bfc70de2d1",
+    "legalArea": "ch"
+  }
+}

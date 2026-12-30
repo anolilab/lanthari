@@ -1,0 +1,67 @@
+"name": "Browser suites"
+
+# The engine's browser suites outside the reference sites (src/lib/site-check/reference, owned by reference-sites.yml): the
+# accessibility probes and shots, the capture and pipeline tests, the check header, the logged-in step and the performance
+# measurement. Every one runs invented pages on loopback in the runner's owned Chrome; none reaches a public site. The
+# suite fails a test if no browser is found, and the step before it checks the runner's Chrome is there.
+"on": # yamllint disable-line rule:truthy
+    "pull_request":
+        "types": ["opened", "synchronize", "reopened"]
+        "paths":
+            - ".github/workflows/browser-suites.yml"
+            - "src/**"
+            - "vitest.config.ts"
+            - "vitest.browser.config.ts"
+            - "package.json"
+            - "pnpm-lock.yaml"
+    "push":
+        "branches": ["main"]
+        "paths":
+            - ".github/workflows/browser-suites.yml"
+            - "src/**"
+            - "vitest.config.ts"
+            - "vitest.browser.config.ts"
+            - "package.json"
+            - "pnpm-lock.yaml"
+    "workflow_dispatch": # yamllint disable-line rule:empty-values
+
+"concurrency":
+    "group": "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}"
+    "cancel-in-progress": "${{ github.event_name != 'push' }}"
+
+"permissions": {}
+
+"jobs":
+    "browser":
+        "name": "Browser suites"
+        "runs-on": "ubuntu-latest"
+        "timeout-minutes": 45
+        "permissions":
+            "contents": "read"
+        "steps":
+            - "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
+              "with":
+                  "egress-policy": "audit"
+
+            - "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+              "with":
+                  "persist-credentials": false
+
+            - "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115" # v6.1.1
+
+            - "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" # v7.2.0
+              "with":
+                  "node-version-file": ".nvmrc"
+                  "cache": "pnpm"
+
+            - "name": "Install"
+              "run": "pnpm install --frozen-lockfile"
+
+            # Fail here rather than running suites that skip or cannot start their browser.
+            - "name": "Check the browser"
+              "run": "google-chrome --version"
+
+            - "name": "Browser suites"
+              "run": "pnpm test:browser"
+              "env":
+                  "REFERENCE_REQUIRE_BROWSER": "1"

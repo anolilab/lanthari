@@ -1,0 +1,262 @@
+/*
+ * The look of Lanthari: a grey canvas with flat white sheets on it, square corners, hairline borders and black buttons. The
+ * public pages, the sign-in family and the signed-in app (the team's app, the client area and the platform admin) wear it.
+ *
+ * It is scoped, not global. `.lanthari-theme` redefines the base tokens that DESIGN.md exports, so every utility and every
+ * component under it follows (`bg-card`, `border`, `rounded-md`, `font-display`, the shadcn components); a frame puts the class
+ * on its root, and a screen outside every frame keeps the tokens of DESIGN.md. The shadcn names in globals.css (`--color-background`, `--color-card`, ...) are
+ * `@theme inline` aliases of the base tokens, so they follow without being redefined here.
+ */
+
+@theme {
+    /* The tick marks of the feature lists, and the second line of a headline. Used only inside `.lanthari-theme`. */
+    --color-tick: #e2402a;
+    --color-dim: #6c6c71;
+    --container-sheet: 1264px;
+    /* The dot beside "Systemstatus" in the footer, in the colours of the status page. */
+    --color-state-works: #047857;
+    --color-state-slow: #a34a00;
+}
+
+/* Also on the root while a public page is shown, so popups the components draw into `<body>` (menus, sheets) wear it too. */
+:is(.lanthari-theme, html:has(.lanthari-theme)) {
+    --color-neutral: #f4f4f4;
+    --color-surface: #ffffff;
+    --color-on-surface: #1b1714;
+    --color-primary: #1b1714;
+    --color-on-primary: #ffffff;
+    --color-link: #1b1714;
+    --color-on-link: #ffffff;
+    --color-surface-inverse: #1b1714;
+    --color-on-surface-inverse: #ffffff;
+    --color-text-secondary: #5b5b5e;
+    --color-text-on-inverse-secondary: #a2a2a6;
+    --color-rule: #ebebeb;
+    --color-edge: #7d7d80;
+    --color-track: #e7e7e7;
+    --color-tint: #f1f1f1;
+
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-full: 0px;
+
+    --font-display: var(--font-sans);
+    --font-headline: var(--font-sans);
+    --font-figure: var(--font-sans);
+
+    /* The colour fields behind the product windows are drawn as a dither by `DitherField`, in the brand colours of `brand.css`. */
+    --dither-ink: var(--field-vermilion);
+    --dither-paper: var(--field-paper);
+    --dither-cell: 3px;
+    --dither-bloom: 0.6;
+
+    background-color: var(--color-neutral);
+    color: var(--color-on-surface);
+}
+
+/*
+ * The page with the lights out (the 404 page): ink and paper change places, on the root too, so that nothing around the page stays light. It is a look for
+ * this one page, not a dark theme.
+ */
+:is(.lanthari-theme.lights-out, html:has(.lights-out)) {
+    --color-neutral: #1b1714;
+    --color-surface: #1b1714;
+    --color-on-surface: #ffffff;
+    --color-primary: #ffffff;
+    --color-on-primary: #1b1714;
+    --color-link: #ffffff;
+    --color-text-secondary: #b3b0ad;
+    --color-rule: #3a332d;
+    --color-tint: #2c2622;
+
+    color-scheme: dark;
+}
+
+/* The spirit stays black, in the logo too. */
+.lights-out .fill-foreground {
+    fill: #0c0a09;
+}
+
+/* The app has no dark theme, but the shadcn input carries a `dark:` fill that follows the visitor's system setting. */
+html:has(.lanthari-theme) [data-slot="input"] {
+    background-color: var(--color-card);
+}
+
+/* The page behind the sheets, so an overscroll or a short page does not show the app's pink. */
+html:has(.lanthari-theme) body {
+    background-color: var(--color-neutral);
+}
+
+/*
+ * Buttons: a rectangle with one bevelled corner and a label in the mono face. The utilities of the button sit in a later
+ * cascade layer, so these rules stay outside every layer to win against them. Every variant carries `group/button`, which
+ * reaches links styled as buttons too. `--cut-x` and `--cut-y` come from the size classes.
+ *
+ * The outline variant is a black shape with a surface-coloured shape inset by 1px, because a border does not follow a
+ * clipped edge. It fills from the bottom on hover. A clip also cuts off an outline, so on keyboard focus the button
+ * drops the bevel and shows a plain ring.
+ *
+ * No button has a border of its own: a fill stops at a transparent border, which drew the solid button 1px smaller on each
+ * side than the outline one beside it.
+ */
+html:has(.lanthari-theme) :is(.btn-cut, .btn-flat.btn-cut-line) {
+    border-width: 0;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* The bevel, once: the buttons of `buttonVariants` and the buttons of the auth kit, which cannot carry the class. */
+html:has(.lanthari-theme) :is(.btn-cut, .lunora-auth-button:not(.lunora-auth-button--danger)) {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-y, 14px)), calc(100% - var(--cut-x, 9.6px)) 100%, 0 100%);
+}
+
+html:has(.lanthari-theme) :is(.btn-cut, .lunora-auth-button):focus-visible,
+html:has(.lanthari-theme) .lunora-auth-button:focus-within {
+    clip-path: none;
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+}
+
+html:has(.lanthari-theme) .btn-cut-line {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-primary);
+    color: var(--color-on-surface);
+    transition:
+        color 0.22s ease,
+        transform 0.15s;
+}
+
+html:has(.lanthari-theme) :is(.btn-cut-line, .lunora-auth-button--secondary)::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background:
+        linear-gradient(var(--color-primary), var(--color-primary)) bottom / 100% 0 no-repeat,
+        var(--color-surface);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-y, 14px) + 0.4px), calc(100% - var(--cut-x, 9.6px) + 0.4px) 100%, 0 100%);
+    transition: background-size 0.22s ease;
+}
+
+html:has(.lanthari-theme) .btn-cut-line:hover {
+    color: var(--color-on-primary);
+}
+
+html:has(.lanthari-theme) .btn-cut-line:hover::before {
+    background-size:
+        100% 100%,
+        auto;
+}
+
+html:has(.lanthari-theme) .btn-cut-line:focus-visible::before {
+    clip-path: none;
+}
+
+/*
+ * The solid button's hover. The variant and the auth kit mix the primary with the inverse surface, and here both are the same black, so the mix
+ * came out as the colour it started from and the button showed no hover at all. It lifts to a lighter black instead. Disabled buttons stay as they are.
+ */
+@media (hover: hover) {
+    html:has(.lanthari-theme) .btn-cut.bg-primary:hover:not(:disabled),
+    html:has(.lanthari-theme) .lunora-auth-card .lunora-auth-button:not(.lunora-auth-button--secondary, .lunora-auth-button--danger):hover:not(:disabled, :has(> input:disabled)) {
+        background-color: color-mix(in oklab, var(--color-primary) 70%, var(--color-edge));
+    }
+}
+
+/* Icon-only buttons are too small for a bevel (the extra class keeps this above the bevel rule, whose `:is()` carries the weight of its heaviest selector). */
+html:has(.lanthari-theme) .btn-flat:is(.btn-flat, .btn-cut) {
+    clip-path: none;
+}
+
+html:has(.lanthari-theme) .btn-flat.btn-cut-line {
+    border-width: 1px;
+    border-color: var(--color-primary);
+    background-color: var(--color-surface);
+}
+
+html:has(.lanthari-theme) .btn-flat.btn-cut-line::before {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:has(.lanthari-theme) .btn-cut-line,
+    html:has(.lanthari-theme) :is(.btn-cut-line, .lunora-auth-button--secondary)::before {
+        transition: none;
+    }
+
+    /* The phone menu fades instead of sliding in, and the FAQ answers open without growing. */
+    html:has(.lanthari-theme) [data-slot="sheet-content"] {
+        translate: none;
+    }
+
+    html:has(.lanthari-theme) [data-slot="accordion-content"] {
+        animation: none;
+    }
+}
+
+/*
+ * The feature section: each window drifts a little against the scroll, and each tick rises into place as its list enters the
+ * view. Both follow the scroll position (no script), so they reverse on the way back and finish by themselves for anything
+ * already in view. Without scroll-linked animation, or with reduced motion, nothing moves.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        html:has(.lanthari-theme) .feature-drift {
+            animation: feature-drift linear both;
+            animation-timeline: view();
+            animation-range: cover;
+        }
+
+        html:has(.lanthari-theme) .feature-ticks > li {
+            animation: feature-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 60%;
+        }
+
+        html:has(.lanthari-theme) .feature-ticks > li:nth-child(2) {
+            animation-range: entry 10% entry 75%;
+        }
+
+        html:has(.lanthari-theme) .feature-ticks > li:nth-child(3) {
+            animation-range: entry 20% entry 90%;
+        }
+    }
+}
+
+@keyframes feature-drift {
+    from {
+        transform: translateY(28px);
+    }
+
+    to {
+        transform: translateY(-28px);
+    }
+}
+
+/* The spinner: each of four squares is lit for a quarter of the cycle; the delays on the squares pass the light around. */
+@keyframes spinner-hop {
+    0% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes feature-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

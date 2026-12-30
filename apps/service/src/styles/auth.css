@@ -1,0 +1,128 @@
+/*
+ * The sign-in and sign-up card in the product's own style (DESIGN.md). The radii read the theme's tokens, so they are square
+ * under `.lanthari-theme`, which the sign-in pages wear (see the last block). The auth kit reads shadcn-shaped variables
+ * (`--primary`, `--border`, …) that this app does not define, so without this it drew its own black button and small
+ * inputs. Scoped to the card; loaded after the kit's stylesheet.
+ */
+
+.lunora-auth-card {
+    --background: var(--color-surface);
+    --border: var(--color-rule);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-on-surface);
+    --destructive: var(--color-error);
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --foreground: var(--color-on-surface);
+    --input: var(--color-edge);
+    --muted: var(--color-tint);
+    --muted-foreground: var(--color-text-secondary);
+    --popover: var(--color-surface);
+    --popover-foreground: var(--color-on-surface);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-on-primary);
+    --radius: var(--radius-md);
+    --ring: var(--color-on-surface);
+    --secondary: var(--color-tint);
+    --secondary-foreground: var(--color-on-surface);
+
+    max-width: 26rem;
+}
+
+/* Inputs are 48px high with 16px text (no zoom on phones), like every form in the app. */
+.lunora-auth-card .lunora-auth-field__input {
+    min-block-size: 3rem;
+    font-size: max(1rem, 1em);
+}
+
+/* Buttons: 48px, the uppercase label style, 2px corners; the primary one darkens on hover instead of fading. */
+.lunora-auth-card .lunora-auth-button {
+    min-block-size: 3rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media (hover: hover) {
+    .lunora-auth-card .lunora-auth-button:not(.lunora-auth-button--secondary, .lunora-auth-button--danger):hover:not(:disabled, :has(> input:disabled)) {
+        opacity: 1;
+        background: color-mix(in oklab, var(--primary) 86%, var(--color-surface-inverse));
+    }
+}
+
+.lunora-auth-card .lunora-auth-link {
+    color: var(--color-link);
+    text-decoration-thickness: max(1px, 0.08em);
+    text-underline-offset: 0.2em;
+}
+
+/*
+ * The sign-in pages sit in a `Gate` (`.lanthari-theme`), a `FocusFrame` for the invitation: the card is the content of a white sheet, so it gives up its own
+ * border, padding and fill, its title takes the headline's face, and the buttons take the bevelled shape of `buttonVariants`
+ * (`lanthari-theme.css`), whose classes the kit's markup does not carry.
+ */
+.lanthari-theme .lunora-auth-card {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.lanthari-theme .lunora-auth-card__header,
+.lanthari-theme .lunora-auth-card__footer {
+    text-align: start;
+}
+
+.lanthari-theme .lunora-auth-card__title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.lanthari-theme .lunora-auth-card__description {
+    font-size: 1rem;
+}
+
+.lanthari-theme .lunora-auth-card__footer {
+    font-size: 0.9375rem;
+}
+
+/* The kit's pills (badges, the password meter) have literal radii; under the theme they are square too. */
+.lanthari-theme .lunora-auth-badge,
+.lanthari-theme .lunora-auth-social__badge,
+.lanthari-theme .lunora-auth-strength__bar {
+    border-radius: var(--radius-full);
+}
+
+/* Links are ink under the theme, so the underline is what marks them. */
+.lanthari-theme .lunora-auth-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9375rem;
+    text-decoration-line: underline;
+}
+
+@media (pointer: coarse) {
+    .lanthari-theme .lunora-auth-link {
+        min-block-size: 2.75rem;
+    }
+}
+
+/* The bevel (`clip-path`) of these buttons, and its removal on keyboard focus, are in `lanthari-theme.css` next to the bevel of every other button. */
+html:has(.lanthari-theme) .lunora-auth-button:not(.lunora-auth-button--danger) {
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+}
+
+/* The quiet button: a black shape with a surface-coloured shape inset by 1px, as `.btn-cut-line`, because a border does not follow a clip. */
+html:has(.lanthari-theme) .lunora-auth-button--secondary {
+    position: relative;
+    isolation: isolate;
+    border-width: 0;
+    background: var(--color-primary);
+    color: var(--color-on-surface);
+}

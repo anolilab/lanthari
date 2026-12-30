@@ -1,0 +1,97 @@
+---
+title: "How Lanthari reads your website: user agent, pages, limits"
+description: "Lanthari reads public pages like a visitor and identifies itself as LanthariSiteCheck. Which pages, how many requests, what limits, and what you can allow."
+published: "2026-12-12"
+updated: "2026-12-23"
+tags: ["Checking terms", "Website check"]
+---
+
+Lanthari reads the publicly reachable pages of your website the way a visitor does, and it identifies itself with the user agent `LanthariSiteCheck/1.0 (+https://lanthari.de/scanning-terms)`. There is one exception, in the checks of a confirmed domain only: at most once in 30 days Lanthari requests the start page under the names of two AI crawlers (see below). One check reads at most 150 pages, and at most four requests run at the same time to your website. All limits here are accurate as of 23 December 2026, and the basis is the [checking terms](/scanning-terms) (in German).
+
+## How to recognise the check
+
+If you look through your access data, search for `LanthariSiteCheck`. The full user agent of the page requests is `LanthariSiteCheck/1.0 (+https://lanthari.de/scanning-terms)`, and the address in it leads to the checking terms. Only the visit under the names of AI crawlers (below) names itself differently.
+
+A second name exists for the verification check that regular checks require. It fetches the start page, the path `/.well-known/lanthari.txt` and a DNS record, and identifies itself as `LanthariVerify/1.0`.
+
+The browser visits for consent banners and accessibility do not send this name, because the browser they run in names itself. The requests come from changing IP addresses. There is no list.
+
+Checks of a confirmed domain have a third identifier, which also applies to the browser visits: the header `X-Lanthari-Check` with a secret value that you read in the settings of your website. The check sends it only once you have read the value for the first time, and the domain verification does not send it. The login test sends it like the check does, and it is sent only over https and only to your confirmed address, with or without www, to no other address and not after a redirect to another address. Not every request of the browser carries it. The one-off free check never sends it.
+
+## What the check does on your website
+
+It loads publicly reachable pages of a domain and reads headers and source code. Where a browser is available, it also checks consent banners and accessibility. On the first load it notes what the browser reports about an HTTPS page that requests something over HTTP. It makes no request of its own for this.
+
+It reports observations, not a legal assessment.
+
+## Which pages are read
+
+For checks of a confirmed domain, the start page, up to 8 pages from the navigation, the legal pages and the pinned pages are always read. The one-off free check has no pinned pages and reads the start page, the navigation and the legal pages only as far as your robots.txt allows. On top of that, one page is read from each section of your website, meaning the first part of the address. More pages follow until the number the plan allows is reached: 20, 60 or 150. The one-off free check reads 20 more pages. In total, a check never reads more than 150.
+
+Lanthari takes the list of pages from the sitemap, meaning the files your robots.txt names, otherwise `/sitemap.xml`. For checks with more than 20 further pages it also reads `/sitemap_index.xml`. Compressed files and index files are followed up to 3 levels deep, but only on your website itself. If a website has no usable sitemap, Lanthari follows the links on the pages it has read, within the same website.
+
+## What Lanthari does with your robots.txt
+
+If your robots.txt has a section for `LanthariSiteCheck`, only that section applies. Otherwise the section for all programs applies. Whatever its Disallow rules block is not read. Lanthari does not apply a Crawl-delay line.
+
+The one-off free check applies the rules to every page it reads, the start page, the navigation and the legal pages included, and it checks each redirect before it follows it. It requests your robots.txt before it requests any page. If the file blocks the start page, or answers with a server error or not at all, there is no free check: only the robots.txt is requested, for a start page that redirects also the status of the redirects, and no page content is read. If the start page only then redirects to an address that your robots.txt blocks, the check never requests that address, and it discards what it has read until then without storing it. A page that the robots.txt blocks is shown in the report as not read, not as missing. The free check still reads the sitemap files that your robots.txt itself names. For checks of a domain you have confirmed, the rules apply to the selected pages only, and the check keeps reading the start page, the navigation, the legal pages and the pinned pages.
+
+Two cases stop everything else from being read. If the robots.txt answers with a server error or does not answer at all, the website counts as blocked. The check then reads neither a sitemap nor further pages. If the start page redirects to another website, it does not read that website’s sitemap or pages.
+
+## Fixed addresses, verified domains only
+
+In the checks of a verified domain, never in the one-off free check, Lanthari asks as its last step for at most 12 fixed addresses that no page links to: `/.git/HEAD`, `/.svn/entries`, `/.env`, `/wp-config.php.bak`, `/backup.zip`, `/dump.sql`, `/.DS_Store`, `/uploads/`, `/backup/`, `/backups/`, `/.well-known/security.txt` and, when that has no file, `/security.txt`. The list is fixed and is never built from the content of your website.
+
+Each address is requested with GET and `Range: bytes=0-199`. Lanthari keeps at most the first 200 bytes of each answer, follows no redirect and keeps only whether the address can be requested: the content is not stored, not shown in the report and not logged. The network delivers an answer in chunks, and Lanthari takes a whole chunk, even one longer than 200 bytes, before it keeps the start. An address counts as reachable only when its start matches the file that is expected there, and an error page with status 200 does not count. If your website answers a file that should not be public with 401 or 403, the address counts as not reachable. With 429, a server error or a page that guards against automated visits it counts as not checked, and for the security.txt also with 401 and 403. Only your verified address is asked, with or without www: if your start page leads to another address, even one of the same provider, Lanthari asks nothing there. The robots.txt does not apply to these requests, because you ordered the check as the owner.
+
+## Files for AI assistants, verified domains only
+
+In the checks of a verified domain, never in the one-off free check, more requests follow the fixed addresses. Three belong to what your website shows AI assistants: `/llms.txt`, `/.well-known/tdmrep.json` and your start page with the header `Accept: text/markdown`. Six more ask for files that standards for AI agents provide, all under `/.well-known/`: `api-catalog` (a directory of your programming interfaces, RFC 9727), `oauth-authorization-server` (RFC 8414) and `oauth-protected-resource` (RFC 9728), both descriptions for signing in with OAuth, `ai-catalog.json` (the catalogue through which AI programs find MCP servers), `agent-card.json` (the business card of an A2A agent) and `agent-skills/index.json` (a directory of skills for agents). If Lanthari recognises your website as a shop it asks for two more, `/.well-known/ucp` and `/.well-known/acp.json`, the files with which agents ask to buy from you. If your directory of agent skills states a fingerprint for each file, Lanthari asks for up to three of those files on your website and compares the fingerprint. That is at most 14 requests, 9 for a website that is no shop and has no such directory. Together with the fixed addresses that is at most 26 requests in the same window of 10 seconds. The same holds here: GET, no redirect, only your verified address, and the robots.txt does not apply, because you ordered the check as the owner. The addresses are fixed. Only the up to three skill files are taken from your directory, and only when they are on your website over https, with no credentials, parameters or fragment.
+
+The request for Markdown differs from a page request only in its `Accept` header, with no `Range` and no other encoding. For the files for AI agents the `Accept` header names JSON, and for the API catalogue also `application/linkset+json`. Lanthari reads at most 256 KB of each answer, at most 16 KB of the `tdmrep.json`, and judges the first 2,000 bytes of the `llms.txt` and of the answer to the request for Markdown. A longer file counts as not checked. Only an answer 200 that says it is JSON and cannot be read, or lacks a field its standard requires, counts as an error. An HTML page, the same page as your error page, another media type, a redirect, any answer other than 200 and a JSON error object that has none of the standard's fields count as no file. With 401, 403, 429, a server error or a page that guards against automated visits the file counts as not checked. Only the verdict is kept, not the content: whether the file is there and valid, whether `issuer` or `resource` matches the address of the file, whether a skill file matches its fingerprint and whether a file holds something that looks like a key or token, the kind only and never the value. On the start page, which Lanthari reads anyway, it looks for forms with the WebMCP attribute `toolname`. A missing file is never a finding.
+
+## Visit under the names of AI crawlers, verified domains only
+
+Here Lanthari does not call itself `LanthariSiteCheck`. In the checks of a confirmed domain, never in the one-off free check, Lanthari requests the start page as its last step under the names of two AI crawlers as well: `OAI-SearchBot` of OpenAI and `PerplexityBot` of Perplexity. It sends the user agent the operator names in its documentation (read on 23 December 2026 at `developers.openai.com/api/docs/bots` and `docs.perplexity.ai/guides/bots`). The requests still come from the check's own address, not from the operators' addresses.
+
+The reason: the operators advise to allow their crawler by name and by their published addresses. A website that checks only the name cannot tell real visitors from false ones, so many protection services check both. Lanthari shows how your start page answers these names. Being turned away is normal for a well protected site and no proof that the real crawler is locked out. The report shows the result as information, never as a finding, with the date of the visit.
+
+The visit happens at most once in 30 days and is at most four requests one after the other, each a GET of the start page, following no redirect and reading only the first 32 KB of the answer: first one under the check's own name for comparison, then one each under the names of the two crawlers, and after a refusal the one for comparison again. In the checks in between, the report shows the last result with its date. If your robots.txt blocks the start page for one of the two names, Lanthari does not request that name. If the robots.txt cannot be read or your website has asked for rest (429, or 503 with `Retry-After`), there is no visit. The requests do not send the header `X-Lanthari-Check`, the ones for comparison included. They run in the same window of 10 seconds as the other fixed addresses, and together that is at most 30 requests.
+
+## What happens with the links on your pages
+
+Only the regular check queries links, not the one-off free check. It queries at most 200 addresses on your website and at most 100 addresses on other websites. For each other website that is at most 4 requests. The robots.txt, retries and redirects count too.
+
+Each address is queried with HEAD. On the answer 405 or 501, and on a refused or aborted connection, a GET request follows, without reading the content. The Disallow rules of the robots.txt apply here too. The addresses take their turn. Each check starts with those that have never been queried, or not for the longest time.
+
+Reported are addresses with the status 404, 410 or 5xx, with a name that does not resolve, with an invalid certificate, with a redirect loop, or with a refused or aborted connection.
+
+## The limits at a glance
+
+| Limit | Value | Applies to |
+| --- | --- | --- |
+| Simultaneous requests | at most 4 per website, at most 8 in total | all page requests |
+| Time per request | 10 seconds | page requests |
+| Time for reading a website | at most 20 seconds | page requests |
+| Redirects | at most 5 per address | start page and other pages |
+| Pages per check | at most 150 | all checks |
+| Visit under the names of AI crawlers | at most 4 requests, at most once in 30 days, the start page only | checks of verified domains, never the free check |
+| Fixed addresses | at most 12 requests, at most 200 bytes of each answer | checks of verified domains, never the free check |
+| Files for AI assistants and agents | at most 14 more requests (9 without a shop and without a skills directory), at most 256 KB of each answer | checks of verified domains, never the free check |
+| Sitemap files and addresses | at most 5 files and 200 addresses | free check and checks with up to 20 further pages |
+| Sitemap files and addresses | at most 50 files and 10,000 addresses | checks with more further pages |
+| Time for the link queries | 5 seconds per request, at most 30 in total | regular checks |
+
+Pages that have not been read by the end of the 20 seconds are reported as not reached, not as an error.
+
+## What you can do as the site owner
+
+If you want to allow the check in a firewall, do it by user agent, `LanthariSiteCheck`, not by IP address. The user agent applies to the page requests only: the browser visits name themselves, and the visit under the names of AI crawlers deliberately sends the crawlers' names. To find out whether the real crawlers get through, search the log of your firewall or CDN for `OAI-SearchBot` and `PerplexityBot` together with the addresses that OpenAI (`https://openai.com/searchbot.json`) and Perplexity (`https://www.perplexity.ai/perplexitybot.json`) publish.
+
+Once you have confirmed your domain, the header works for both. In the settings of your website, under “Let the check through your bot protection”, read the value and add a rule to your firewall or bot protection that skips the bot checks or lets the request through (if your bot protection allows such rules) when “the header `X-Lanthari-Check` has this value”. Anyone who knows the value can get around the bot protection of your website. Treat it like a password and make a new one if it may have become known: the check sends only the new value from then on. The old one still lets requests through until you replace it in your rule. For Cloudflare, according to its documentation (as of 21 December 2026), this works on the paid plans with a custom rule: condition “header `X-Lanthari-Check` equals the value”, action “Skip” with the option “All Super Bot Fight Mode rules”. No rule can skip the Bot Fight Mode of the free plan. You can only switch it off, for example for the time of the check. A rule on IP addresses does not help, because the check has no fixed IP addresses. For other firewalls you need a rule on the request header, if your firewall can match on a header. The one-off free check cannot be allowed this way.
+
+If you want to exclude certain pages, add a section for `LanthariSiteCheck` to your robots.txt and block them with Disallow. The one-off free check then reads no page you block, the start page included. For the checks of your confirmed domain this applies to the selected pages, not to the start page, navigation, legal pages and pinned pages. Make sure the robots.txt answers at all, otherwise the check reads neither a sitemap nor further pages, and the free check does not take place.
+
+Regular checks run only for websites whose owner has confirmed the domain. A one-off free check needs no proof, but it is limited per visitor and overall. The [example report](/en/example-report) shows what a report looks like.
+
+<Cta label="Check a site">Enter the address of your website and see what a check finds from the outside. The one-off check is free and needs no account.</Cta>

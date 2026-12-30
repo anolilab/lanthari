@@ -1,0 +1,39 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "lanthari",
+    "version": "1.0.0",
+    "description": "Read the latest website check in Lanthari as a work order, fix findings in your code and mark them.",
+    "author": { "name": "Anolilab", "email": "support@lanthari.de", "url": "https://anolilab.com" },
+    "homepage": "https://lanthari.de/en/integrations",
+    "license": "FSL-1.1-ALv2",
+    "keywords": ["lanthari", "website check", "accessibility", "privacy", "cookie banner"],
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "Lanthari",
+                "shortDescription": "Website findings to fix",
+                "longDescription": "Lanthari checks websites from the outside against German rules: cookie banner, imprint and privacy policy, accessibility, shop obligations and technical basics. This plugin lets you read the results of your organisation's checks in the chat.\n\nYou can list your websites, read the findings of the latest check with where each one is, what to change and how to verify it, and see what changed since the check before. When you ask for it, you can mark a finding as open or fixed and start a new check of a website whose ownership you have proven.\n\nIt is for site owners, developers and agencies with a Lanthari account. Lanthari makes observations and gives no legal advice. A person decides about findings that need a legal review, and only a person can ignore a finding.",
+                "developerName": "Anolilab",
+                "category": "Developer Tools",
+                "capabilities": [
+                    "List your websites",
+                    "Read findings with location, fix and verification",
+                    "Compare a check with the one before",
+                    "Mark a finding as open or fixed",
+                    "Start a check of your own website"
+                ],
+                "websiteURL": "https://lanthari.de/en/integrations",
+                "supportURL": "https://lanthari.de/en/support",
+                "privacyPolicyURL": "https://lanthari.de/en/privacy",
+                "termsOfServiceURL": "https://lanthari.de/en/terms",
+                "defaultPrompt": [
+                    "Summarise the open findings of my website's latest check by severity.",
+                    "Turn the latest check of my website into a work plan.",
+                    "What changed in the latest check of my website?"
+                ],
+                "composerIcon": "./assets/logo.png",
+                "logo": "./assets/logo.png"
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "files": [
+    "lanthari/.claude-plugin/plugin.json",
+    "lanthari/.cursor-plugin/plugin.json",
+    "lanthari/.mcp.json",
+    "lanthari/assets/logo.png",
+    "lanthari/mcp.json",
+    "lanthari/plugin.json",
+    "lanthari/README.md",
+    "lanthari/server.json",
+    "lanthari/skills/lanthari-work-plan/SKILL.md"
+  ],
+  "sha256": "27283d0a35b424fe74464179e49cd6eae716420d3114fdf56aa81d6a4e91a4e2",
+  "skill": "lanthari-work-plan-SKILL.md",
+  "version": "1.0.0",
+  "zip": "lanthari-plugin-1.0.0.zip"
+}

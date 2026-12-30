@@ -1,0 +1,43 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "compilerOptions": {
+        "allowImportingTsExtensions": true,
+        "incremental": true,
+        "tsBuildInfoFile": ".tsbuildinfo",
+        "target": "ES2022",
+        "jsx": "react-jsx",
+        "lib": ["DOM", "DOM.Iterable", "ES2022"],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "paths": {
+            "@/*": ["./src/*"]
+        },
+        "resolveJsonModule": true,
+        "types": ["node", "vite/client"],
+        "allowJs": true,
+        "strict": true,
+
+        "exactOptionalPropertyTypes": true,
+        "noFallthroughCasesInSwitch": true,
+
+        "noImplicitAny": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noImplicitThis": true,
+        "noPropertyAccessFromIndexSignature": false,
+        "noUncheckedIndexedAccess": true,
+        "noUnusedLocals": true,
+        "assumeChangesOnlyAffectDirectDependencies": true,
+        "noUnusedParameters": true,
+        "noEmit": true,
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "isolatedModules": true,
+        "skipLibCheck": true,
+        "preserveWatchOutput": true,
+        "pretty": true
+    },
+    "include": ["src/**/*.ts", "src/**/*.tsx", "vitest.config.ts"],
+    "exclude": ["node_modules", "dist", "apps"]
+}

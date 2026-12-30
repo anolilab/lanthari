@@ -1,0 +1,25 @@
+node_modules
+.DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars
+.tsbuildinfo
+.cache
+.eslintcache
+.wrangler
+# Alchemy's local state (apps/service/alchemy.run.ts)
+.alchemy
+dist
+.output
+.tanstack
+.pnpm-store
+/test-results/
+/playwright-report/
+
+# vis run state; .vis/hooks (the hook scripts) stays tracked, and its generated `_` folder ignores itself
+.vis/*
+!.vis/hooks
+
+# Working notes for blog articles stay on the machine that writes them
+.agents/article-context.md

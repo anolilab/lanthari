@@ -356,7 +356,12 @@ The path:
    then the topic pages (`/pruefen`, `/en/checks` and their pages) are noindex, not in the sitemap and not linked from the start
    page, the menus, the footer or `llms.txt`. They stay reachable by their address. It is a plain `vars` entry or a secret, and a deploy needs no code change to turn it on.
 
-9. **Every deploy, the first included, runs from a version tag.** Pushing `v*` starts the `Deploy` workflow
+9. **Every deploy, the first included, runs from a version tag, and a release makes the tag.** Each push to `main` updates one pull request,
+   "chore(release): version packages", with the next version and its changelog, made by `vis release` from the conventional commits
+   (`.github/workflows/release.yml`, `release` in `vis.config.ts`). `feat` raises the minor version, everything else the patch version; a commit that
+   touches only documentation outside of `apps` is not a release. Merge that pull request to release: the workflow makes the tag `v<version>` and the GitHub release.
+   It needs `SEMANTIC_RELEASE_GITHUB_TOKEN`, the token of an administrator, because only administrators may create a `v*` tag and a tag made with
+   `GITHUB_TOKEN` starts no workflow. Pushing `v*` starts the `Deploy` workflow
    (`.github/workflows/deploy.yml`). Its `verify` job checks that the tagged commit is on `main`, then runs `vis run typecheck`,
    `test` and `deploy:dry` (every gate and the bundle, nothing published). Its `deploy` job runs in the `production` GitHub
    environment and does, in this order: `deploy:infra` (the D1 database, the two R2 buckets in the EU and the queues, created or

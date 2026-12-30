@@ -19,6 +19,10 @@ dist
 
 # vis run state; .vis/hooks (the hook scripts) stays tracked, and its generated `_` folder ignores itself
 .vis/*
+# The change files of `vis release`, without its state.
+!.vis/release/
+.vis/release/.state.json
+.vis/release/.lock
 !.vis/hooks
 
 # Working notes for blog articles stay on the machine that writes them
